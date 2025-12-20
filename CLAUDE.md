@@ -1,0 +1,156 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project Overview
+
+Santa's AI Reindeer Quiz - An interactive personality quiz that matches users with one of Santa's 8 AI builder reindeer based on their coding and building style. Built with Next.js, TypeScript, and Tailwind CSS with a festive winter/Christmas theme.
+
+## Commands
+
+### Development
+```bash
+npm run dev          # Start development server at localhost:3000
+npm run build        # Build for production
+npm start            # Start production server
+npm run lint         # Run ESLint
+```
+
+### Testing
+```bash
+npm test             # Run all tests with Jest
+npm run test:watch   # Run tests in watch mode
+```
+
+Tests are located in `src/lib/__tests__/` and use the pattern `*.test.ts`.
+
+## Architecture
+
+### Core Components
+
+**Quiz State Management** (`src/app/page.tsx`)
+- Main page component manages all quiz state (started, currentQuestion, answers, result)
+- Handles quiz flow: start → questions → result calculation → result display
+- Client-side only (`'use client'` directive)
+
+**Scoring System** (`src/lib/scoring-system.ts`)
+- Complex trait-based scoring that maps answers to 6 core traits: speed, precision, community, strategy, social, versatility
+- Each question/answer combination has specific trait weights defined in `ANSWER_WEIGHTS`
+- `calculateResult()` function analyzes trait scores with special logic for each reindeer (COMET, CUPID, DANCER, BLITZEN, DASHER, RUDOLPH, PRANCER, DONNER, VIXEN)
+- Order matters: checks are sequential with specific conditions to prevent overlaps
+
+**Content Management** (`src/lib/quiz-content.ts`)
+- Single source of truth for all quiz content: questions, results, config
+- 7 questions with 4 options each (A, B, C, D)
+- 9 reindeer personalities with descriptions and share text
+- Quiz configuration (URLs, hashtags, progress settings)
+
+**Result Display** (`src/components/ResultCard.tsx`)
+- Shows matched reindeer with description and traits
+- Handles social sharing: Twitter/X, Facebook, WhatsApp, copy-to-clipboard
+- Modal for share options
+
+### Data Flow
+
+1. User answers questions → answers stored as `Record<number, string>` (questionId → answerId)
+2. After final question → `calculateResult(answers)` computes trait scores and determines reindeer
+3. Result displayed with sharing options
+
+### Key Design Patterns
+
+**Trait-Based Matching**: The scoring system doesn't directly map answers to reindeer. Instead, it builds a trait profile and uses conditional logic to match the best reindeer based on primary/secondary traits and special conditions.
+
+**Sequential Checking**: Reindeer determination follows a specific order (COMET → CUPID → DANCER → BLITZEN → DASHER → RUDOLPH → PRANCER → DONNER → VIXEN) with increasingly specific conditions to ensure accurate matching.
+
+**Static Generation**: No database or backend - all content is static TypeScript objects, making the app fast and easily deployable.
+
+## Design Guidelines
+
+Keep the festive, holiday/winter/Christmas/Santa theme consistent:
+- Bright, colorful, fun aesthetic
+- Reference: https://santatracker.google.com/
+- Typeform-inspired UI/UX for quiz interaction
+- Mobile-responsive design is critical
+
+## Testing
+
+The scoring system has comprehensive tests in `src/lib/__tests__/scoring-system.test.ts` that verify each reindeer can be matched with specific answer patterns. When modifying scoring logic, ensure all reindeer remain reachable.
+
+## Coding Guidelines
+
+### File Organization
+- `src/lib/` - Pure logic and data (no React components)
+- `src/components/` - Reusable React components
+- `src/app/` - Next.js pages and layouts
+- Single source of truth: Centralize content in `quiz-content.ts`, never duplicate
+
+### Naming Conventions
+- **Files**: kebab-case for utilities (`scoring-system.ts`), PascalCase for components (`ResultCard.tsx`)
+- **Variables/Functions**: camelCase (`currentQuestion`, `handleAnswer`)
+- **Constants**: SCREAMING_SNAKE_CASE (`ANSWER_WEIGHTS`, `RESULTS`)
+- **Handlers**: Prefix with `handle` (`handleStart`, `handleShare`)
+
+### TypeScript
+- Type everything with interfaces/types
+- Use `Record<K, V>` for key-value objects
+- Use `keyof typeof` for type-safe lookups
+- Never use `any` (use `unknown` if needed)
+
+## React/Next.js Best Practices
+
+### Component Patterns
+- One responsibility per component (< 200 lines)
+- Lift state to lowest common parent
+- Pass handlers down, not setters (`onRetake` vs `setStarted`)
+- Use functional state updates: `setState(prev => ({ ...prev, newValue }))`
+- Calculate derived state on render, don't store it
+
+### Next.js Conventions
+- Default to Server Components
+- Only use `'use client'` for hooks, browser APIs, or event listeners
+- Use Next.js `Image` component for all images (with width/height)
+- Load fonts via `next/font/google` with `display: 'swap'`
+- Leverage Static Site Generation (this app uses SSG)
+
+### Performance
+- Use stable keys for lists (not array index)
+- Memoize expensive calculations with `useMemo`
+- Named imports to reduce bundle size
+- Lazy load heavy components: `dynamic(() => import('./Heavy'))`
+
+### Security
+- Validate user input against known values
+- TypeScript strict mode as first defense
+- Never use `dangerouslySetInnerHTML` without sanitization
+- Always `encodeURIComponent()` for URLs
+- External links need `rel="noopener noreferrer"`
+- Keep secrets server-side, prefix public vars with `NEXT_PUBLIC_`
+
+## Clean Code Principles
+
+### DRY (Don't Repeat Yourself)
+- Single source of truth for content/config
+- Extract reusable logic into utility functions
+- Never copy-paste code
+
+### KISS (Keep It Simple)
+- Simple, direct code over abstractions
+- Avoid premature optimization
+- No Redux/Context unless actually needed
+
+### SOLID
+- **Single Responsibility**: One purpose per file/function
+- **Open/Closed**: Extend via data (add to `RESULTS` object), not code modification
+- **Dependency Inversion**: Depend on interfaces, not implementations
+
+### Clean Functions
+- Small, focused, descriptive names
+- Max 3-4 parameters (use object destructuring for more)
+- Pure functions when possible (same input = same output)
+- Prefix side-effect functions: `handle*`, `set*`, `update*`
+
+### Code Quality
+- Self-documenting code with meaningful names
+- Comment the "why", not the "what"
+- Defensive programming: validate before use, provide fallbacks
+- Run `npm run lint` before committing

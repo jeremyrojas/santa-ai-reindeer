@@ -164,11 +164,15 @@ font-family: 'Nunito', system-ui, -apple-system, sans-serif;
 **Option Card**
 ```css
 .option-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(8px);
   padding: 1.25rem 1.5rem;     /* 20px 24px */
   margin: 0.75rem 0;           /* 12px 0 */
   border-radius: 12px;
+  border: 2px solid transparent;
   box-shadow: 0 2px 8px rgba(76, 175, 132, 0.05);
   transition: all 0.2s ease;
 }
@@ -183,6 +187,19 @@ font-family: 'Nunito', system-ui, -apple-system, sans-serif;
   background: #4CAF84;
   color: white;
   transform: scale(0.96);
+}
+
+/* Selected answer indicator */
+.option-card-selected {
+  background: rgba(76, 175, 132, 0.2);
+  border: 2px solid #4CAF84;
+  box-shadow: 0 4px 16px rgba(76, 175, 132, 0.25);
+}
+
+.option-card-selected .checkmark {
+  color: #4CAF84;
+  flex-shrink: 0;
+  margin-left: 1rem;
 }
 ```
 
@@ -239,6 +256,46 @@ font-family: 'Nunito', system-ui, -apple-system, sans-serif;
   transform: scale(1.05);
 }
 ```
+
+### Navigation Buttons
+
+**Back Button (Top Position)**
+```css
+.top-navigation {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 1rem;          /* 16px */
+  min-height: 48px;             /* Prevents layout shift */
+}
+
+.nav-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  border: 2px solid rgba(76, 175, 132, 0.2);
+  font-weight: 600;
+  color: var(--elf-green);
+  box-shadow: 0 2px 8px rgba(76, 175, 132, 0.1);
+  transition: all 0.2s ease;
+}
+
+.nav-button:hover {
+  background: rgba(76, 175, 132, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(76, 175, 132, 0.2);
+}
+```
+
+**UX Pattern**:
+- Selecting an answer auto-advances to the next question (Typeform-style)
+- Back button positioned at top to prevent layout shift
+- Only shown when user can go back (Q2+)
+- Previously selected answers show with green checkmark when revisiting
+- `min-height` on container prevents content jump when button appears/disappears
 
 ### Modals
 

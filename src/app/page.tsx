@@ -19,12 +19,20 @@ export default function Home() {
   };
 
   const handleAnswer = (questionId: number, answerId: string) => {
-    setAnswers(prev => ({ ...prev, [questionId]: answerId }));
+    const newAnswers = { ...answers, [questionId]: answerId };
+    setAnswers(newAnswers);
+
     if (questionId === QUIZ_CONFIG.totalQuestions) {
-      const reindeerResult = calculateResult(answers);
+      const reindeerResult = calculateResult(newAnswers);
       setResult(reindeerResult);
     } else {
       setCurrentQuestion(questionId + 1);
+    }
+  };
+
+  const handleBack = () => {
+    if (currentQuestion > 1) {
+      setCurrentQuestion(currentQuestion - 1);
     }
   };
 
@@ -103,9 +111,26 @@ export default function Home() {
   if (!question) return null;
 
   const progress = (currentQuestion / QUIZ_CONFIG.totalQuestions) * 100;
+  const canGoBack = currentQuestion > 1;
+  const selectedAnswer = answers[currentQuestion];
 
   return (
     <div className="survey-container">
+      <div className="top-navigation">
+        {canGoBack && (
+          <button
+            onClick={handleBack}
+            className="nav-button nav-back"
+            aria-label="Previous question"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Back</span>
+          </button>
+        )}
+      </div>
+
       {QUIZ_CONFIG.showProgressBar && (
         <div className="progress-bar">
           <div className="progress-fill" style={{ width: `${progress}%` }} />
@@ -123,17 +148,25 @@ export default function Home() {
       )}
 
       <h2 className="survey-header">{question.text}</h2>
-      
+
       <div className="options-container" key={`question-${currentQuestion}`}>
-        {question.options.map((option) => (
-          <button
-            key={option.id}
-            onClick={() => handleAnswer(question.id, option.id)}
-            className="option-card"
-          >
-            {option.text}
-          </button>
-        ))}
+        {question.options.map((option) => {
+          const isSelected = selectedAnswer === option.id;
+          return (
+            <button
+              key={option.id}
+              onClick={() => handleAnswer(question.id, option.id)}
+              className={`option-card ${isSelected ? 'option-card-selected' : ''}`}
+            >
+              {option.text}
+              {isSelected && (
+                <svg className="checkmark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              )}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

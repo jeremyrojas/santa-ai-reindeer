@@ -8,12 +8,12 @@ export const INTRO_TEXT = {
 export const QUESTIONS = [
   {
     id: 1,
-    text: "When you get an amazing app idea\nat 3 AM, you:",
+    text: "You have an app idea:",
     options: [
-      { id: "A", text: "Start building immediately - sleep is for January" },
-      { id: "B", text: "Add it to your color-coded Notion with 17 subpages" },
-      { id: "C", text: "Message your builder friends: 'OK THIS IS THE ONE!! No but fr this time!'" },
-      { id: "D", text: "Create a master plan while questioning your life choices" }
+      { id: "A", text: "Start prompting ASAP in your AI tool of choice - we ship at midnight" },
+      { id: "B", text: "Research AI tools, compare LLMs, plan the perfect MVP, then execute flawlessly" },
+      { id: "C", text: "Vibe-code, tweet progress, livestream and ask followers what to add next" },
+      { id: "D", text: "Make a planning.md with phases 1-12, iterate systematically, update after every commit (the planning doc is now longer than the code)" }
     ]
   },
   {

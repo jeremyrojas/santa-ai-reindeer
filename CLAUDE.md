@@ -72,6 +72,8 @@ Keep the festive, holiday/winter/Christmas/Santa theme consistent:
 - Typeform-inspired UI/UX for quiz interaction
 - Mobile-responsive design is critical
 
+**See UI-THEME.md for complete design system**: colors, typography, components, animations, and usage patterns.
+
 ## Testing
 
 The scoring system has comprehensive tests in `src/lib/__tests__/scoring-system.test.ts` that verify each reindeer can be matched with specific answer patterns. When modifying scoring logic, ensure all reindeer remain reachable.

@@ -68,6 +68,23 @@ body {
   margin: 1rem auto;
 }
 
+/* Viewport-locked layout for quiz questions only */
+.survey-container.quiz-question {
+  min-height: 100dvh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin: 0 auto;
+  width: calc(100% - 2rem);
+}
+
+/* Override for landing/results pages that need scrolling */
+.survey-container.has-profile {
+  min-height: auto;
+  overflow: visible;
+}
+
 /* Results card specific styling */
 .survey-container:has(.reindeer-profile) {
   padding: 2rem;
@@ -181,9 +198,10 @@ body {
   background: rgba(255, 255, 255, 0.3);  /* Light grey background */
   border-radius: 10px;
   overflow: hidden;
-  margin: 0 auto 2rem auto;
+  margin: 0 auto 1rem auto;
   max-width: 600px;
   height: 8px;
+  flex-shrink: 0;
 }
 
 .progress-fill {
@@ -199,8 +217,8 @@ body {
   align-items: center;
   width: 100%;
   text-align: left;
-  padding: 1.25rem 1.5rem;
-  margin: 0.75rem 0;
+  padding: 1rem 1.25rem;
+  margin: 0;
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(8px);
   border-radius: 12px;
@@ -212,6 +230,11 @@ body {
   -webkit-tap-highlight-color: transparent;
   border: 2px solid transparent;
   box-shadow: 0 2px 8px rgba(76, 175, 132, 0.05);
+  flex: 1;
+  min-height: 60px;
+  max-height: 100px;
+  font-size: clamp(0.9rem, 3vw, 1rem);
+  line-height: 1.4;
 }
 
 /* Selected answer state */
@@ -285,10 +308,10 @@ body {
 /* Update title styling */
 .survey-header {
   font-family: var(--font-family);
-  font-size: 2.5rem;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
   font-weight: 800;
   line-height: 1.2;
-  margin-bottom: 12px;
+  margin-bottom: 0.75rem;
   background: linear-gradient(135deg, var(--santa-red), #FF6B6B);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -298,6 +321,7 @@ body {
   position: relative;
   z-index: 3;
   margin-top: 0;
+  flex-shrink: 0;
 }
 
 /* Add specific time display styling */
@@ -348,8 +372,16 @@ body {
 /* Container for options to ensure proper spacing */
 .options-container {
   max-width: 600px;
-  margin: 2rem auto;
+  margin: 0 auto;
   padding: 0 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 0.5rem;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Center buttons */
@@ -382,8 +414,52 @@ body {
 /* Responsive adjustments - base container */
 @media (max-width: 480px) {
   .survey-container {
-    padding: 1.5rem;
-    margin: 1rem auto;
+    padding: 1rem;
+    margin: 0.5rem auto;
+    width: calc(100% - 1rem);
+    border-radius: 16px;
+  }
+  
+  .survey-container.quiz-question {
+    padding: 0.85rem;
+    margin: 0;
+    width: 100%;
+    border-radius: 0;
+    min-height: 100dvh;
+    height: 100dvh;
+  }
+  
+  .survey-header {
+    font-size: clamp(1.3rem, 5vw, 1.8rem);
+    margin-bottom: 0.5rem;
+  }
+  
+  .top-navigation {
+    margin-bottom: 0.75rem;
+  }
+  
+  .progress-bar {
+    margin-bottom: 0.75rem;
+  }
+  
+  .question-number {
+    margin-bottom: 0.75rem;
+  }
+  
+  .options-container {
+    gap: 0.4rem;
+    padding: 0 0.5rem;
+  }
+  
+  .option-card {
+    padding: 0.85rem 1rem;
+    min-height: 56px;
+    font-size: clamp(0.85rem, 3vw, 0.95rem);
+  }
+  
+  /* Hide ornaments on mobile to save space */
+  .question-number-ornaments {
+    display: none;
   }
 }
 
@@ -405,7 +481,11 @@ body {
 
 @media (max-width: 375px) {
   .survey-container {
-    padding: 1.25rem;
+    padding: 0.85rem;
+  }
+  
+  .survey-container.quiz-question {
+    padding: 0.75rem;
   }
 
   .survey-container:has(.reindeer-profile) {
@@ -419,18 +499,29 @@ body {
     height: 160px;
     margin: -130px auto 10px;
   }
+  
+  .survey-header {
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+  }
+  
+  .option-card {
+    padding: 0.75rem 0.85rem;
+    min-height: 52px;
+    font-size: 0.85rem;
+  }
 }
 
 /* Question number styling */
 .question-number {
   text-align: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 1rem;
   z-index: 3;
+  flex-shrink: 0;
 }
 
 .question-number-text {
@@ -725,6 +816,26 @@ body {
 }
 
 /* Responsive adjustments for mobile */
+/* Desktop optimizations for viewport-locked layout */
+@media (min-width: 769px) {
+  .survey-container.quiz-question {
+    max-width: 800px;
+    width: calc(100% - 4rem);
+    margin: 0 auto;
+    border-radius: 20px;
+    padding: 2rem;
+  }
+  
+  .options-container {
+    gap: 0.65rem;
+  }
+  
+  .option-card {
+    min-height: 64px;
+    max-height: 110px;
+  }
+}
+
 @media (max-width: 480px) {
   .question-header {
     gap: 8px;
@@ -926,8 +1037,9 @@ body {
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   min-height: 48px;
+  flex-shrink: 0;
 }
 
 .nav-button {

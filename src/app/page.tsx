@@ -115,7 +115,7 @@ export default function Home() {
   const selectedAnswer = answers[currentQuestion];
 
   return (
-    <div className="survey-container">
+    <div className="survey-container quiz-question">
       <div className="top-navigation">
         {canGoBack && (
           <button

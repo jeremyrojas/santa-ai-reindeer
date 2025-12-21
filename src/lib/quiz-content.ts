@@ -40,7 +40,7 @@ export const QUESTIONS = [
     id: 2,
     text: "The latest and greatest AI model just dropped. You:",
     options: [
-      { id: "A", text: "Had early access and/or have already started building with it" },
+      { id: "A", text: "Had early access and/or have already started building with it 😎" },
       { id: "B", text: "Read the benchmarks, compare specs, run your own evals" },
       { id: "C", text: "Check X: 'Is this actually better or just hype?'" },
       { id: "D", text: "Test it against your current model, compare outputs, switch only if it's actually better" }

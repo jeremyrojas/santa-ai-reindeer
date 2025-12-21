@@ -10,7 +10,7 @@ export const QUESTIONS = [
     id: 1,
     text: "You have an app idea:",
     options: [
-      { id: "A", text: "Start prompting ASAP in your AI tool of choice - we ship at midnight" },
+      { id: "A", text: "Start prompting in your AI tool of choice - we ship at midnight" },
       { id: "B", text: "Research AI tools, compare LLMs, plan the perfect MVP, then execute flawlessly" },
       { id: "C", text: "Vibe-code, tweet progress, livestream and ask followers what to add next" },
       { id: "D", text: "Make a planning.md with phases 1-12, iterate systematically, update after every commit (the planning doc is now longer than the code)" }
@@ -18,62 +18,62 @@ export const QUESTIONS = [
   },
   {
     id: 2,
-    text: "Your AI tool gives you an error. You:",
+    text: "A new SOTA model just dropped. You:",
     options: [
-      { id: "A", text: "Here's the error you just gave me. Please analyze STEP BY STEP why your last 3 attempts didn't work" },
-      { id: "B", text: "Time to transform into Sherlock console.log() Holmes" },
-      { id: "C", text: "Quick Twitter check: 'Who else's AI woke up and chose chaos? (Asking for my error logs)'" },
-      { id: "D", text: "Calmly pull out your backup plan (you knew this would happen)" }
+      { id: "A", text: "Already testing it - benchmarks posted in 2 hours" },
+      { id: "B", text: "Read the technical report, compare specs, run systematic tests" },
+      { id: "C", text: "Check Twitter: 'Is this actually better or just hype?'" },
+      { id: "D", text: "Bookmark it, wait for reviews, adopt when proven stable" }
     ]
   },
   {
     id: 3,
-    text: "Your AI-built project is almost ready to launch. You're:",
+    text: "Your AI agent is building your app. You're:",
     options: [
-      { id: "A", text: "Already tweeting 'Some AI magic coming soon...'" },
-      { id: "B", text: "Still testing in case someone tries to break it (you know they will)" },
-      { id: "C", text: "Sharing your launch in every community: 'Looking for alpha testers!'" },
-      { id: "D", text: "Adding that one last feature (narrator: it wasn't the last feature)" }
+      { id: "A", text: "Fire up another agent to code something else" },
+      { id: "B", text: "Watching it work, ready to catch any mistakes" },
+      { id: "C", text: "Tweeting/streaming the build: 'AI is cooking rn 👀'" },
+      { id: "D", text: "Outlining the architecture for phase 2" }
     ]
   },
   {
     id: 4,
-    text: "Your secret AI building superpower is:",
+    text: "Your ideal AI coding session is:",
     options: [
-      { id: "A", text: "Turning caffeine into MVPs" },
-      { id: "B", text: "Finding solutions in Stack Overflow posts from 2012" },
-      { id: "C", text: "Making AI tools make sense for normal humans" },
-      { id: "D", text: "Managing a stack of AI tools like a zen master" }
+      { id: "A", text: "Speed run: coffee in, code out, always be shippin'" },
+      { id: "B", text: "Methodical: precise prompts, review every line of code" },
+      { id: "C", text: "Coding music, letting the ai vibes take you away" },
+      { id: "D", text: "Structured: clear plan, execute systematically" }
     ]
   },
   {
     id: 5,
-    text: "What's in your AI builder toolkit?",
+    text: "When building with AI, you use:",
     options: [
-      { id: "A", text: "Everything. All of them. (Is there a new one? Already signed up!)" },
-      { id: "B", text: "The one with the best free trial (or cheapest subscription if we're being honest)" },
-      { id: "C", text: "Whatever my X feed called 'game-changing' this week" },
-      { id: "D", text: "Tools that actually do what you tell them to (most of the time)" }
+      { id: "A", text: "Different models for different tasks - 2 models for planning, 1 for execution, 1 for reviewing" },
+      { id: "B", text: "One model for everything, thoroughly tested and optimized" },
+      { id: "C", text: "Whatever X/Twitter says is best right now" },
+      { id: "D", text: "The best model that balances performance and cost - maximize ROI" }
     ]
   },
   {
     id: 6,
-    text: "After launching a successful project, you:",
+    text: "Your AI project is ready. Launch strategy:",
     options: [
-      { id: "A", text: "Already deployed three new features to the next project (sleep is overrated)" },
-      { id: "B", text: "Write the world's most detailed documentation (future you will thank you)" },
-      { id: "C", text: "Make a celebratory thread: 'How We Built This (1/17)'" },
-      { id: "D", text: "Start planning v2.0 (so much for that break you promised yourself)" }
+      { id: "A", text: "'Introducing...' tweet with demo video, ship it NOW" },
+      { id: "B", text: "Perfect the landing page, SEO optimize, capture emails, then announce" },
+      { id: "C", text: "Reply to every AI thread: 'I built something for this!' (spam all communities)" },
+      { id: "D", text: "Tease it all week: 'Cooking something 👀', 'Soon™️', 'Guess what's dropping Friday?'" }
     ]
   },
   {
     id: 7,
-    text: "Your coding style is best described as:",
+    text: "How do you feel about the pace of AI development?",
     options: [
-      { id: "A", text: "Sprint mode: coffee in, code out" },
-      { id: "B", text: "Methodical: your Git history belongs in a museum" },
-      { id: "C", text: "Social: turning pair programming into party programming!" },
-      { id: "D", text: "Structured: your code reads like prose that future you won't hate" }
+      { id: "A", text: "FASTER! I feed on chaos and new releases!" },
+      { id: "B", text: "Wish things would stabilize so my docs stay relevant" },
+      { id: "C", text: "Share memes about it: 'Another model? I can't keep up 😅'" },
+      { id: "D", text: "I've accepted I'll never 'catch up' and that's okay" }
     ]
   }
 ];

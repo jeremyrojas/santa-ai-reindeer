@@ -131,7 +131,7 @@ export const RESULTS = {
   COMET: {
     id: "COMET",
     title: "Comet - The Versatile Maven",
-    description: "Switching between AI tools faster than Santa does chimneys! You're fluent in every framework (even the ones that launch tomorrow). Your brain is like GPT-4, but with better uptime.",
+    description: "Switching between AI tools faster than Santa does chimneys! You're fluent in every framework (even the ones that launch tomorrow). Your brain runs multiple models in parallel (no API key needed).",
     traits: ["Tool master", "Quick learner", "Adaptable builder"],
     shareText: "I'm Comet, the versatile maven! 🌠 Discover your AI reindeer personality!"
   },

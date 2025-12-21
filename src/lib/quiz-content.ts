@@ -12,7 +12,7 @@ export const QUESTIONS = [
     options: [
       { id: "A", text: "Dive into prompting ASAP in your AI tool of choice" },
       { id: "B", text: "Research AI tools, compare LLMs, plan the perfect MVP, then execute flawlessly" },
-      { id: "C", text: "Vibe-code, tweet progress, followers or subscribers what to add next" },
+      { id: "C", text: "Vibe-code, tweet progress, ask followers or subscribers what to add next" },
       { id: "D", text: "Make a planning.md file with phases 1-12, iterate systematically, and update after every commit" }
     ]
   },
@@ -51,7 +51,7 @@ export const QUESTIONS = [
     text: "When building with AI, you use:",
     options: [
       { id: "A", text: "Different models for different tasks - certain models for planning, for execution, and for reviewing" },
-      { id: "B", text: "One model for everything, that one model who's never let you down" },
+      { id: "B", text: "One model for everything, that one who's never let you down" },
       { id: "C", text: "Whatever model your X feed says is best right now" },
       { id: "D", text: "The best model that balances performance and cost - gotta maximize ROI" }
     ]

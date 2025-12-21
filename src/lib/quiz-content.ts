@@ -8,32 +8,32 @@ export const INTRO_TEXT = {
 export const QUESTIONS = [
   {
     id: 1,
-    text: "You have an app idea:",
+    text: "You have an app idea. You:",
     options: [
-      { id: "A", text: "Start prompting in your AI tool of choice - we ship at midnight" },
+      { id: "A", text: "Dive into prompting ASAP in your AI tool of choice" },
       { id: "B", text: "Research AI tools, compare LLMs, plan the perfect MVP, then execute flawlessly" },
-      { id: "C", text: "Vibe-code, tweet progress, livestream and ask followers what to add next" },
-      { id: "D", text: "Make a planning.md with phases 1-12, iterate systematically, update after every commit (the planning doc is now longer than the code)" }
+      { id: "C", text: "Vibe-code, tweet progress, followers or subscribers what to add next" },
+      { id: "D", text: "Make a planning.md file with phases 1-12, iterate systematically, and update after every commit" }
     ]
   },
   {
     id: 2,
-    text: "A new SOTA model just dropped. You:",
+    text: "The latest and greatest AI model just dropped. You:",
     options: [
-      { id: "A", text: "Already testing it - benchmarks posted in 2 hours" },
-      { id: "B", text: "Read the technical report, compare specs, run systematic tests" },
-      { id: "C", text: "Check Twitter: 'Is this actually better or just hype?'" },
-      { id: "D", text: "Bookmark it, wait for reviews, adopt when proven stable" }
+      { id: "A", text: "Had early access and/or have already started building with it" },
+      { id: "B", text: "Read the benchmarks, compare specs, run your own evals" },
+      { id: "C", text: "Check X: 'Is this actually better or just hype?'" },
+      { id: "D", text: "Test it against your current model, compare outputs, switch only if it's actually better" }
     ]
   },
   {
     id: 3,
     text: "Your AI agent is building your app. You're:",
     options: [
-      { id: "A", text: "Fire up another agent to code something else" },
+      { id: "A", text: "Firing up another agent to code something else" },
       { id: "B", text: "Watching it work, ready to catch any mistakes" },
       { id: "C", text: "Tweeting/streaming the build: 'AI is cooking rn 👀'" },
-      { id: "D", text: "Outlining the architecture for phase 2" }
+      { id: "D", text: "Outlining the architecture for Phase 2" }
     ]
   },
   {
@@ -42,7 +42,7 @@ export const QUESTIONS = [
     options: [
       { id: "A", text: "Speed run: coffee in, code out, always be shippin'" },
       { id: "B", text: "Methodical: precise prompts, review every line of code" },
-      { id: "C", text: "Coding music, letting the ai vibes take you away" },
+      { id: "C", text: "Fun: coding music, letting the ai vibes take you away" },
       { id: "D", text: "Structured: clear plan, execute systematically" }
     ]
   },
@@ -50,10 +50,10 @@ export const QUESTIONS = [
     id: 5,
     text: "When building with AI, you use:",
     options: [
-      { id: "A", text: "Different models for different tasks - 2 models for planning, 1 for execution, 1 for reviewing" },
-      { id: "B", text: "One model for everything, thoroughly tested and optimized" },
-      { id: "C", text: "Whatever X/Twitter says is best right now" },
-      { id: "D", text: "The best model that balances performance and cost - maximize ROI" }
+      { id: "A", text: "Different models for different tasks - certain models for planning, for execution, and for reviewing" },
+      { id: "B", text: "One model for everything, that one model who's never let you down" },
+      { id: "C", text: "Whatever model your X feed says is best right now" },
+      { id: "D", text: "The best model that balances performance and cost - gotta maximize ROI" }
     ]
   },
   {
@@ -61,7 +61,7 @@ export const QUESTIONS = [
     text: "Your AI project is ready. Launch strategy:",
     options: [
       { id: "A", text: "'Introducing...' tweet with demo video, ship it NOW" },
-      { id: "B", text: "Perfect the landing page, SEO optimize, capture emails, then announce" },
+      { id: "B", text: "Perfect the landing page, SEO optimize, email capture strategy in place, then announce" },
       { id: "C", text: "Reply to every AI thread: 'I built something for this!' (spam all communities)" },
       { id: "D", text: "Tease it all week: 'Cooking something 👀', 'Soon™️', 'Guess what's dropping Friday?'" }
     ]
@@ -71,7 +71,7 @@ export const QUESTIONS = [
     text: "How do you feel about the pace of AI development?",
     options: [
       { id: "A", text: "FASTER! I feed on chaos and new releases!" },
-      { id: "B", text: "Wish things would stabilize so my docs stay relevant" },
+      { id: "B", text: "I wish things would stabilize so my docs stay relevant" },
       { id: "C", text: "Share memes about it: 'Another model? I can't keep up 😅'" },
       { id: "D", text: "I've accepted I'll never 'catch up' and that's okay" }
     ]

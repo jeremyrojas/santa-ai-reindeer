@@ -70,10 +70,10 @@ export const QUESTIONS = [
     id: 7,
     text: "How do you feel about the pace of AI development?",
     options: [
-      { id: "A", text: "FASTER! I feed on chaos and new releases!" },
-      { id: "B", text: "I wish things would stabilize so my docs stay relevant" },
-      { id: "C", text: "Share memes about it: 'Another model? I can't keep up 😅'" },
-      { id: "D", text: "I've accepted I'll never 'catch up' and that's okay" }
+      { id: "A", text: "FASTER! I feed on chaos and new releases! 🔥" },
+      { id: "B", text: "Chillll: Slow down and fix your bugs first! 🐛" },
+      { id: "C", text: "Every model gets a 'GAMECHANGER' tweet (I mean it every time) 😅" },
+      { id: "D", text: "Enjoying the ride: cheaper models, smarter AI, more building 🚀" }
     ]
   }
 ];

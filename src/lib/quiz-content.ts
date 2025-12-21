@@ -82,7 +82,7 @@ export const RESULTS = {
   DASHER: {
     id: "DASHER",
     title: "Dasher - The Rapid Prototyper",
-    description: "While others are still watching tutorials, you've built three MVPs and a Chrome extension. Your GitHub commit history looks like morse code for 'SLEEP IS OPTIONAL.' You've probably used more API credits this week than Santa has cookies on Christmas Eve.",
+    description: "While others are still watching tutorials, you've built three MVPs and a Chrome extension. Your GitHub commit history looks like morse code for 'SLEEP IS OPTIONAL.' You've probably used more extra usage and API credits this week than Santa has cookies on Christmas Eve.",
     traits: ["Lightning-fast builder", "MVP machine", "Speed demon"],
     shareText: "I'm Dasher, the speed demon of AI builders! 🚀 Discover your AI reindeer personality!"
   },

@@ -124,7 +124,7 @@ export const RESULTS = {
   VIXEN: {
     id: "VIXEN",
     title: "Vixen - The Creative Visionary",
-    description: "Making AI projects so beautiful that designers get jealous! You're perfecting gradients and micro-animations while everyone else is still debugging. Your design sense deserves its own MCP.",
+    description: "Making AI projects so beautiful that designers get jealous! You're perfecting gradients and micro-animations while everyone else is still debugging. Your color palette has more thought behind it than their entire architecture diagram. The AI handles logic, you handle the ✨aesthetic✨.",
     traits: ["Design wizard", "Creative force", "Beauty maker"],
     shareText: "I'm Vixen, the creative visionary! 💫 Discover your AI reindeer personality!"
   },

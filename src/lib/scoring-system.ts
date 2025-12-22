@@ -155,15 +155,18 @@ export function calculateResult(answers: Record<number, string>): string {
     return 'PRANCER';
   }
 
-  // DONNER check
-  if (primaryTrait === 'strategy' && scores.precision >= 2) {
-    return 'DONNER';
+  // VIXEN check - Speed + Strategy creative blend (must have both traits balanced)
+  if (((primaryTrait === 'strategy' && secondaryTrait === 'speed') ||
+      (primaryTrait === 'speed' && secondaryTrait === 'strategy')) && 
+      primaryScore - secondaryScore <= 4 &&
+      scores.speed >= 4 &&
+      scores.strategy >= 4) {
+    return 'VIXEN';
   }
 
-  // VIXEN check
-  if ((primaryTrait === 'strategy' && secondaryTrait === 'speed') ||
-      (primaryTrait === 'speed' && secondaryTrait === 'strategy') && primaryScore - secondaryScore <= 4) {
-    return 'VIXEN';
+  // DONNER check - Pure strategy focus
+  if (primaryTrait === 'strategy') {
+    return 'DONNER';
   }
 
   // Fallback

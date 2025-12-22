@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: ResultLayoutProps): Promise<M
 
   const url = `https://www.aireindeerquiz.com/result/${reindeer.toLowerCase()}`;
 
-  // Use absolute URL for OG image
-  const ogImageUrl = `https://www.aireindeerquiz.com/result/${reindeer.toLowerCase()}/opengraph-image`;
+  // Use static image URL (absolute path to pre-generated PNG)
+  const ogImageUrl = `https://www.aireindeerquiz.com/og/${reindeer.toLowerCase()}.png`;
 
   return {
     title: `I'm ${reindeerData.title}! - Santa's AI Reindeer Quiz`,
@@ -33,29 +33,26 @@ export async function generateMetadata({ params }: ResultLayoutProps): Promise<M
       canonical: url,
     },
     openGraph: {
+      type: 'website',
       title: `I'm ${reindeerData.title}!`,
       description: reindeerData.shareText,
       url,
       siteName: "Santa's AI Reindeer Quiz",
-      type: 'website',
-      images: {
-        url: ogImageUrl,
-        width: 1200,
-        height: 630,
-        alt: `${reindeerData.title} - AI Reindeer Quiz Result`,
-        type: 'image/png',
-      },
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${reindeerData.title} - AI Reindeer Quiz Result`,
+          type: 'image/png',
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: `I'm ${reindeerData.title}!`,
       description: reindeerData.shareText,
-      images: {
-        url: ogImageUrl,
-        width: 1200,
-        height: 630,
-        alt: `${reindeerData.title} - AI Reindeer Quiz Result`,
-      },
+      images: [ogImageUrl],
     },
   };
 }

@@ -1,6 +1,6 @@
 export const INTRO_TEXT = {
   title: "Which of Santa's AI Reindeer Are You?",
-  description: "Find out which of Santa's AI reindeer matches your style!",
+  description: "Find out which of Santa's reindeer matches your AI Coding style!",
   startButton: "Start the Quiz",
   preQuizText: "Answer honestly - the workshop's most advanced matchmaking magic will reveal your true reindeer spirit..."
 };

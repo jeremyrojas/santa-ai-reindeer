@@ -12,7 +12,7 @@ const nunito = Nunito({
 
 export const metadata: Metadata = {
   title: "Santa's AI Reindeer Quiz",
-  description: 'Find out which of Santa\'s AI Reindeer matches your style!',
+  description: 'Find out which of Santa\'s Reindeer matches your AI Coding style!',
   icons: {
     icon: [
       { url: '/favicon.ico' },

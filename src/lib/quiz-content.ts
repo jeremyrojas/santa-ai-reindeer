@@ -82,51 +82,51 @@ export const RESULTS = {
   DASHER: {
     id: "DASHER",
     title: "Dasher - The Rapid Prototyper",
-    description: "While others are still watching tutorials, you've built three MVPs and a Chrome extension. Your GitHub commit history looks like morse code for 'SLEEP IS OPTIONAL.' You've probably used more API credits and extra usage in your AI tools this week than Santa has cookies on Christmas Eve.",
+    description: "While others are still watching tutorials, you've built three MVPs and a Chrome extension. Your GitHub commit history looks like morse code for 'SLEEP IS OPTIONAL.' You've burned through more AI tokens this week than Santa has cookies on Christmas Eve. The North Pole's fastest coder!",
     traits: ["Lightning-fast builder", "MVP machine", "Speed demon"],
     shareText: "I'm Dasher, the speed demon of AI builders! 🚀 Discover your AI reindeer personality!"
   },
   BLITZEN: {
     id: "BLITZEN",
     title: "Blitzen - The Energetic Innovator",
-    description: "More ongoing projects than Santa has reindeer! Your browser has so many AI tool tabs open that your laptop fans sound like a sleigh taking off. You probably dream in prompts and wake up with three new deployments.",
+    description: "More ongoing projects than Santa has elves! Your computer has so many AI tools open that your laptop fans sound like a sleigh taking off. You probably dream in prompts and wake up with three new deployments on Christmas morning. The workshop's energy never stops!",
     traits: ["Multi-project juggler", "Innovation enthusiast", "Endless energy"],
     shareText: "I'm Blitzen, the energetic innovator! ⚡ Discover your AI reindeer personality!"
   },
   PRANCER: {
     id: "PRANCER",
     title: "Prancer - The Polished Professional",
-    description: "Your code isn't just clean - it's fashion runway ready! You review AI's code like a wine sommelier: 'Hmm, good structure, but needs more error handling.' Your Git commits are written better than most wedding vows, and no bug survives your elegant debugging sessions.",
+    description: "Your code isn't just clean - it's gift-wrapped perfection! You review AI's code like Santa checking his list: 'Good structure, but needs more error handling.' Your Git commits are written better than most wedding vows, and no bug survives your elegant debugging sessions. The workshop's quality control expert!",
     traits: ["Quality focused", "Detail oriented", "Perfectionist"],
     shareText: "I'm Prancer, the perfectionist of AI builders! ✨ Discover your AI reindeer personality!"
   },
   DONNER: {
     id: "DONNER",
     title: "Donner - The Strategic Leader",
-    description: "You treat every side project like a Series B startup. Your architecture diagrams need a zoom-out button. While others are prompting one AI, you've got three agents working in parallel with a fourth reviewing their output. Your backup plans have version numbers.",
+    description: "You treat every side project like Santa's logistics operation. Your architecture diagrams need a zoom-out button. While others are prompting one AI, you've got three agents working in parallel with a fourth checking them twice. Your backup plans have more versions than Santa has gift lists.",
     traits: ["Strategic thinker", "Natural leader", "Master planner"],
     shareText: "I'm Donner, the strategic leader! 🎯 Discover your AI reindeer personality!"
   },
   CUPID: {
     id: "CUPID",
     title: "Cupid - The Community Catalyst",
-    description: "Dropping more value in X threads than AI companies drop in their docs! Your tutorials are clearer than official guides, and you're genuinely hyped about everyone's projects. You're hyping up every model release like it's Christmas morning. The community runs on your energy.",
+    description: "Spreading AI knowledge faster than Santa delivers presents! Your tutorials are clearer than official guides, and you're genuinely hyped about everyone's projects. You're hyping up every model release like it's Christmas morning. The community runs on your energy like the workshop runs on holiday magic.",
     traits: ["Community builder", "Helper", "Knowledge sharer"],
     shareText: "I'm Cupid, the community champion! ❤️ Discover your AI reindeer personality!"
   },
   RUDOLPH: {
     id: "RUDOLPH",
     title: "Rudolph - The Problem Solver",
-    description: "When AI tools go dark, your debugging nose lights the way! You can spot a bug in AI-generated code from a mile away. You've fixed more 'unexpected token' errors than JavaScript has frameworks. Your debugging skills are so legendary, even the AI asks you for help.",
+    description: "When AI tools go dark, your debugging nose lights the way! You can spot a bug in AI-generated code from a mile away through a foggy night. You've fixed more 'unexpected token' errors than JavaScript has frameworks. Your debugging skills are so legendary, even the AI asks you for help. The workshop's guiding light!",
     traits: ["Debug expert", "Solution finder", "Path lighter"],
     shareText: "I'm Rudolph, the problem solver! 🔦 Discover your AI reindeer personality!"
   },
   VIXEN: {
     id: "VIXEN",
-    title: "Vixen - The Creative Visionary",
-    description: "Making AI projects so beautiful that designers get jealous! You're perfecting gradients and micro-animations while everyone else is still debugging. Your design sense deserves its own MCP.",
-    traits: ["Design wizard", "Creative force", "Beauty maker"],
-    shareText: "I'm Vixen, the creative visionary! 💫 Discover your AI reindeer personality!"
+    title: "Vixen - The Strategic Speedster",
+    description: "You're planning Santa's route while delivering presents at the same time! You've got a 12-week roadmap AND shipped three features by breakfast. You move at sleigh speed with GPS precision. The workshop calls you 'the one who plans in flight.'",
+    traits: ["Strategic execution", "Fast planner", "Smart shipper"],
+    shareText: "I'm Vixen, the strategic speedster! 💫 Discover your AI reindeer personality!"
   },
   COMET: {
     id: "COMET",
@@ -138,7 +138,7 @@ export const RESULTS = {
   DANCER: {
     id: "DANCER",
     title: "Dancer - The Social Developer",
-    description: "You turn debugging sessions into dance parties! Your IDE has a built-in party mode, and every deploy gets an announcement like you won the lottery. You're building in public, celebrating every milestone, and turning solo coding into a community event. The workshop needs your energy!",
+    description: "You turn debugging sessions into dance parties! Your IDE has a built-in party mode, and every deploy gets celebrated like Christmas morning. You're building in public, hyping every milestone like Santa announcing the nice list. The workshop runs on your energy and everyone's invited to the holiday party!",
     traits: ["Celebration master", "Team energizer", "Social coder"],
     shareText: "I'm Dancer, the party starter of AI builders! 💃 Discover your AI reindeer personality!"
   }

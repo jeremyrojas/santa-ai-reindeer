@@ -24,8 +24,8 @@ DDDDDDD → DONNER   (The Strategic Leader)
 ACCABAA → BLITZEN  (The Energetic Innovator)
          You're the energetic multi-tasker - building fast while staying social, juggling projects!
 
-ADADADA → VIXEN    (The Creative Visionary)
-         You're the creative speedster - building fast with vision, beauty meets execution!
+ADADADA → VIXEN    (The Strategic Speedster)
+         You plan smart AND ship fast - strategic vision meets rapid execution!
 
 BCBBBBB → RUDOLPH  (The Problem Solver)
          You're the debugging hero - precise and methodical, but always helping others.

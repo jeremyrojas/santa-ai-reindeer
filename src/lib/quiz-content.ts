@@ -1,6 +1,6 @@
 export const INTRO_TEXT = {
   title: "Which of Santa's AI Reindeer Are You?",
-  description: "Find out which of Santa's AI builder reindeer matches your style!",
+  description: "Find out which of Santa's AI reindeer matches your style!",
   startButton: "Start the Quiz",
   preQuizText: "Answer honestly - the workshop's most advanced matchmaking magic will reveal your true reindeer spirit..."
 };
@@ -131,14 +131,14 @@ export const RESULTS = {
   COMET: {
     id: "COMET",
     title: "Comet - The Versatile Maven",
-    description: "Switching between AI tools faster than Santa does chimneys! You're fluent in every framework (even the ones that launch tomorrow). Your brain runs multiple models in parallel (no API key needed).",
+    description: "The utility player of Santa's AI sleigh team! You code in more languages than Santa speaks. Building a SaaS? Done. Mobile app? Easy. AI agent? Already shipped. You're so versatile, even the other reindeer ask 'How do you do that?' Your answer: 'Yes.'",
     traits: ["Tool master", "Quick learner", "Adaptable builder"],
     shareText: "I'm Comet, the versatile maven! 🌠 Discover your AI reindeer personality!"
   },
   DANCER: {
     id: "DANCER",
     title: "Dancer - The Social Developer",
-    description: "You turn debugging sessions into dance parties and hackathons into celebration marathons! Your IDE has a built-in party mode, and your commit messages deserve their own DJ set. You're proof that even AI development can be a social celebration!",
+    description: "You turn debugging sessions into dance parties! Your IDE has a built-in party mode, and every deploy gets an announcement like you won the lottery. You're building in public, celebrating every milestone, and turning solo coding into a community event. The workshop needs your energy!",
     traits: ["Celebration master", "Team energizer", "Social coder"],
     shareText: "I'm Dancer, the party starter of AI builders! 💃 Discover your AI reindeer personality!"
   }

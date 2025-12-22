@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Santa's AI Reindeer Quiz - An interactive personality quiz that matches users with one of Santa's 8 AI builder reindeer based on their coding and building style. Built with Next.js, TypeScript, and Tailwind CSS with a festive winter/Christmas theme.
+Santa's AI Reindeer Quiz - An interactive personality quiz that matches users with one of Santa's 8 AI reindeer based on their coding and building style. Built with Next.js, TypeScript, and Tailwind CSS with a festive winter/Christmas theme.
 
 ## Commands
 

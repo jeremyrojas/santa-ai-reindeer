@@ -21,7 +21,8 @@ body {
   margin: 0;
   background-attachment: fixed; /* Prevents gradient from scrolling */
   font-family: var(--font-family);
-  overflow: hidden; /* Lock viewport - no scrolling on any page */
+  overflow-x: hidden; /* Prevent horizontal scroll */
+  overflow-y: auto; /* Allow vertical scroll for result page */
 }
 
 /* Add subtle animated snow overlay */
@@ -99,7 +100,9 @@ body {
 .survey-container:has(.reindeer-profile) {
   padding: 2rem;
   padding-top: 2rem;
+  padding-bottom: 3rem; /* Extra padding for scroll fade */
   margin: 1rem auto;
+  margin-bottom: 2rem; /* Space at bottom when scrolled */
 }
 
 .reindeer-profile {
@@ -1089,6 +1092,28 @@ body {
     width: 160px;
     height: 160px;
     margin: -130px auto 20px;
+  }
+}
+
+/* Result page scroll indicator - subtle gradient fade at bottom */
+.survey-container:has(.reindeer-profile)::after {
+  content: '';
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(to top, rgba(135, 206, 250, 0.9) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+/* Hide scroll indicator on desktop where content fits */
+@media (min-height: 700px) {
+  .survey-container:has(.reindeer-profile)::after {
+    display: none;
   }
 }
 

@@ -1,6 +1,6 @@
 # Santa's AI Reindeer Quiz
 
-A fun, interactive quiz to discover which of Santa's AI Builder reindeer matches your builder personality! Built with Next.js, TypeScript, and Tailwind CSS.
+A fun, interactive quiz to discover which of Santa's AI reindeer matches your builder personality! Built with Next.js, TypeScript, and Tailwind CSS.
 
 ## Features
 

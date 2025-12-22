@@ -18,9 +18,12 @@ function QuizContent() {
   const [showShareModal, setShowShareModal] = useState(false);
 
   useEffect(() => {
-    // If there's a result in the URL, show it
+    // If there's a result in the URL, show it and then clear the URL
     if (resultFromUrl && RESULTS[resultFromUrl as keyof typeof RESULTS]) {
       setResult(resultFromUrl);
+      // Clear the URL to prevent sharing the wrong link (without OG tags)
+      // Users should share via the share buttons which use /result/[reindeer]
+      window.history.replaceState({}, '', '/');
     }
   }, [resultFromUrl]);
 

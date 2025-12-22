@@ -1,7 +1,5 @@
-'use client';
-
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { RESULTS } from '@/lib/quiz-content';
+import RedirectClient from './RedirectClient';
 
 interface ResultPageProps {
   params: Promise<{
@@ -9,33 +7,16 @@ interface ResultPageProps {
   }>;
 }
 
-export default function ResultPage({ params }: ResultPageProps) {
-  const router = useRouter();
+// Pre-generate all reindeer result pages for OG images
+export function generateStaticParams() {
+  return Object.keys(RESULTS).map((reindeer) => ({
+    reindeer: reindeer.toLowerCase(),
+  }));
+}
 
-  useEffect(() => {
-    // Unwrap params and redirect on client side
-    params.then(({ reindeer }) => {
-      router.replace(`/?result=${reindeer.toUpperCase()}`);
-    });
-  }, [params, router]);
-
-  // Show loading state while redirecting
-  return (
-    <div style={{
-      minHeight: '100vh',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      background: 'linear-gradient(180deg, #4AA9FF 0%, #87CEFA 50%, #B7E4FF 100%)',
-    }}>
-      <div style={{
-        textAlign: 'center',
-        color: 'white',
-        fontSize: '24px',
-        fontWeight: '600',
-      }}>
-        Loading your result...
-      </div>
-    </div>
-  );
+export default async function ResultPage({ params }: ResultPageProps) {
+  const { reindeer } = await params;
+  
+  // Client-side redirect (bots won't execute JS, so they'll see the meta tags)
+  return <RedirectClient reindeer={reindeer} />;
 }

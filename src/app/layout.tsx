@@ -34,8 +34,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={nunito.className}>
-      <body>
+    <html lang="en" className={nunito.className} suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <div className="snow-overlay" />
         {children}
         <Analytics />

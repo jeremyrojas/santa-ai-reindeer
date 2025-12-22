@@ -9,11 +9,20 @@ Implemented a viewport-locked layout system that eliminates scrolling on quiz qu
 **File**: `src/styles/survey-theme.css`
 
 - Added `.quiz-question` class for question pages that need fixed viewport height
-- Container uses `100dvh` (dynamic viewport height) to handle mobile browser chrome
-- Flexbox column layout with intelligent space distribution
+- Container uses `position: fixed; inset: 0` to cover entire viewport - no scrolling possible
+- Body scroll prevented with `body:has(.quiz-question) { overflow: hidden }`
 - Landing and results pages remain scrollable (`.has-profile` class)
 
-### 2. Responsive Typography
+### 2. Header Row Grid Layout (NEW)
+**File**: `src/app/page.tsx` + `src/styles/survey-theme.css`
+
+- Created 3-column CSS Grid layout: `grid-template-columns: 1fr auto 1fr`
+- **Left column** (`header-left`): Back button (or empty on Q1)
+- **Center column** (`header-center`): Progress bar + Question number - **always perfectly centered**
+- **Right column** (`header-right`): Empty for balance
+- This ensures center content stays centered regardless of back button presence
+
+### 3. Responsive Typography
 - Question headers: `clamp(1.5rem, 5vw, 2.5rem)` - scales smoothly across devices
 - Option text: `clamp(0.9rem, 3vw, 1rem)` - maintains readability
 - Mobile: Further reduced to `clamp(1.3rem, 5vw, 1.8rem)` for questions

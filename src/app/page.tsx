@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { INTRO_TEXT, QUESTIONS, RESULTS, QUIZ_CONFIG } from '@/lib/quiz-content';
 import { calculateResult } from '@/lib/scoring-system';
 import { ResultCard } from '@/components/ResultCard';
@@ -12,6 +12,22 @@ export default function Home() {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [result, setResult] = useState<string | null>(null);
   const [showShareModal, setShowShareModal] = useState(false);
+
+  // Lock body scroll when on a quiz question (prevents hydration errors)
+  useEffect(() => {
+    if (started && !result) {
+      // Quiz question is active - lock scroll
+      document.body.style.overflow = 'hidden';
+    } else {
+      // Landing or results page - allow scroll
+      document.body.style.overflow = '';
+    }
+
+    // Cleanup on unmount
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [started, result]);
 
   const handleStart = () => {
     setStarted(true);
@@ -116,36 +132,47 @@ export default function Home() {
 
   return (
     <div className="survey-container quiz-question">
-      <div className="top-navigation">
-        {canGoBack && (
-          <button
-            onClick={handleBack}
-            className="nav-button nav-back"
-            aria-label="Previous question"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-            <span>Back</span>
-          </button>
-        )}
-      </div>
-
-      {QUIZ_CONFIG.showProgressBar && (
-        <div className="progress-bar">
-          <div className="progress-fill" style={{ width: `${progress}%` }} />
-        </div>
-      )}
-
-      {QUIZ_CONFIG.showQuestionNumber && (
-        <div className="question-number">
-          <span className="question-number-text">Question {currentQuestion} of {QUIZ_CONFIG.totalQuestions}</span>
-          <div className="question-number-ornaments">
-            <span className="ornament left">❄️</span>
-            <span className="ornament right">❄️</span>
+      {/* Header: Progress bar + Nav row (Back | Question X of Y | empty) */}
+      <div className="quiz-header">
+        {QUIZ_CONFIG.showProgressBar && (
+          <div className="header-progress">
+            <div className="progress-bar">
+              <div className="progress-fill" style={{ width: `${progress}%` }} />
+            </div>
           </div>
+        )}
+
+        <div className="header-nav">
+          <div className="header-left">
+            {canGoBack && (
+              <button
+                onClick={handleBack}
+                className="nav-button nav-back"
+                aria-label="Previous question"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                <span>Back</span>
+              </button>
+            )}
+          </div>
+
+          <div className="header-center">
+            {QUIZ_CONFIG.showQuestionNumber && (
+              <div className="question-number">
+                <span className="question-number-text">Question {currentQuestion} of {QUIZ_CONFIG.totalQuestions}</span>
+                <div className="question-number-ornaments">
+                  <span className="ornament left">❄️</span>
+                  <span className="ornament right">❄️</span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="header-right" />
         </div>
-      )}
+      </div>
 
       <h2 className="survey-header">{question.text}</h2>
 

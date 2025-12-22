@@ -60,10 +60,10 @@ export const QUESTIONS = [
     id: 6,
     text: "Your AI project is ready. Launch strategy:",
     options: [
-      { id: "A", text: "'Introducing...' tweet with demo video, ship it NOW" },
-      { id: "B", text: "Perfect the landing page, SEO optimize, email capture strategy in place, then announce" },
-      { id: "C", text: "Reply to every AI thread: 'I built something for this!' (spam all communities)" },
-      { id: "D", text: "Tease it all week: 'Cooking something 👀', 'Soon™️', 'Guess what's dropping Friday?'" }
+      { id: "A", text: "Ship it, tweet it, already building v2" },
+      { id: "B", text: "Perfect the landing page, docs, edge cases...then maybe launch next week" },
+      { id: "C", text: "Tweet 'Introducing...' rally the community, celebrate the launch together" },
+      { id: "D", text: "Soft launch first, gather data, iterate, then go big" }
     ]
   },
   {

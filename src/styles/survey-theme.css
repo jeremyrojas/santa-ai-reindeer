@@ -421,12 +421,14 @@ body {
 
 /* Container for options to ensure proper spacing */
 .options-container {
+  width: 100%;
   max-width: 600px;
   margin: 0 auto;
   padding: 0 1rem;
   flex: 1;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   justify-content: space-evenly;
   gap: 0.5rem;
   min-height: 0;

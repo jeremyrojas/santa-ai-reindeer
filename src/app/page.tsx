@@ -1,17 +1,28 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { INTRO_TEXT, QUESTIONS, RESULTS, QUIZ_CONFIG } from '@/lib/quiz-content';
 import { calculateResult } from '@/lib/scoring-system';
 import { ResultCard } from '@/components/ResultCard';
 import Image from 'next/image';
 
-export default function Home() {
+function QuizContent() {
+  const searchParams = useSearchParams();
+  const resultFromUrl = searchParams?.get('result') || null;
+
   const [started, setStarted] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
-  const [result, setResult] = useState<string | null>(null);
+  const [result, setResult] = useState<string | null>(resultFromUrl);
   const [showShareModal, setShowShareModal] = useState(false);
+
+  useEffect(() => {
+    // If there's a result in the URL, show it
+    if (resultFromUrl && RESULTS[resultFromUrl as keyof typeof RESULTS]) {
+      setResult(resultFromUrl);
+    }
+  }, [resultFromUrl]);
 
   const handleStart = () => {
     setStarted(true);
@@ -42,9 +53,10 @@ export default function Home() {
     if (!resultData) return;
 
     const shareText = resultData.shareText;
-    const shareUrl = QUIZ_CONFIG.shareBaseUrl;
+    const reindeerSlug = result?.toLowerCase();
+    const shareUrl = `${QUIZ_CONFIG.shareBaseUrl}/result/${reindeerSlug}`;
     const hashtag = QUIZ_CONFIG.shareHashtag;
-    
+
     switch (platform) {
       case 'twitter':
         window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}&hashtags=${hashtag}`);
@@ -158,5 +170,13 @@ export default function Home() {
         })}
       </div>
     </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={<div className="survey-container"><p>Loading...</p></div>}>
+      <QuizContent />
+    </Suspense>
   );
 }

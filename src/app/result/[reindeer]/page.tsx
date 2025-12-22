@@ -1,6 +1,7 @@
-import { Metadata } from 'next';
-import { RESULTS } from '@/lib/quiz-content';
-import { redirect } from 'next/navigation';
+'use client';
+
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
 interface ResultPageProps {
   params: Promise<{
@@ -8,47 +9,33 @@ interface ResultPageProps {
   }>;
 }
 
-export async function generateMetadata({ params }: ResultPageProps): Promise<Metadata> {
-  const { reindeer } = await params;
-  const reindeerKey = reindeer.toUpperCase() as keyof typeof RESULTS;
-  const reindeerData = RESULTS[reindeerKey];
+export default function ResultPage({ params }: ResultPageProps) {
+  const router = useRouter();
 
-  if (!reindeerData) {
-    return {
-      title: "Santa's AI Reindeer Quiz",
-      description: 'Find out which of Santa\'s Reindeer matches your AI Coding style!',
-    };
-  }
+  useEffect(() => {
+    // Unwrap params and redirect on client side
+    params.then(({ reindeer }) => {
+      router.replace(`/?result=${reindeer.toUpperCase()}`);
+    });
+  }, [params, router]);
 
-  const url = `https://www.aireindeerquiz.com/result/${reindeer.toLowerCase()}`;
-
-  return {
-    title: `I'm ${reindeerData.title}! - Santa's AI Reindeer Quiz`,
-    description: reindeerData.shareText,
-    openGraph: {
-      title: `I'm ${reindeerData.title}!`,
-      description: reindeerData.shareText,
-      url,
-      images: [
-        {
-          url: `${url}/opengraph-image`,
-          width: 1200,
-          height: 630,
-          alt: reindeerData.title,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `I'm ${reindeerData.title}!`,
-      description: reindeerData.shareText,
-      images: [`${url}/opengraph-image`],
-    },
-  };
-}
-
-export default async function ResultPage({ params }: ResultPageProps) {
-  const { reindeer } = await params;
-  // Redirect to homepage with result
-  redirect(`/?result=${reindeer.toUpperCase()}`);
+  // Show loading state while redirecting
+  return (
+    <div style={{
+      minHeight: '100vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      background: 'linear-gradient(180deg, #4AA9FF 0%, #87CEFA 50%, #B7E4FF 100%)',
+    }}>
+      <div style={{
+        textAlign: 'center',
+        color: 'white',
+        fontSize: '24px',
+        fontWeight: '600',
+      }}>
+        Loading your result...
+      </div>
+    </div>
+  );
 }

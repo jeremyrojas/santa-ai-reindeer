@@ -1095,24 +1095,43 @@ body {
   }
 }
 
-/* Result page scroll indicator - subtle gradient fade at bottom */
-.survey-container:has(.reindeer-profile)::after {
-  content: '';
+/* Scroll indicator - bouncing chevron */
+.scroll-indicator {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 60px;
-  background: linear-gradient(to top, rgba(135, 206, 250, 0.9) 0%, transparent 100%);
-  pointer-events: none;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
   z-index: 10;
-  opacity: 1;
+  pointer-events: none;
+  animation: bounce 1.5s ease-in-out infinite;
   transition: opacity 0.3s ease;
 }
 
+.scroll-indicator.hidden {
+  opacity: 0;
+}
+
+.scroll-indicator svg {
+  color: var(--elf-green);
+  filter: drop-shadow(0 2px 4px rgba(76, 175, 132, 0.3));
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(8px);
+  }
+}
+
 /* Hide scroll indicator on desktop where content fits */
-@media (min-height: 700px) {
-  .survey-container:has(.reindeer-profile)::after {
+@media (min-height: 900px) {
+  .scroll-indicator {
     display: none;
   }
 }

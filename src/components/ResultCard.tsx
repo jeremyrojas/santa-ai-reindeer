@@ -1,3 +1,6 @@
+'use client';
+
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { RESULTS, END_TEXT } from '@/lib/quiz-content'
 
@@ -21,17 +24,37 @@ interface ResultCardProps {
   handleShare: (platform: string) => void;
 }
 
-export function ResultCard({ 
-  result, 
-  onRetake, 
-  showShareModal, 
-  setShowShareModal, 
-  handleShare 
+export function ResultCard({
+  result,
+  onRetake,
+  showShareModal,
+  setShowShareModal,
+  handleShare
 }: ResultCardProps) {
+  const [hasScrolled, setHasScrolled] = useState(false);
   const reindeerResult = RESULTS[result as keyof typeof RESULTS];
   const imagePath = `/images/${reindeerImages[result]}`;
 
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 20) {
+        setHasScrolled(true);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
+    <>
+    {/* Scroll indicator - bouncing chevron */}
+    <div className={`scroll-indicator ${hasScrolled ? 'hidden' : ''}`}>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </div>
+
     <div className="survey-container">
       <div className="reindeer-profile">
         <Image 
@@ -104,5 +127,6 @@ export function ResultCard({
         </button>
       </div>
     </div>
+    </>
   );
 } 

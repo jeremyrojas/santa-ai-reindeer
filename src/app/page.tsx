@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { INTRO_TEXT, QUESTIONS, RESULTS, QUIZ_CONFIG } from '@/lib/quiz-content';
 import { calculateResult } from '@/lib/scoring-system';
@@ -14,21 +14,25 @@ function QuizContent() {
   const [started, setStarted] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
-  const [result, setResult] = useState<string | null>(resultFromUrl);
+  const [result, setResult] = useState<string | null>(null);
   const [showShareModal, setShowShareModal] = useState(false);
+  
+  // Track if URL result has been processed (only process once on mount)
+  const hasProcessedUrlResult = useRef(false);
 
   useEffect(() => {
-    // If there's a result in the URL, show it and then clear the URL
-    if (resultFromUrl && RESULTS[resultFromUrl as keyof typeof RESULTS]) {
+    // Only process URL result once, and only if user hasn't started the quiz
+    if (!hasProcessedUrlResult.current && resultFromUrl && RESULTS[resultFromUrl as keyof typeof RESULTS]) {
+      hasProcessedUrlResult.current = true;
       setResult(resultFromUrl);
       // Clear the URL to prevent sharing the wrong link (without OG tags)
-      // Users should share via the share buttons which use /result/[reindeer]
       window.history.replaceState({}, '', '/');
     }
   }, [resultFromUrl]);
 
   const handleStart = () => {
-    setResult(null);  // Clear any result from share links
+    hasProcessedUrlResult.current = true;  // Prevent URL result from overriding
+    setResult(null);
     setStarted(true);
     setCurrentQuestion(1);
   };

@@ -504,9 +504,9 @@ body {
     margin: 0;
   }
   
-  /* Hide ornaments on mobile to save space - higher specificity to override base */
-  .quiz-question .question-number-ornaments {
-    display: none !important;
+  /* Smaller ornaments on mobile to save space */
+  .question-number .ornament {
+    font-size: 1rem;
   }
   
   .options-container {
@@ -612,36 +612,20 @@ body {
   z-index: 1;
 }
 
-.question-number-ornaments {
-  position: absolute;
-  width: 100%;
-  max-width: 280px;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  display: flex;
-  justify-content: space-between;
-  padding: 0 1rem;
-  z-index: 2;
-}
-
-.ornament {
-  position: relative;
+/* Ornament snowflakes flanking question number */
+.question-number .ornament {
   font-size: 1.2rem;
   animation: twinkle 2s infinite ease-in-out;
   opacity: 0.8;
-  z-index: 2;
+  flex-shrink: 0;
 }
 
-.ornament.left {
+.question-number .ornament.left {
   animation-delay: 0s;
-  margin-right: auto;
 }
 
-.ornament.right {
+.question-number .ornament.right {
   animation-delay: 1s;
-  margin-left: auto;
 }
 
 @keyframes twinkle {
@@ -665,27 +649,19 @@ body {
     font-size: 1rem;
     padding: 0 1.2rem;
   }
-
-  .question-number-ornaments {
-    max-width: 240px;
-    padding: 0 0.5rem;
-  }
-
-  .ornament {
-    font-size: 1rem;
-  }
 }
 
 /* Add smaller screen support */
 @media (max-width: 375px) {
-  .question-number-ornaments {
-    max-width: 200px;
-  }
-  
   .question-number-text {
     height: 34px;
     font-size: 0.9rem;
     padding: 0 1rem;
+  }
+
+  /* Extra small ornaments for very small screens */
+  .question-number .ornament {
+    font-size: 0.85rem;
   }
 }
 

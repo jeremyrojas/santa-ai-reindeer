@@ -161,11 +161,9 @@ export default function Home() {
           <div className="header-center">
             {QUIZ_CONFIG.showQuestionNumber && (
               <div className="question-number">
+                <span className="ornament left">❄️</span>
                 <span className="question-number-text">Question {currentQuestion} of {QUIZ_CONFIG.totalQuestions}</span>
-                <div className="question-number-ornaments">
-                  <span className="ornament left">❄️</span>
-                  <span className="ornament right">❄️</span>
-                </div>
+                <span className="ornament right">❄️</span>
               </div>
             )}
           </div>

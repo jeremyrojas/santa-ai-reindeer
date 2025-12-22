@@ -103,21 +103,21 @@ export const RESULTS = {
   DONNER: {
     id: "DONNER",
     title: "Donner - The Strategic Leader",
-    description: "Playing 4D chess while others play Pong! Your project roadmap is so organized it makes Marie Kondo look messy. You have backup plans for your backup plans' backup plans.",
+    description: "You treat every side project like a Series B startup. Your architecture diagrams need a zoom-out button. While others are prompting one AI, you've got three agents working in parallel with a fourth reviewing their output. Your backup plans have version numbers.",
     traits: ["Strategic thinker", "Natural leader", "Master planner"],
     shareText: "I'm Donner, the strategic leader! 🎯 Discover your AI reindeer personality!"
   },
   CUPID: {
     id: "CUPID",
     title: "Cupid - The Community Catalyst",
-    description: "Spreading AI love faster than viral TikToks! Your DMs are flooded with 'quick questions,' and you've helped more people debug than Stack Overflow (well, almost).",
+    description: "Dropping more value in X threads than AI companies drop in their docs! Your tutorials are clearer than official guides, and you're genuinely hyped about everyone's projects. You're hyping up every model release like it's Christmas morning. The community runs on your energy.",
     traits: ["Community builder", "Helper", "Knowledge sharer"],
     shareText: "I'm Cupid, the community champion! ❤️ Discover your AI reindeer personality!"
   },
   RUDOLPH: {
     id: "RUDOLPH",
     title: "Rudolph - The Problem Solver",
-    description: "When AI tools go dark, your debugging nose lights the way! You speak fluent error message and your rubber duck debugger probably needs a vacation.",
+    description: "When AI tools go dark, your debugging nose lights the way! You can spot a bug in AI-generated code from a mile away. You've fixed more 'unexpected token' errors than JavaScript has frameworks. Your debugging skills are so legendary, even the AI asks you for help.",
     traits: ["Debug expert", "Solution finder", "Path lighter"],
     shareText: "I'm Rudolph, the problem solver! 🔦 Discover your AI reindeer personality!"
   },

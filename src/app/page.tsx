@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { INTRO_TEXT, QUESTIONS, RESULTS, QUIZ_CONFIG } from '@/lib/quiz-content';
 import { calculateResult } from '@/lib/scoring-system';
 import { ResultCard } from '@/components/ResultCard';
@@ -12,22 +12,6 @@ export default function Home() {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [result, setResult] = useState<string | null>(null);
   const [showShareModal, setShowShareModal] = useState(false);
-
-  // Lock body scroll when on a quiz question (prevents hydration errors)
-  useEffect(() => {
-    if (started && !result) {
-      // Quiz question is active - lock scroll
-      document.body.style.overflow = 'hidden';
-    } else {
-      // Landing or results page - allow scroll
-      document.body.style.overflow = '';
-    }
-
-    // Cleanup on unmount
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [started, result]);
 
   const handleStart = () => {
     setStarted(true);

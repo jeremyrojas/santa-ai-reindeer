@@ -12,7 +12,8 @@
 /* Add this to create the main gradient background */
 body {
   min-height: 100vh;
-  background: linear-gradient(180deg, 
+  height: 100vh;
+  background: linear-gradient(180deg,
     #4AA9FF 0%,    /* Deeper sky blue at top */
     #87CEFA 50%,   /* Light sky blue in middle */
     #B7E4FF 100%   /* Very light blue at bottom */
@@ -20,6 +21,7 @@ body {
   margin: 0;
   background-attachment: fixed; /* Prevents gradient from scrolling */
   font-family: var(--font-family);
+  overflow: hidden; /* Lock viewport - no scrolling on any page */
 }
 
 /* Add subtle animated snow overlay */
@@ -84,25 +86,27 @@ body {
   z-index: 1;
 }
 
-/* Override for landing/results pages that need scrolling */
+/* Landing/results pages - centered and viewport-locked */
 .survey-container.has-profile {
   min-height: auto;
+  max-height: calc(100vh - 2rem);
   overflow: visible;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Results card specific styling */
 .survey-container:has(.reindeer-profile) {
   padding: 2rem;
-  padding-top: 8rem;
+  padding-top: 2rem;
   margin: 1rem auto;
-  margin-top: 8rem;
 }
 
 .reindeer-profile {
   position: relative;
   width: 220px;
   height: 220px;
-  margin: -180px auto 15px;
+  margin: 0 auto 15px;
   filter: drop-shadow(0 0 15px rgba(74, 169, 255, 0.3));
   display: flex;
   justify-content: center;
@@ -561,14 +565,14 @@ body {
 
   .survey-container:has(.reindeer-profile) {
     padding: 1.25rem;
-    padding-top: 6rem;
-    margin-top: 5rem;
+    padding-top: 1.25rem;
+    margin-top: 1rem;
   }
 
   .reindeer-profile {
     width: 160px;
     height: 160px;
-    margin: -130px auto 10px;
+    margin: 0 auto 10px;
   }
   
   .survey-header {

@@ -28,6 +28,7 @@ function QuizContent() {
   }, [resultFromUrl]);
 
   const handleStart = () => {
+    setResult(null);  // Clear any result from share links
     setStarted(true);
     setCurrentQuestion(1);
   };
@@ -80,6 +81,18 @@ function QuizContent() {
     }
   };
 
+  if (result) {
+    return (
+      <ResultCard
+        result={result}
+        onRetake={handleRetake}
+        showShareModal={showShareModal}
+        setShowShareModal={setShowShareModal}
+        handleShare={handleShare}
+      />
+    );
+  }
+
   if (!started) {
     return (
       <div className="survey-container has-profile">
@@ -101,18 +114,6 @@ function QuizContent() {
           </button>
         </div>
       </div>
-    );
-  }
-
-  if (result) {
-    return (
-      <ResultCard
-        result={result}
-        onRetake={handleRetake}
-        showShareModal={showShareModal}
-        setShowShareModal={setShowShareModal}
-        handleShare={handleShare}
-      />
     );
   }
 

@@ -96,7 +96,7 @@ export const RESULTS = {
   PRANCER: {
     id: "PRANCER",
     title: "Prancer - The Polished Professional",
-    description: "Your code isn't just clean - it's runway ready! You treat AI prompts like fine wine, and your Git commits are better documented than most wedding vows. No bug survives your elegant debugging sessions.",
+    description: "Your code isn't just clean - it's fashion runway ready! You review AI's code like a wine sommelier: 'Hmm, good structure, but needs more error handling.' Your Git commits are written better than most wedding vows, and no bug survives your elegant debugging sessions.",
     traits: ["Quality focused", "Detail oriented", "Perfectionist"],
     shareText: "I'm Prancer, the perfectionist of AI builders! ✨ Discover your AI reindeer personality!"
   },

@@ -46,12 +46,6 @@ export default function Home() {
     }
   };
 
-  const handleBack = () => {
-    if (currentQuestion > 1) {
-      setCurrentQuestion(currentQuestion - 1);
-    }
-  };
-
   const handleRetake = () => {
     setStarted(false);
     setCurrentQuestion(0);
@@ -127,7 +121,6 @@ export default function Home() {
   if (!question) return null;
 
   const progress = (currentQuestion / QUIZ_CONFIG.totalQuestions) * 100;
-  const canGoBack = currentQuestion > 1;
   const selectedAnswer = answers[currentQuestion];
 
   return (
@@ -143,20 +136,7 @@ export default function Home() {
         )}
 
         <div className="header-nav">
-          <div className="header-left">
-            {canGoBack && (
-              <button
-                onClick={handleBack}
-                className="nav-button nav-back"
-                aria-label="Previous question"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-                <span>Back</span>
-              </button>
-            )}
-          </div>
+          <div className="header-left" />
 
           <div className="header-center">
             {QUIZ_CONFIG.showQuestionNumber && (

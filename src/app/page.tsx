@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { INTRO_TEXT, QUESTIONS, RESULTS, QUIZ_CONFIG } from '@/lib/quiz-content';
-import { calculateResult } from '@/lib/scoring-system';
+import { rankReindeer } from '@/lib/scoring-system';
 import { ResultCard } from '@/components/ResultCard';
 import Image from 'next/image';
 
@@ -15,6 +15,7 @@ function QuizContent() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [result, setResult] = useState<string | null>(null);
+  const [runnerUp, setRunnerUp] = useState<string | null>(null);
   const [showShareModal, setShowShareModal] = useState(false);
   
   // Track if URL result has been processed (only process once on mount)
@@ -42,8 +43,9 @@ function QuizContent() {
     setAnswers(newAnswers);
 
     if (questionId === QUIZ_CONFIG.totalQuestions) {
-      const reindeerResult = calculateResult(newAnswers);
+      const [reindeerResult, closeSecond] = rankReindeer(newAnswers);
       setResult(reindeerResult);
+      setRunnerUp(closeSecond);
     } else {
       setCurrentQuestion(questionId + 1);
     }
@@ -54,6 +56,7 @@ function QuizContent() {
     setCurrentQuestion(0);
     setAnswers({});
     setResult(null);
+    setRunnerUp(null);
   };
 
   const handleShare = (platform: string) => {
@@ -89,6 +92,7 @@ function QuizContent() {
     return (
       <ResultCard
         result={result}
+        runnerUp={runnerUp}
         onRetake={handleRetake}
         showShareModal={showShareModal}
         setShowShareModal={setShowShareModal}

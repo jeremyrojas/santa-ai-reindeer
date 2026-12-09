@@ -5,80 +5,143 @@ export const INTRO_TEXT = {
   preQuizText: "Answer honestly - the workshop's most advanced matchmaking magic will reveal your true reindeer spirit..."
 };
 
-export const QUESTIONS = [
+export type ReindeerId =
+  | 'DASHER'
+  | 'BLITZEN'
+  | 'PRANCER'
+  | 'DONNER'
+  | 'CUPID'
+  | 'RUDOLPH'
+  | 'VIXEN'
+  | 'COMET'
+  | 'DANCER';
+
+export interface QuizOption {
+  id: string;
+  text: string;
+  /** Reindeer this answer sounds most like (worth PRIMARY_POINTS). */
+  primary: ReindeerId;
+  /** Close cousin of the primary (worth SECONDARY_POINTS). */
+  secondary: ReindeerId;
+  /**
+   * Share of takers who pick this option (0-1). Leave unset until real answer
+   * data exists; the scoring then assumes every option is equally popular.
+   */
+  pickRate?: number;
+}
+
+export interface QuizQuestion {
+  id: number;
+  text: string;
+  options: QuizOption[];
+}
+
+// The grid is balanced on purpose: across the 9 questions every reindeer is the
+// primary on exactly 4 options and the secondary on exactly 4, and no question
+// offers the same reindeer twice. Keep that true when editing (a test checks it),
+// otherwise some reindeer become much easier to get than others.
+export const QUESTIONS: QuizQuestion[] = [
   {
     id: 1,
-    text: "You have an app idea. You:",
+    text: "You have a new app idea. Your first move:",
     options: [
-      { id: "A", text: "Dive into prompting ASAP in your AI tool of choice" },
-      { id: "B", text: "Research AI tools, compare LLMs, plan the perfect MVP, then execute flawlessly" },
-      { id: "C", text: "Vibe-code, tweet progress, ask followers or subscribers what to add next" },
-      { id: "D", text: "Make a planning.md file with phases 1-12, iterate systematically, and update after every commit" }
-    ]
-  },
-  {
-    id: 4,
-    text: "Your ideal AI coding session is:",
-    options: [
-      { id: "A", text: "Speed run: coffee in, code out, always be shippin'" },
-      { id: "B", text: "Methodical: precise prompts, review every line of code" },
-      { id: "C", text: "Fun: coding music, letting the ai vibes take you away" },
-      { id: "D", text: "Structured: clear plan, execute systematically" }
-    ]
-  },
-  {
-    id: 3,
-    text: "Your AI agent is building your app. You're:",
-    options: [
-      { id: "A", text: "Firing up another agent to code something else" },
-      { id: "B", text: "Watching it work, ready to catch any mistakes" },
-      { id: "C", text: "Tweeting/streaming the build: 'AI is cooking rn 👀'" },
-      { id: "D", text: "Outlining the architecture for Phase 2" }
+      { id: "A", text: "Prompt first, think later. There's a working demo before the cocoa cools", primary: "DASHER", secondary: "BLITZEN" },
+      { id: "B", text: "Write the spec and the phases, then hand the agents a proper plan", primary: "DONNER", secondary: "PRANCER" },
+      { id: "C", text: "Post the idea and let your followers vote on the features", primary: "DANCER", secondary: "CUPID" },
+      { id: "D", text: "Sketch a rough plan while the first agent is already scaffolding", primary: "VIXEN", secondary: "COMET" }
     ]
   },
   {
     id: 2,
-    text: "The latest and greatest AI model just dropped. You:",
+    text: "Your coding agent is deep in a long task. You're:",
     options: [
-      { id: "A", text: "Had early access and/or have already started building with it 😎" },
-      { id: "B", text: "Read the benchmarks, compare specs, run your own evals" },
-      { id: "C", text: "Check X: 'Is this actually better or just hype?'" },
-      { id: "D", text: "Test it against your current model, compare outputs, switch only if it's actually better" }
+      { id: "A", text: "Reading every diff as it lands and checking it against the plan", primary: "PRANCER", secondary: "DONNER" },
+      { id: "B", text: "Running the same task in another tool to see which does it better", primary: "COMET", secondary: "VIXEN" },
+      { id: "C", text: "Spinning up three more agents on three other ideas", primary: "BLITZEN", secondary: "DASHER" },
+      { id: "D", text: "In the group chat helping someone untangle their setup", primary: "CUPID", secondary: "RUDOLPH" }
+    ]
+  },
+  {
+    id: 3,
+    text: "How long is the leash on your agents?",
+    options: [
+      { id: "A", text: "I watch the logs and step in the second it drifts off course", primary: "RUDOLPH", secondary: "PRANCER" },
+      { id: "B", text: "Depends on the job: auto mode for small stuff, plan mode for the big things", primary: "VIXEN", secondary: "COMET" },
+      { id: "C", text: "Rules file and guardrails first, then the whole fleet runs on its own", primary: "DONNER", secondary: "BLITZEN" },
+      { id: "D", text: "What leash? Full send, and I'm posting the chaos", primary: "DASHER", secondary: "DANCER" }
+    ]
+  },
+  {
+    id: 4,
+    text: "Another 'best model ever' just dropped. You:",
+    options: [
+      { id: "A", text: "Post your hot take within the hour. It's a GAMECHANGER (again)", primary: "DANCER", secondary: "DASHER" },
+      { id: "B", text: "Write the 'what actually changed' breakdown so nobody else has to", primary: "CUPID", secondary: "DONNER" },
+      { id: "C", text: "Add it to the rotation tonight, next to the five you already use", primary: "COMET", secondary: "BLITZEN" },
+      { id: "D", text: "Trust nothing until it passes your own evals on your own bugs", primary: "PRANCER", secondary: "RUDOLPH" }
     ]
   },
   {
     id: 5,
-    text: "When building with AI, you use:",
+    text: "It's 2am and an agent just broke production. You:",
     options: [
-      { id: "A", text: "Different models for different tasks - certain models for planning, for execution, and for reviewing" },
-      { id: "B", text: "One model for everything, that one who's never let you down" },
-      { id: "C", text: "Whatever model your X feed says is best right now" },
-      { id: "D", text: "The best model that balances performance and cost - gotta maximize ROI" }
+      { id: "A", text: "Launch three agents with three different fixes and keep whichever passes", primary: "BLITZEN", secondary: "COMET" },
+      { id: "B", text: "Ask the community if anyone has hit this, then write up the fix for the next person", primary: "CUPID", secondary: "DANCER" },
+      { id: "C", text: "Read the stack trace yourself and don't sleep until you find the root cause", primary: "RUDOLPH", secondary: "PRANCER" },
+      { id: "D", text: "Roll back, patch, redeploy. Ten minutes, then on to the next thing", primary: "DASHER", secondary: "VIXEN" }
     ]
   },
   {
     id: 6,
-    text: "Your AI project is ready. Launch strategy:",
+    text: "Your AI toolbox looks like:",
     options: [
-      { id: "A", text: "Ship it, tweet it, already building v2" },
-      { id: "B", text: "Perfect the landing page, docs, edge cases...then maybe launch next week" },
-      { id: "C", text: "Tweet 'Introducing...' rally the community, celebrate the launch together" },
-      { id: "D", text: "Soft launch first, gather data, iterate, then go big" }
+      { id: "A", text: "An orchestrator with sub-agents, each with a role, documented so the team can run it", primary: "DONNER", secondary: "CUPID" },
+      { id: "B", text: "Everything open at once. Your laptop fans sound like a sleigh taking off", primary: "BLITZEN", secondary: "DANCER" },
+      { id: "C", text: "One trusted setup you've tuned for months and know inside out", primary: "PRANCER", secondary: "RUDOLPH" },
+      { id: "D", text: "A different tool for every job: one plans, one builds, one reviews", primary: "COMET", secondary: "VIXEN" }
     ]
   },
   {
     id: 7,
-    text: "How do you feel about the pace of AI development?",
+    text: "Launch day! You're:",
     options: [
-      { id: "A", text: "FASTER! I feed on chaos and new releases! 🔥" },
-      { id: "B", text: "Chillll: Slow down and fix your bugs first! 🐛" },
-      { id: "C", text: "Every model gets a 'GAMECHANGER' tweet (I mean it every time) 😅" },
-      { id: "D", text: "Enjoying the ride: cheaper models, smarter AI, more building 🚀" }
+      { id: "A", text: "Soft launching, watching the numbers, then going big", primary: "VIXEN", secondary: "DONNER" },
+      { id: "B", text: "Glued to the error logs, hotfixing before anyone notices", primary: "RUDOLPH", secondary: "PRANCER" },
+      { id: "C", text: "Already building v2. It shipped an hour ago", primary: "DASHER", secondary: "BLITZEN" },
+      { id: "D", text: "Throwing the launch party: live demo, shoutouts, everyone's invited", primary: "DANCER", secondary: "CUPID" }
+    ]
+  },
+  {
+    id: 8,
+    text: "Your personal AI agent spends most of its day:",
+    options: [
+      { id: "A", text: "Doing a bit of everything: booking flights, fixing scripts, ordering reindeer feed", primary: "COMET", secondary: "RUDOLPH" },
+      { id: "B", text: "Running your calendar, inbox and weekly plan like a chief of staff", primary: "DONNER", secondary: "VIXEN" },
+      { id: "C", text: "Answering questions and drafting tutorials for your community", primary: "CUPID", secondary: "DANCER" },
+      { id: "D", text: "Kicking off new side projects while you sleep", primary: "BLITZEN", secondary: "DASHER" }
+    ]
+  },
+  {
+    id: 9,
+    text: "The other builders come to you for:",
+    options: [
+      { id: "A", text: "The review that makes it clean enough to gift-wrap", primary: "PRANCER", secondary: "DONNER" },
+      { id: "B", text: "Knowing what to build next, and already having it half done", primary: "VIXEN", secondary: "DASHER" },
+      { id: "C", text: "Finding the bug nobody else can, in whatever stack it's hiding", primary: "RUDOLPH", secondary: "COMET" },
+      { id: "D", text: "The hype. You make every ship feel like Christmas morning", primary: "DANCER", secondary: "CUPID" }
     ]
   }
 ];
 
-export const RESULTS = {
+export interface ReindeerResult {
+  id: ReindeerId;
+  title: string;
+  description: string;
+  traits: string[];
+  shareText: string;
+}
+
+export const RESULTS: Record<ReindeerId, ReindeerResult> = {
   DASHER: {
     id: "DASHER",
     title: "Dasher - The Rapid Prototyper",
@@ -145,7 +208,7 @@ export const RESULTS = {
 };
 
 export const QUIZ_CONFIG = {
-  totalQuestions: 7,
+  totalQuestions: QUESTIONS.length,
   showProgressBar: true,
   showQuestionNumber: true,
   allowBack: false,

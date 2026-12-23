@@ -18,6 +18,8 @@ const reindeerImages: Record<string, string> = {
 
 interface ResultCardProps {
   result: string;
+  /** Second-best match; absent when the result came from a shared link. */
+  runnerUp?: string | null;
   onRetake: () => void;
   showShareModal: boolean;
   setShowShareModal: (show: boolean) => void;
@@ -26,6 +28,7 @@ interface ResultCardProps {
 
 export function ResultCard({
   result,
+  runnerUp,
   onRetake,
   showShareModal,
   setShowShareModal,
@@ -34,6 +37,8 @@ export function ResultCard({
   const [hasScrolled, setHasScrolled] = useState(false);
   const reindeerResult = RESULTS[result as keyof typeof RESULTS];
   const imagePath = `/images/${reindeerImages[result]}`;
+  const runnerUpResult = runnerUp ? RESULTS[runnerUp as keyof typeof RESULTS] : null;
+  const runnerUpName = runnerUpResult?.title.split(' - ')[0];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -72,6 +77,9 @@ export function ResultCard({
         {reindeerResult.traits.map((trait, index) => (
           <span key={index} className="trait-tag">{trait}</span>
         ))}
+        {runnerUpName && (
+          <span className="trait-tag">With a {runnerUpName} streak</span>
+        )}
       </div>
       <p>{reindeerResult.description}</p>
       

@@ -34,14 +34,15 @@ Tests are located in `src/lib/__tests__/` and use the pattern `*.test.ts`.
 - Client-side only (`'use client'` directive)
 
 **Scoring System** (`src/lib/scoring-system.ts`)
-- Complex trait-based scoring that maps answers to 6 core traits: speed, precision, community, strategy, social, versatility
-- Each question/answer combination has specific trait weights defined in `ANSWER_WEIGHTS`
-- `calculateResult()` function analyzes trait scores with special logic for each reindeer (COMET, CUPID, DANCER, BLITZEN, DASHER, RUDOLPH, PRANCER, DONNER, VIXEN)
-- Order matters: checks are sequential with specific conditions to prevent overlaps
+- Points grid: every answer option names a `primary` reindeer (3 points) and a `secondary` reindeer (1 point); the highest total wins
+- `rankReindeer()` returns all reindeer best match first (the second entry is the runner-up shown on the result card); `calculateResult()` returns the winner
+- Ties go to the reindeer whose primary answer was picked most recently
+- Scores are compared against a per-reindeer baseline built from optional `pickRate` values on options, so popular answers don't make one reindeer dominate; with no pick rates it has no effect
 
 **Content Management** (`src/lib/quiz-content.ts`)
 - Single source of truth for all quiz content: questions, results, config
-- 7 questions with 4 options each (A, B, C, D)
+- 9 questions with 4 options each (A, B, C, D); each option carries its `primary` and `secondary` reindeer
+- The grid is balanced: every reindeer is primary on 4 options and secondary on 4, and no question offers a reindeer twice
 - 9 reindeer personalities with descriptions and share text
 - Quiz configuration (URLs, hashtags, progress settings)
 
@@ -53,14 +54,12 @@ Tests are located in `src/lib/__tests__/` and use the pattern `*.test.ts`.
 ### Data Flow
 
 1. User answers questions → answers stored as `Record<number, string>` (questionId → answerId)
-2. After final question → `calculateResult(answers)` computes trait scores and determines reindeer
+2. After final question → `rankReindeer(answers)` totals the points and returns the winner and runner-up
 3. Result displayed with sharing options
 
 ### Key Design Patterns
 
-**Trait-Based Matching**: The scoring system doesn't directly map answers to reindeer. Instead, it builds a trait profile and uses conditional logic to match the best reindeer based on primary/secondary traits and special conditions.
-
-**Sequential Checking**: Reindeer determination follows a specific order (COMET → CUPID → DANCER → BLITZEN → DASHER → RUDOLPH → PRANCER → DONNER → VIXEN) with increasingly specific conditions to ensure accurate matching.
+**Balanced Grid**: Result spread comes from the data, not from special-case logic. Questions times 4 must divide evenly by the number of reindeer (9 questions x 4 options = 36 = 4 per reindeer). Letters carry no meaning: which reindeer sits behind option A changes every question.
 
 **Static Generation**: No database or backend - all content is static TypeScript objects, making the app fast and easily deployable.
 
@@ -76,7 +75,7 @@ Keep the festive, holiday/winter/Christmas/Santa theme consistent:
 
 ## Testing
 
-The scoring system has comprehensive tests in `src/lib/__tests__/scoring-system.test.ts` that verify each reindeer can be matched with specific answer patterns. When modifying scoring logic, ensure all reindeer remain reachable.
+`src/lib/__tests__/scoring-system.test.ts` checks that the grid is balanced, that every reindeer is reachable, and simulates every possible answer combination to make sure each reindeer gets a fair share of results (about 11% each). When editing questions or scoring, keep these passing.
 
 ## Coding Guidelines
 

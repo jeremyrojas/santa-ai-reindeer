@@ -1,182 +1,83 @@
-// scoring-system.ts
+import { QUESTIONS, RESULTS, QuizQuestion, ReindeerId } from './quiz-content';
 
-type TraitScores = {
-  speed: number;
-  precision: number;
-  community: number;
-  strategy: number;
-  social: number;
-  versatility: number;
-};
+export const PRIMARY_POINTS = 3;
+export const SECONDARY_POINTS = 1;
 
-type AnswerWeight = {
-  [trait in keyof TraitScores]?: number;
-};
+const REINDEER_IDS = Object.keys(RESULTS) as ReindeerId[];
 
-type QuestionWeights = {
-  [key: string]: AnswerWeight;
-};
-
-type AnswerWeights = {
-  [key: string]: QuestionWeights;
-};
-
-export const ANSWER_WEIGHTS: AnswerWeights = {
-  Q1: {
-    A: { speed: 2, versatility: 1 },
-    B: { precision: 2, versatility: 1 },
-    C: { social: 1, community: 1, versatility: 1 },
-    D: { strategy: 2, versatility: 1 }
-  },
-  Q2: {
-    A: { speed: 2, versatility: 1 },
-    B: { precision: 2, versatility: 1 },
-    C: { community: 2, versatility: 1 },
-    D: { strategy: 2, versatility: 1 }
-  },
-  Q3: {
-    A: { speed: 2, versatility: 1 },
-    B: { precision: 2, versatility: 1 },
-    C: { community: 2, versatility: 1 },
-    D: { strategy: 2, versatility: 1 }
-  },
-  Q4: {
-    A: { speed: 2, versatility: 1 },
-    B: { precision: 2, versatility: 1 },
-    C: { social: 2, versatility: 1 },
-    D: { strategy: 2, versatility: 1 }
-  },
-  Q5: {
-    A: { speed: 1, versatility: 3 },
-    B: { precision: 2 },
-    C: { social: 2 },
-    D: { strategy: 2 }
-  },
-  Q6: {
-    A: { speed: 2, versatility: 1 },
-    B: { precision: 2, versatility: 1 },
-    C: { social: 2, versatility: 1 },
-    D: { strategy: 2, versatility: 1 }
-  },
-  Q7: {
-    A: { speed: 2, versatility: 1 },
-    B: { precision: 2, versatility: 1 },
-    C: { social: 2, versatility: 1 },
-    D: { strategy: 2, versatility: 1 }
-  }
-};
-
-function countEarlyAnswers(answers: Record<number, string>, targetAnswer: string): number {
-  return [1, 2, 3, 4].filter(q => answers[q] === targetAnswer).length;
+interface Baseline {
+  mean: number;
+  spread: number;
 }
 
-export function calculateResult(answers: Record<number, string>): string {
-  const scores: TraitScores = {
-    speed: 0,
-    precision: 0,
-    community: 0,
-    strategy: 0,
-    social: 0,
-    versatility: 0
-  };
+function pointsFor(reindeer: ReindeerId, primary: ReindeerId, secondary: ReindeerId): number {
+  if (reindeer === primary) return PRIMARY_POINTS;
+  if (reindeer === secondary) return SECONDARY_POINTS;
+  return 0;
+}
 
-  // Calculate scores
-  Object.entries(answers).forEach(([question, answer]) => {
-    const questionNum = `Q${question}`;
-    const weights = ANSWER_WEIGHTS[questionNum]?.[answer] || {};
-    
-    Object.entries(weights).forEach(([trait, value]) => {
-      if (trait in scores) {
-        scores[trait as keyof TraitScores] += value;
-      }
+/**
+ * What an average quiz taker scores for each reindeer, given how often each
+ * option gets picked. Scores are judged against this baseline so a reindeer
+ * attached to popular answers doesn't swallow everyone. With a balanced grid
+ * and no pickRate data every baseline is identical and this changes nothing.
+ */
+export function buildBaselines(questions: QuizQuestion[]): Record<ReindeerId, Baseline> {
+  const entries = REINDEER_IDS.map((reindeer) => {
+    let mean = 0;
+    let variance = 0;
+    questions.forEach(({ options }) => {
+      const unset = options.filter((o) => o.pickRate === undefined).length;
+      const claimed = options.reduce((sum, o) => sum + (o.pickRate ?? 0), 0);
+      const fallbackRate = unset > 0 ? Math.max(0, 1 - claimed) / unset : 0;
+      let questionMean = 0;
+      let questionSquares = 0;
+      options.forEach((o) => {
+        const rate = o.pickRate ?? fallbackRate;
+        const points = pointsFor(reindeer, o.primary, o.secondary);
+        questionMean += rate * points;
+        questionSquares += rate * points * points;
+      });
+      mean += questionMean;
+      variance += questionSquares - questionMean * questionMean;
     });
+    return [reindeer, { mean, spread: Math.sqrt(variance) || 1 }] as const;
+  });
+  return Object.fromEntries(entries) as Record<ReindeerId, Baseline>;
+}
+
+const DEFAULT_BASELINES = buildBaselines(QUESTIONS);
+
+/**
+ * Ranks every reindeer for a set of answers, best match first.
+ * Ties go to the reindeer whose primary answer was picked most recently.
+ */
+export function rankReindeer(
+  answers: Record<number, string>,
+  questions: QuizQuestion[] = QUESTIONS
+): ReindeerId[] {
+  const baselines = questions === QUESTIONS ? DEFAULT_BASELINES : buildBaselines(questions);
+  const points = Object.fromEntries(REINDEER_IDS.map((id) => [id, 0])) as Record<ReindeerId, number>;
+  const lastPrimaryPick = Object.fromEntries(REINDEER_IDS.map((id) => [id, -1])) as Record<ReindeerId, number>;
+
+  questions.forEach((question, index) => {
+    // Unknown or missing answers are ignored rather than trusted
+    const option = question.options.find((o) => o.id === answers[question.id]);
+    if (!option) return;
+    points[option.primary] += PRIMARY_POINTS;
+    points[option.secondary] += SECONDARY_POINTS;
+    lastPrimaryPick[option.primary] = index;
   });
 
-  // Count unique answer types (A, B, C, D)
-  const uniqueAnswers = new Set(Object.values(answers)).size;
+  const fit = (id: ReindeerId) => (points[id] - baselines[id].mean) / baselines[id].spread;
 
-  // Early pattern analysis
-  const earlyCCount = countEarlyAnswers(answers, 'C');
-  const earlyACount = countEarlyAnswers(answers, 'A');
+  return [...REINDEER_IDS].sort((a, b) => {
+    const gap = fit(b) - fit(a);
+    if (Math.abs(gap) > 1e-9) return gap;
+    return lastPrimaryPick[b] - lastPrimaryPick[a];
+  });
+}
 
-  // Check for COMET first
-  if (
-    answers[5] === 'A' &&
-    uniqueAnswers >= 4 &&
-    scores.versatility >= 6 &&
-    Object.entries(scores)
-      .filter(([trait]) => trait !== 'versatility')
-      .every(([, score]) => score > 0)
-  ) {
-    return 'COMET';
-  }
-
-  const sortedTraits = Object.entries(scores)
-    .filter(([trait]) => trait !== 'versatility')
-    .sort(([, a], [, b]) => b - a);
-  
-  const [primaryTrait, primaryScore] = sortedTraits[0];
-  const [secondaryTrait, secondaryScore] = sortedTraits[1];
-
-  // CUPID specific check - must have strong early community presence
-  if (earlyCCount >= 3 && scores.community >= 5 && scores.speed > 0) {
-    return 'CUPID';
-  }
-
-  // DANCER check
-  if (primaryTrait === 'social' && scores.community >= 2) {
-    return 'DANCER';
-  }
-
- // BLITZEN check - strong speed with community balance
-  if (
-    scores.speed >= 4 && // Lower speed minimum
-    scores.community >= 4 &&
-    earlyACount >= 1 && // Only require one early A to show speed focus
-    Math.abs(scores.speed - scores.community) <= 4 &&
-    // Add condition to prevent Dasher overlap
-    scores.community + scores.social >= 4 // Ensure significant community/social presence
-  ) {
-    return 'BLITZEN';
-  }
-
-  // DASHER check - pure speed focus
-  if (primaryTrait === 'speed' && secondaryTrait !== 'strategy' && scores.speed >= 8) {
-    return 'DASHER';
-  }
-
-  // RUDOLPH check
-  if (primaryTrait === 'precision' && scores.community > 0 && scores.strategy <= scores.community) {
-    return 'RUDOLPH';
-  }
-
-  // PRANCER check
-  if (primaryTrait === 'precision' && scores.strategy > scores.community) {
-    return 'PRANCER';
-  }
-
-  // VIXEN check - Speed + Strategy creative blend (must have both traits balanced)
-  if (((primaryTrait === 'strategy' && secondaryTrait === 'speed') ||
-      (primaryTrait === 'speed' && secondaryTrait === 'strategy')) && 
-      primaryScore - secondaryScore <= 4 &&
-      scores.speed >= 4 &&
-      scores.strategy >= 4) {
-    return 'VIXEN';
-  }
-
-  // DONNER check - Pure strategy focus
-  if (primaryTrait === 'strategy') {
-    return 'DONNER';
-  }
-
-  // Fallback
-  const traitToReindeer: Record<string, string> = {
-    'speed': 'DASHER',
-    'precision': 'PRANCER',
-    'community': 'CUPID',
-    'strategy': 'DONNER',
-    'social': 'DANCER'
-  };
-
-  return traitToReindeer[primaryTrait] || 'COMET';
+export function calculateResult(answers: Record<number, string>): ReindeerId {
+  return rankReindeer(answers)[0];
 }

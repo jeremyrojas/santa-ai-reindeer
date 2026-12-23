@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { QUESTIONS, RESULTS, QUIZ_CONFIG } from '@/lib/quiz-content';
 import { rankReindeer } from '@/lib/scoring-system';
+import { trackQuizFinished } from '@/lib/quiz-analytics';
 import { ResultCard } from '@/components/ResultCard';
 import { QuestionScreen } from '@/components/QuestionScreen';
 import { StartScreen } from '@/components/StartScreen';
@@ -49,9 +50,10 @@ function QuizContent() {
     setAnswers(newAnswers);
 
     if (questionId === QUIZ_CONFIG.totalQuestions) {
-      const [reindeerResult, closeSecond] = rankReindeer(newAnswers);
-      setResult(reindeerResult);
-      setRunnerUp(closeSecond);
+      const ranking = rankReindeer(newAnswers);
+      setResult(ranking[0]);
+      setRunnerUp(ranking[1]);
+      trackQuizFinished(newAnswers, ranking);
     } else {
       setCurrentQuestion(questionId + 1);
     }

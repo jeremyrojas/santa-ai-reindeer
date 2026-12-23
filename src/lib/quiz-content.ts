@@ -33,6 +33,8 @@ export interface QuizOption {
 export interface QuizQuestion {
   id: number;
   text: string;
+  /** Reindeer standing next to the question. Decoration only, each appears once. */
+  host: ReindeerId;
   options: QuizOption[];
 }
 
@@ -44,6 +46,7 @@ export const QUESTIONS: QuizQuestion[] = [
   {
     id: 1,
     text: "You have an app idea. You:",
+    host: "RUDOLPH",
     options: [
       { id: "A", text: "Dive into prompting ASAP in your AI tool of choice", primary: "DASHER", secondary: "BLITZEN" },
       { id: "B", text: "Research AI tools, compare LLMs, plan the perfect MVP, then execute flawlessly", primary: "PRANCER", secondary: "RUDOLPH" },
@@ -54,6 +57,7 @@ export const QUESTIONS: QuizQuestion[] = [
   {
     id: 2,
     text: "All year the lead flipped between Claude and ChatGPT/Codex every couple of months. You:",
+    host: "PRANCER",
     options: [
       { id: "A", text: "Switched every time the lead flipped. Loyalty is for people who don't ship", primary: "COMET", secondary: "DASHER" },
       { id: "B", text: "Ran the same evals on every release to see who actually won", primary: "RUDOLPH", secondary: "PRANCER" },
@@ -64,6 +68,7 @@ export const QUESTIONS: QuizQuestion[] = [
   {
     id: 3,
     text: "You're about to hit your usage limit mid-build. You:",
+    host: "DASHER",
     options: [
       { id: "A", text: "Jump to another AI tool and keep going. No time to wait", primary: "COMET", secondary: "DASHER" },
       { id: "B", text: "Wait for the reset. Bathroom, coffee, touch grass", primary: "RUDOLPH", secondary: "PRANCER" },
@@ -74,6 +79,7 @@ export const QUESTIONS: QuizQuestion[] = [
   {
     id: 4,
     text: "This year brought a new must-try AI app, feature or AI model every week. Honestly, you:",
+    host: "CUPID",
     options: [
       { id: "A", text: "Tried every single one the day it dropped", primary: "BLITZEN", secondary: "DANCER" },
       { id: "B", text: "Stay focused on shipping, will try it out when I breathe for air", primary: "DASHER", secondary: "DONNER" },
@@ -84,6 +90,7 @@ export const QUESTIONS: QuizQuestion[] = [
   {
     id: 5,
     text: "Personal agents became a thing this year (Grokbot, Muse, ChatGPT Dots, Claude Duet). How's yours going?",
+    host: "DONNER",
     options: [
       { id: "A", text: "Running 24/7, shipping side projects while you sleep", primary: "BLITZEN", secondary: "COMET" },
       { id: "B", text: "Tried a few and wasn't feeling it", primary: "PRANCER", secondary: "DASHER" },
@@ -94,6 +101,7 @@ export const QUESTIONS: QuizQuestion[] = [
   {
     id: 6,
     text: "Your 2026 AI toolkit is:",
+    host: "COMET",
     options: [
       { id: "A", text: "Claude for this, Codex for that, something else for the rest", primary: "COMET", secondary: "DONNER" },
       { id: "B", text: "Open source tools all the way", primary: "RUDOLPH", secondary: "CUPID" },
@@ -104,6 +112,7 @@ export const QUESTIONS: QuizQuestion[] = [
   {
     id: 7,
     text: "Early this year everyone wanted a skill for everything. Now people say the models are good enough without them. You:",
+    host: "VIXEN",
     options: [
       { id: "A", text: "Never bothered. Prompt and ship", primary: "DASHER", secondary: "BLITZEN" },
       { id: "B", text: "Deleted most of them. The model does fine without", primary: "PRANCER", secondary: "RUDOLPH" },
@@ -114,6 +123,7 @@ export const QUESTIONS: QuizQuestion[] = [
   {
     id: 8,
     text: "Local models and Mac Studios were everywhere this year. Your setup:",
+    host: "DANCER",
     options: [
       { id: "A", text: "A laptop and a frontier subscription. Hardware is someone else's problem, you ship", primary: "DASHER", secondary: "VIXEN" },
       { id: "B", text: "A tuned local rig running models you benchmarked and quantized yourself", primary: "RUDOLPH", secondary: "COMET" },
@@ -124,6 +134,7 @@ export const QUESTIONS: QuizQuestion[] = [
   {
     id: 9,
     text: "You're wrapping up for the day or heading out. Your agents:",
+    host: "BLITZEN",
     options: [
       { id: "A", text: "Keep going in the cloud. You kick off three more tasks from your phone on the way out", primary: "BLITZEN", secondary: "COMET" },
       { id: "B", text: "Stop. Nothing runs while you're not around to check on it", primary: "PRANCER", secondary: "RUDOLPH" },
@@ -209,9 +220,6 @@ export const RESULTS: Record<ReindeerId, ReindeerResult> = {
 
 export const QUIZ_CONFIG = {
   totalQuestions: QUESTIONS.length,
-  showProgressBar: true,
-  showQuestionNumber: true,
-  allowBack: false,
   shareBaseUrl: "https://www.aireindeerquiz.com",
   shareHashtag: "AIReindeerQuiz"
 };

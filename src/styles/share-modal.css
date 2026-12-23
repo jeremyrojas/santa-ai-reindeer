@@ -1,0 +1,62 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 16, 14, 0.8);
+}
+
+.share-modal {
+  width: 90%;
+  max-width: 380px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--pine-raised);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.share-modal h3 {
+  margin: 0 0 18px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.share-options {
+  display: grid;
+  gap: 10px;
+}
+
+.share-option-button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  padding: 0 18px;
+  border-radius: 16px;
+  background: var(--pine);
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.share-option-button svg {
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .share-option-button:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+}
+
+.close-modal {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  font-weight: 600;
+  color: var(--snow-soft);
+}

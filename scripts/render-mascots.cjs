@@ -4,10 +4,12 @@
  * anything in src/lib/mascots.
  *
  *   public/images/3d/*.webp   see-through posters shown while Three.js loads
- *   public/images/*.png       square portraits used by the generated share card
+ *   public/images/*.png       square portraits
  *   public/og/*.png           static share cards
+ *   public/*icon*, android-*  favicon and home screen icons (Rudolph's head)
  *
- * Needs Playwright with Chromium, which is not a dependency of this project.
+ * Needs Playwright with Chromium, which is not a dependency of this project, and a network
+ * connection for the web font on the share cards.
  */
 const fs = require('fs');
 const path = require('path');
@@ -21,17 +23,69 @@ const PORTRAITS = {
   CUPID: '4_cupid', RUDOLPH: '5_rudolph', VIXEN: '6_vixen',
   COMET: '7_comet', DONNER: '8_donner', DANCER: '9_dancer',
 };
-// Where the round portrait sits inside the 1200x630 share card.
-const CARD_PORTRAIT = { left: 509, top: 114, size: 182 };
+const BULBS = ['#FF5A4F', '#FFC83D', '#3FD08F', '#62B0FF', '#FF8A3D', '#FF8CC6', '#A48BFF', '#FF5A4F', '#FFC83D'];
 
 const inRoot = (...parts) => path.join(ROOT, ...parts);
-const dataUrl = file => `data:image/png;base64,${fs.readFileSync(file).toString('base64')}`;
+
+/** The 1200x630 picture social networks show for a shared result, in the look of the site. */
+function shareCard({ title, traits }, name, art) {
+  const [reindeer, role] = title.split(' - ');
+  const lights = BULBS.map((color, index) => {
+    const x = 67 + index * 133.3;
+    return `
+      <path d="M${x - 67} 12 Q${x} 52 ${x + 67} 12" fill="none" stroke="#4F8073" stroke-width="4"/>
+      <circle cx="${x}" cy="58" r="34" fill="${color}" opacity=".2"/>
+      <rect x="${x - 6}" y="30" width="12" height="14" rx="3" fill="#4F8073"/>
+      <ellipse cx="${x}" cy="58" rx="13" ry="18" fill="${color}"/>`;
+  }).join('');
+  return `
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800">
+    <div id="card" class="mascot-${name}" style="position:relative;width:1200px;height:630px;overflow:hidden;background:#0C2B26;color:#F4F7EC;font-family:'Bricolage Grotesque'">
+      <div class="mascot-glow" style="inset:auto;left:-90px;top:-20px;width:760px;height:760px"></div>
+      <svg width="1200" height="110" style="position:absolute;left:0;top:0">${lights}</svg>
+      <img src="${art}" style="position:absolute;left:0;top:62px;width:580px">
+      <div style="position:absolute;left:590px;right:48px;top:112px;bottom:40px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:92px;font-weight:800;line-height:1;letter-spacing:-.035em">I'm ${reindeer}</div>
+        <div style="margin-top:14px;font-size:42px;font-weight:600;line-height:1.1;color:#FFC83D">${role}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px">
+          ${traits.map(trait => `<span style="padding:10px 20px;border-radius:24px;background:#17423A;font-size:26px;font-weight:600">${trait}</span>`).join('')}
+        </div>
+        <div style="margin-top:36px;font-size:30px;font-weight:600;color:#D5E4DB">Which of Santa's AI Reindeer are you?</div>
+      </div>
+    </div>`;
+}
+
+/** Packs PNGs into one .ico file, which is a small directory followed by the images. */
+function packIco(images) {
+  const header = Buffer.alloc(6 + 16 * images.length);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(images.length, 4);
+  let offset = header.length;
+  images.forEach(({ size, png }, index) => {
+    const entry = 6 + 16 * index;
+    header.writeUInt8(size, entry);
+    header.writeUInt8(size, entry + 1);
+    header.writeUInt16LE(1, entry + 4);
+    header.writeUInt16LE(32, entry + 6);
+    header.writeUInt32LE(png.length, entry + 8);
+    header.writeUInt32LE(offset, entry + 12);
+    offset += png.length;
+  });
+  return Buffer.concat([header, ...images.map(({ png }) => png)]);
+}
 
 async function main() {
   const bundle = await esbuild.build({
     entryPoints: [inRoot('src/lib/mascots/stage.ts')],
     bundle: true, minify: true, write: false, format: 'iife', globalName: 'Mascots',
   });
+  const content = await esbuild.build({
+    entryPoints: [inRoot('src/lib/quiz-content.ts')],
+    bundle: true, write: false, format: 'cjs',
+  });
+  const contentModule = { exports: {} };
+  new Function('module', 'exports', content.outputFiles[0].text)(contentModule, contentModule.exports);
+  const { RESULTS } = contentModule.exports;
   const css = fs.readFileSync(inRoot('src/styles/mascot.css'), 'utf8');
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const page = await browser.newPage({ viewport: { width: 1200, height: 1024 } });
@@ -40,17 +94,17 @@ async function main() {
   await page.addScriptTag({ content: bundle.outputFiles[0].text });
   fs.mkdirSync(inRoot('public/images/3d'), { recursive: true });
 
-  const still = (subject, width, height, type) =>
-    page.evaluate(async ([subject, width, height, type, seconds]) => {
+  const still = (subject, width, height, type, withProps = true) =>
+    page.evaluate(async ([subject, width, height, type, seconds, withProps]) => {
       const canvas = document.createElement('canvas');
       canvas.style.cssText = `width:${width}px;height:${height}px`;
       document.querySelector('main').replaceChildren(canvas);
-      const stage = new window.Mascots.MascotStage({ canvas, subject });
+      const stage = new window.Mascots.MascotStage({ canvas, subject, withProps });
       stage.render(seconds);
       const url = canvas.toDataURL(type, 0.9);
       stage.dispose();
       return url;
-    }, [subject, width, height, type, POSE_SECONDS]);
+    }, [subject, width, height, type, POSE_SECONDS, withProps]);
 
   const savePoster = async (subject, width, height, name) => {
     const url = await still(subject, width, height, 'image/webp');
@@ -73,18 +127,36 @@ async function main() {
     const portrait = inRoot('public/images', `${file}.png`);
     await page.locator('.mascot-backdrop').screenshot({ path: portrait });
 
-    const card = inRoot('public/og', `${name}.png`);
-    const { left, top, size } = CARD_PORTRAIT;
-    await page.evaluate(([card, portrait, left, top, size]) => {
-      document.querySelector('main').innerHTML = `
-        <div id="card" style="position:relative;width:1200px;height:630px">
-          <img src="${card}">
-          <img src="${portrait}" style="position:absolute;left:${left}px;top:${top}px;width:${size}px;border-radius:50%">
-        </div>`;
-      return Promise.all([...document.images].map(image => image.decode()));
-    }, [dataUrl(card), dataUrl(portrait), left, top, size]);
-    await page.locator('#card').screenshot({ path: card });
+    await page.evaluate(async html => {
+      document.querySelector('main').innerHTML = html;
+      const sheet = document.querySelector('main link');
+      await new Promise((resolve, reject) => { sheet.onload = resolve; sheet.onerror = reject; });
+      await Promise.all([400, 600, 800].map(weight => document.fonts.load(`${weight} 40px "Bricolage Grotesque"`)));
+      await document.querySelector('main img').decode();
+    }, shareCard(RESULTS[subject], name, art));
+    await page.locator('#card').screenshot({ path: inRoot('public/og', `${name}.png`) });
   }
+
+  // Rounded for browser tabs. Phones cut their own shape, so those icons fill the square.
+  const head = await still('RUDOLPH', 1000, 1000, 'image/png', false);
+  const icon = async (size, radius) => {
+    await page.evaluate(async ([head, size, radius]) => {
+      document.querySelector('main').innerHTML = `
+        <div id="icon" style="position:relative;width:${size}px;height:${size}px;border-radius:${radius * 100}%;overflow:hidden;background:#FFC83D">
+          <img src="${head}" style="position:absolute;left:-32%;top:-30%;width:164%">
+        </div>`;
+      await document.querySelector('main img').decode();
+    }, [head, size, radius]);
+    return page.locator('#icon').screenshot({ omitBackground: true });
+  };
+  const tabIcons = [];
+  for (const size of [16, 32, 48]) tabIcons.push({ size, png: await icon(size, 0.22) });
+  fs.writeFileSync(inRoot('public/favicon.ico'), packIco(tabIcons));
+  fs.writeFileSync(inRoot('public/favicon-16x16.png'), tabIcons[0].png);
+  fs.writeFileSync(inRoot('public/favicon-32x32.png'), tabIcons[1].png);
+  fs.writeFileSync(inRoot('public/apple-touch-icon.png'), await icon(180, 0));
+  fs.writeFileSync(inRoot('public/android-chrome-192x192.png'), await icon(192, 0));
+  fs.writeFileSync(inRoot('public/android-chrome-512x512.png'), await icon(512, 0));
   await browser.close();
 }
 

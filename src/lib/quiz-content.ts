@@ -179,14 +179,14 @@ export const RESULTS: Record<ReindeerId, ReindeerResult> = {
   DONNER: {
     id: "DONNER",
     title: "Donner - The Strategic Leader",
-    description: "You packed for this sleigh ride in July. Your agents each have a job, a schedule and a backup reindeer. Reindeer games? You wrote the rulebook, and it has an appendix. So when the fog rolls in and the whole herd panics, you take a sip of cocoa and turn to page 12.",
+    description: "You packed for this sleigh ride in July. Your agents each have a job, a schedule and a backup reindeer. Your planning doc is longer than Santa's list, and your agents have actually read it. So when one of them goes rogue on Christmas Eve and everyone panics, you take a sip of cocoa and roll it back.",
     traits: ["Strategic thinker", "Natural leader", "Master planner"],
     shareText: "I'm Donner, the strategic leader! 🎯 Discover your AI reindeer personality!"
   },
   CUPID: {
     id: "CUPID",
     title: "Cupid - The Community Catalyst",
-    description: "You fall for a new model every month, and this time it's serious. The group chat knows. The timeline knows. Your barista knows. You trade skills like Christmas cookies, and you're always in the replies. You love setting people up with their perfect AI tool, and you cry at every launch.",
+    description: "You fall for a new model every month, and this time it's serious. The group chat knows. The timeline knows. Your barista knows. You trade skills like Christmas cookies, and you're always in the replies. You love setting people up with their perfect AI tool, and you cry \"this changes everything!\" at every launch.",
     traits: ["Community builder", "Helper", "Knowledge sharer"],
     shareText: "I'm Cupid, the community champion! ❤️ Discover your AI reindeer personality!"
   },

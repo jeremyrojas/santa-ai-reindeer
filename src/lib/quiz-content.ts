@@ -43,92 +43,92 @@ export interface QuizQuestion {
 export const QUESTIONS: QuizQuestion[] = [
   {
     id: 1,
-    text: "You have a new app idea. Your first move:",
+    text: "You have an app idea. You:",
     options: [
-      { id: "A", text: "Prompt first, think later. There's a working demo before the cocoa cools", primary: "DASHER", secondary: "BLITZEN" },
-      { id: "B", text: "Write the spec and the phases, then hand the agents a proper plan", primary: "DONNER", secondary: "PRANCER" },
-      { id: "C", text: "Post the idea and let your followers vote on the features", primary: "DANCER", secondary: "CUPID" },
-      { id: "D", text: "Sketch a rough plan while the first agent is already scaffolding", primary: "VIXEN", secondary: "COMET" }
+      { id: "A", text: "Dive into prompting ASAP in your AI tool of choice", primary: "DASHER", secondary: "BLITZEN" },
+      { id: "B", text: "Research AI tools, compare LLMs, plan the perfect MVP, then execute flawlessly", primary: "PRANCER", secondary: "RUDOLPH" },
+      { id: "C", text: "Vibe-code, tweet progress, ask followers or subscribers what to add next", primary: "DANCER", secondary: "CUPID" },
+      { id: "D", text: "Make a planning.md file with phases 1-12, iterate systematically, and update after every commit", primary: "DONNER", secondary: "VIXEN" }
     ]
   },
   {
     id: 2,
-    text: "Your coding agent is deep in a long task. You're:",
+    text: "All year the lead flipped between Claude and ChatGPT/Codex every couple of months. You:",
     options: [
-      { id: "A", text: "Reading every diff as it lands and checking it against the plan", primary: "PRANCER", secondary: "DONNER" },
-      { id: "B", text: "Running the same task in another tool to see which does it better", primary: "COMET", secondary: "VIXEN" },
-      { id: "C", text: "Spinning up three more agents on three other ideas", primary: "BLITZEN", secondary: "DASHER" },
-      { id: "D", text: "In the group chat helping someone untangle their setup", primary: "CUPID", secondary: "RUDOLPH" }
+      { id: "A", text: "Switched every time the lead flipped. Loyalty is for people who don't ship", primary: "COMET", secondary: "DASHER" },
+      { id: "B", text: "Ran the same evals on every release to see who actually won", primary: "RUDOLPH", secondary: "PRANCER" },
+      { id: "C", text: "Posted 'Claude is back' or 'Codex is back' with every release, and meant it every time", primary: "CUPID", secondary: "DANCER" },
+      { id: "D", text: "Picked the one whose roadmap fits your plans and stopped watching the scoreboard", primary: "VIXEN", secondary: "DONNER" }
     ]
   },
   {
     id: 3,
-    text: "How long is the leash on your agents?",
+    text: "You're about to hit your usage limit mid-build. You:",
     options: [
-      { id: "A", text: "I watch the logs and step in the second it drifts off course", primary: "RUDOLPH", secondary: "PRANCER" },
-      { id: "B", text: "Depends on the job: auto mode for small stuff, plan mode for the big things", primary: "VIXEN", secondary: "COMET" },
-      { id: "C", text: "Rules file and guardrails first, then the whole fleet runs on its own", primary: "DONNER", secondary: "BLITZEN" },
-      { id: "D", text: "What leash? Full send, and I'm posting the chaos", primary: "DASHER", secondary: "DANCER" }
+      { id: "A", text: "Jump to another AI tool and keep going. No time to wait", primary: "COMET", secondary: "DASHER" },
+      { id: "B", text: "Wait for the reset. Bathroom, coffee, touch grass", primary: "RUDOLPH", secondary: "PRANCER" },
+      { id: "C", text: "Scroll X and hang out in the replies until the reset", primary: "CUPID", secondary: "DANCER" },
+      { id: "D", text: "Already on the top tier, so you buy a second plan and split the work across both", primary: "VIXEN", secondary: "BLITZEN" }
     ]
   },
   {
     id: 4,
-    text: "Another 'best model ever' just dropped. You:",
+    text: "This year brought a new must-try AI app, feature or AI model every week. Honestly, you:",
     options: [
-      { id: "A", text: "Post your hot take within the hour. It's a GAMECHANGER (again)", primary: "DANCER", secondary: "DASHER" },
-      { id: "B", text: "Write the 'what actually changed' breakdown so nobody else has to", primary: "CUPID", secondary: "DONNER" },
-      { id: "C", text: "Add it to the rotation tonight, next to the five you already use", primary: "COMET", secondary: "BLITZEN" },
-      { id: "D", text: "Trust nothing until it passes your own evals on your own bugs", primary: "PRANCER", secondary: "RUDOLPH" }
+      { id: "A", text: "Tried every single one the day it dropped", primary: "BLITZEN", secondary: "DANCER" },
+      { id: "B", text: "Stay focused on shipping, will try it out when I breathe for air", primary: "DASHER", secondary: "DONNER" },
+      { id: "C", text: "Waited for your favorite tech YouTuber's take before forming an opinion", primary: "CUPID", secondary: "RUDOLPH" },
+      { id: "D", text: "Tried one a week and kept only the ones that earned a spot", primary: "COMET", secondary: "PRANCER" }
     ]
   },
   {
     id: 5,
-    text: "It's 2am and an agent just broke production. You:",
+    text: "Personal agents became a thing this year (Grokbot, Muse, ChatGPT Dots, Claude Duet). How's yours going?",
     options: [
-      { id: "A", text: "Launch three agents with three different fixes and keep whichever passes", primary: "BLITZEN", secondary: "COMET" },
-      { id: "B", text: "Ask the community if anyone has hit this, then write up the fix for the next person", primary: "CUPID", secondary: "DANCER" },
-      { id: "C", text: "Read the stack trace yourself and don't sleep until you find the root cause", primary: "RUDOLPH", secondary: "PRANCER" },
-      { id: "D", text: "Roll back, patch, redeploy. Ten minutes, then on to the next thing", primary: "DASHER", secondary: "VIXEN" }
+      { id: "A", text: "Running 24/7, shipping side projects while you sleep", primary: "BLITZEN", secondary: "COMET" },
+      { id: "B", text: "Tried a few and wasn't feeling it", primary: "PRANCER", secondary: "DASHER" },
+      { id: "C", text: "Named, has a personality, and posts from its own account", primary: "DANCER", secondary: "CUPID" },
+      { id: "D", text: "Has a job description: inbox at 7, research digest at noon, standup notes at 5", primary: "DONNER", secondary: "VIXEN" }
     ]
   },
   {
     id: 6,
-    text: "Your AI toolbox looks like:",
+    text: "Your 2026 AI toolkit is:",
     options: [
-      { id: "A", text: "An orchestrator with sub-agents, each with a role, documented so the team can run it", primary: "DONNER", secondary: "CUPID" },
-      { id: "B", text: "Everything open at once. Your laptop fans sound like a sleigh taking off", primary: "BLITZEN", secondary: "DANCER" },
-      { id: "C", text: "One trusted setup you've tuned for months and know inside out", primary: "PRANCER", secondary: "RUDOLPH" },
-      { id: "D", text: "A different tool for every job: one plans, one builds, one reviews", primary: "COMET", secondary: "VIXEN" }
+      { id: "A", text: "Claude for this, Codex for that, something else for the rest", primary: "COMET", secondary: "DONNER" },
+      { id: "B", text: "Open source tools all the way", primary: "RUDOLPH", secondary: "CUPID" },
+      { id: "C", text: "Whatever your feed says is best this week", primary: "BLITZEN", secondary: "DANCER" },
+      { id: "D", text: "The best results per dollar. Gotta maximize ROI", primary: "VIXEN", secondary: "DASHER" }
     ]
   },
   {
     id: 7,
-    text: "Launch day! You're:",
+    text: "Early this year everyone wanted a skill for everything. Now people say the models are good enough without them. You:",
     options: [
-      { id: "A", text: "Soft launching, watching the numbers, then going big", primary: "VIXEN", secondary: "DONNER" },
-      { id: "B", text: "Glued to the error logs, hotfixing before anyone notices", primary: "RUDOLPH", secondary: "PRANCER" },
-      { id: "C", text: "Already building v2. It shipped an hour ago", primary: "DASHER", secondary: "BLITZEN" },
-      { id: "D", text: "Throwing the launch party: live demo, shoutouts, everyone's invited", primary: "DANCER", secondary: "CUPID" }
+      { id: "A", text: "Never bothered. Prompt and ship", primary: "DASHER", secondary: "BLITZEN" },
+      { id: "B", text: "Deleted most of them. The model does fine without", primary: "PRANCER", secondary: "RUDOLPH" },
+      { id: "C", text: "Shared your skill pack and collected everyone else's", primary: "CUPID", secondary: "COMET" },
+      { id: "D", text: "Built a skill library for your team's processes, and you keep it up to date", primary: "DONNER", secondary: "VIXEN" }
     ]
   },
   {
     id: 8,
-    text: "Your personal AI agent spends most of its day:",
+    text: "Local models and Mac Studios were everywhere this year. Your setup:",
     options: [
-      { id: "A", text: "Doing a bit of everything: booking flights, fixing scripts, ordering reindeer feed", primary: "COMET", secondary: "RUDOLPH" },
-      { id: "B", text: "Running your calendar, inbox and weekly plan like a chief of staff", primary: "DONNER", secondary: "VIXEN" },
-      { id: "C", text: "Answering questions and drafting tutorials for your community", primary: "CUPID", secondary: "DANCER" },
-      { id: "D", text: "Kicking off new side projects while you sleep", primary: "BLITZEN", secondary: "DASHER" }
+      { id: "A", text: "A laptop and a frontier subscription. Hardware is someone else's problem, you ship", primary: "DASHER", secondary: "VIXEN" },
+      { id: "B", text: "A tuned local rig running models you benchmarked and quantized yourself", primary: "RUDOLPH", secondary: "COMET" },
+      { id: "C", text: "A Mac Studio stack you posted the unboxing of. Twice", primary: "DANCER", secondary: "BLITZEN" },
+      { id: "D", text: "Local models for private stuff, cloud frontier models for the heavy lifting, costs tracked in a sheet", primary: "DONNER", secondary: "PRANCER" }
     ]
   },
   {
     id: 9,
-    text: "The other builders come to you for:",
+    text: "You're wrapping up for the day or heading out. Your agents:",
     options: [
-      { id: "A", text: "The review that makes it clean enough to gift-wrap", primary: "PRANCER", secondary: "DONNER" },
-      { id: "B", text: "Knowing what to build next, and already having it half done", primary: "VIXEN", secondary: "DASHER" },
-      { id: "C", text: "Finding the bug nobody else can, in whatever stack it's hiding", primary: "RUDOLPH", secondary: "COMET" },
-      { id: "D", text: "The hype. You make every ship feel like Christmas morning", primary: "DANCER", secondary: "CUPID" }
+      { id: "A", text: "Keep going in the cloud. You kick off three more tasks from your phone on the way out", primary: "BLITZEN", secondary: "COMET" },
+      { id: "B", text: "Stop. Nothing runs while you're not around to check on it", primary: "PRANCER", secondary: "RUDOLPH" },
+      { id: "C", text: "Keep going on your laptop, lid open on the cafe table so everyone can watch it cook", primary: "DANCER", secondary: "CUPID" },
+      { id: "D", text: "Close the laptop. Tomorrow's plan is written, and the agents start when you do", primary: "VIXEN", secondary: "DONNER" }
     ]
   }
 ];

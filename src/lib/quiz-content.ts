@@ -193,7 +193,7 @@ export const RESULTS: Record<ReindeerId, ReindeerResult> = {
   RUDOLPH: {
     id: "RUDOLPH",
     title: "Rudolph - The Problem Solver",
-    description: "Everyone's fighting over which model is best, and you're in the garage, nose glowing, running your own tests. You like your tools open source, and you can spot a bug through a blizzard. They never let you join in any reindeer games. Now it's 2am, the site is down, and guess whose nose they're calling.",
+    description: "Everyone's fighting over which model is best, and you're in the garage, nose glowing, running your own tests. You like your tools open source, and you can spot a bug through a blizzard. They used to laugh and call you names for reading the error logs for fun. Now it's 2am, the site is down, and guess whose nose they're calling.",
     traits: ["Debug expert", "Solution finder", "Path lighter"],
     shareText: "I'm Rudolph, the problem solver! 🔦 Discover your AI reindeer personality!"
   },

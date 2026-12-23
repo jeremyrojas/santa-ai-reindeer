@@ -48,6 +48,13 @@ describe('quiz grid', () => {
     });
   });
 
+  test('every reindeer sits once behind each letter, so tapping habits favour nobody', () => {
+    REINDEER_IDS.forEach((id) => {
+      const letters = QUESTIONS.flatMap((q) => q.options.filter((o) => o.primary === id).map((o) => o.id));
+      expect([id, letters.sort()]).toEqual([id, ['A', 'B', 'C', 'D']]);
+    });
+  });
+
   test('no question offers the same reindeer twice', () => {
     QUESTIONS.forEach((q) => {
       const offered = q.options.flatMap((o) => [o.primary, o.secondary]);
@@ -116,6 +123,26 @@ describe('result spread (the reason this scoring exists)', () => {
     REINDEER_IDS.forEach((id) => {
       expect(shares[id]).toBeGreaterThan(EVEN_SHARE - 3);
       expect(shares[id]).toBeLessThan(EVEN_SHARE + 3);
+    });
+  });
+
+  test.each([
+    ['first', [0.4, 0.25, 0.2, 0.15]],
+    ['last', [0.15, 0.2, 0.25, 0.4]]
+  ])('stays fair when people lean towards the %s answer', (_label, weights) => {
+    const random = createRandom(7);
+    const counts: Record<string, number> = {};
+    for (let taker = 0; taker < 20000; taker++) {
+      const answers: Record<number, string> = {};
+      QUESTIONS.forEach((q) => {
+        answers[q.id] = q.options[pickIndex(random, weights)].id;
+      });
+      const result = calculateResult(answers);
+      counts[result] = (counts[result] ?? 0) + 1;
+    }
+    Object.values(toShares(counts)).forEach((share) => {
+      expect(share).toBeGreaterThan(EVEN_SHARE - 3);
+      expect(share).toBeLessThan(EVEN_SHARE + 3);
     });
   });
 

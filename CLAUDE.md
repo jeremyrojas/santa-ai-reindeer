@@ -67,7 +67,7 @@ Tests are located in `src/lib/__tests__/` and use the pattern `*.test.ts`.
 
 ### Key Design Patterns
 
-**Balanced Grid**: Result spread comes from the data, not from special-case logic. Questions times 4 must divide evenly by the number of reindeer (9 questions x 4 options = 36 = 4 per reindeer). Letters carry no meaning: which reindeer sits behind option A changes every question.
+**Balanced Grid**: Result spread comes from the data, not from special-case logic. Questions times 4 must divide evenly by the number of reindeer (9 questions x 4 options = 36 = 4 per reindeer). Letters carry no meaning: which reindeer sits behind option A changes every question. Each reindeer is primary exactly once behind A, B, C and D, so a habit of tapping the first answer doesn't favour anyone.
 
 **Static Generation**: No database or backend - all content is static TypeScript objects, making the app fast and easily deployable.
 

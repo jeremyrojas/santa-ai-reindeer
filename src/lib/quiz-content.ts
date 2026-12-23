@@ -130,7 +130,7 @@ export const QUESTIONS: QuizQuestion[] = [
       { id: "A", text: "A tuned local rig running models you benchmarked and quantized yourself", primary: "RUDOLPH", secondary: "COMET" },
       { id: "B", text: "Local models for private stuff, cloud frontier models for the heavy lifting, costs tracked in a sheet", primary: "DONNER", secondary: "PRANCER" },
       { id: "C", text: "A laptop and a frontier subscription. Hardware is someone else's problem, you ship", primary: "DASHER", secondary: "VIXEN" },
-      { id: "D", text: "A Mac Studio stack you posted the unboxing of. Twice", primary: "DANCER", secondary: "BLITZEN" }
+      { id: "D", text: "A Mac Studio stack for testing new models live on stream. Yes, you had early access", primary: "DANCER", secondary: "BLITZEN" }
     ]
   },
   {
@@ -214,7 +214,7 @@ export const RESULTS: Record<ReindeerId, ReindeerResult> = {
   DANCER: {
     id: "DANCER",
     title: "Dancer - The Social Developer",
-    description: "Every app you launch is a party with a login screen. Your agent has a name, a personality and more followers than Santa. Your unboxing videos have a bigger budget than most Christmas movies. Everyone else tiptoes across the rooftop. You're up there livestreaming the choreography. Sleigh all day.",
+    description: "Every app you launch is a party with a login screen. Your agent has a name, a personality and more followers than Santa. You had early access to the new model, and your review video has a bigger budget than most Christmas movies. Everyone else tiptoes across the rooftop. You're up there livestreaming the choreography. Sleigh all day.",
     traits: ["Celebration master", "Team energizer", "Social coder"],
     shareText: "I'm Dancer, the party starter of AI builders! 💃 Discover your AI reindeer personality!"
   }

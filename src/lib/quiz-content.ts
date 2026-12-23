@@ -200,21 +200,21 @@ export const RESULTS: Record<ReindeerId, ReindeerResult> = {
   VIXEN: {
     id: "VIXEN",
     title: "Vixen - The Strategic Speedster",
-    description: "Sly, fast and suspiciously well rested. You paid for the second AI plan, ran the numbers, and the numbers said \"treat yourself.\" The others chase every shiny new ornament. You picked your tree in January. Tomorrow's planned, the laptop's shut, and you're by the fire with a cocoa you expensed.",
+    description: "Sly, fast and suspiciously well rested. You pay for two AI plans and tell everyone it's still cheaper than hiring an elf. The others chase every shiny new ornament. You picked your tree in January. Tomorrow's planned, the laptop's shut, and you're by the fire with a cocoa you expensed.",
     traits: ["Strategic execution", "Fast planner", "Smart shipper"],
     shareText: "I'm Vixen, the strategic speedster! 💫 Discover your AI reindeer personality!"
   },
   COMET: {
     id: "COMET",
     title: "Comet - The Versatile Maven",
-    description: "Claude on Monday, Codex by Tuesday, and something nobody's heard of by lunch. You treat AI tools like a cookie tray: one of each, no regrets. When Claude hits its usage limit, you switch to Codex, and vice versa. Some call it commitment issues. You call it multi-model.",
+    description: "Claude on Monday, Codex on Tuesday, and by Wednesday you've got them all open at once. You treat AI tools like a cookie tray: one of each, no regrets. When Claude hits its usage limit, you switch to Codex, and vice versa. Some call it commitment issues. You call it multi-model.",
     traits: ["Tool master", "Quick learner", "Adaptable builder"],
     shareText: "I'm Comet, the versatile maven! 🌠 Discover your AI reindeer personality!"
   },
   DANCER: {
     id: "DANCER",
     title: "Dancer - The Social Developer",
-    description: "Every app you launch is a party with a login screen. Your agent has a name, a personality and more followers than Santa. You had early access to the new model, and you'll mention it before anyone asks. Other people fix a typo and move on. You post \"big news coming soon\" and go live at 8. Even Santa doesn't hype Christmas this hard.",
+    description: "You vibe coded the app in an hour and spent all weekend on the launch video. Your agent has its own account, and it gets more likes than you do. You had early access to the new model, and you'll mention it before anyone asks. You change one button color, post \"big news coming soon\" and go live at 8. Even Santa doesn't hype Christmas this hard.",
     traits: ["Celebration master", "Team energizer", "Social coder"],
     shareText: "I'm Dancer, the party starter of AI builders! 💃 Discover your AI reindeer personality!"
   }

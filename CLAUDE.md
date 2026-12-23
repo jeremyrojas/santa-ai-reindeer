@@ -32,6 +32,7 @@ Tests are located in `src/lib/__tests__/` and use the pattern `*.test.ts`.
 **Quiz State Management** (`src/app/page.tsx`)
 - Main page component manages all quiz state (started, currentQuestion, answers, result)
 - Handles quiz flow: start → questions → result calculation → result display
+- Screens are `StartScreen`, `QuestionScreen` and `ResultCard` in `src/components/`; `LightString` is the string of lights that shows progress
 - Client-side only (`'use client'` directive)
 
 **Scoring System** (`src/lib/scoring-system.ts`)
@@ -56,7 +57,7 @@ Tests are located in `src/lib/__tests__/` and use the pattern `*.test.ts`.
 - Santa and the reindeer are built in code with Three.js: puffy 3D bodies with flat artwork painted on the surface
 - `reindeer.ts` has one spec per reindeer (body shape, colors, face, antlers, props, trick); `santa.ts` is Santa; `stage.ts` owns lights, camera and the loop
 - Three.js loads lazily. A still poster shows first, and stays for reduced motion or missing WebGL
-- Run `npm run mascots` after any visual change so posters, portraits and share cards match
+- Run `npm run mascots` after any visual change or a change to reindeer titles and traits, so posters, portraits, share cards and icons match
 
 ### Data Flow
 
@@ -73,7 +74,7 @@ Tests are located in `src/lib/__tests__/` and use the pattern `*.test.ts`.
 ## Design Guidelines
 
 Keep the festive, holiday/winter/Christmas/Santa theme consistent:
-- Bright, colorful, fun aesthetic
+- Dark pine background, Christmas lights, gold highlights and colorful 3D characters
 - Reference: https://santatracker.google.com/
 - Typeform-inspired UI/UX for quiz interaction
 - Mobile-responsive design is critical

@@ -51,6 +51,8 @@ const IDLE_AFTER_SECONDS = 2.5;
 export interface MascotStageOptions {
   canvas: HTMLCanvasElement;
   subject: MascotSubject;
+  /** Set to false for a bare character, as on the favicon. The crew never has props. */
+  withProps?: boolean;
 }
 
 export class MascotStage {
@@ -67,7 +69,7 @@ export class MascotStage {
   private frame = 0;
 
   /** Throws when the browser cannot create a WebGL context. */
-  constructor({ canvas, subject }: MascotStageOptions) {
+  constructor({ canvas, subject, withProps = true }: MascotStageOptions) {
     this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.toneMappingExposure = 1;
@@ -82,7 +84,7 @@ export class MascotStage {
 
     this.addLights();
     if (isCrew) this.addCrew();
-    else this.add(createReindeer(subject), 1);
+    else this.add(createReindeer(subject, { withProps }), 1);
     this.resize();
     this.render(0);
   }

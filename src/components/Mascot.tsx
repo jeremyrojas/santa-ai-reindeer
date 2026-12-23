@@ -12,8 +12,7 @@ interface MascotProps {
 }
 
 /**
- * A 3D character leaning out of the round frame, or Santa's whole crew without one. The poster renders on the
- * server. Three.js loads afterwards, and only if motion and WebGL are available.
+ * A 3D character, or Santa's whole crew, in front of a soft glow. The poster renders on the server. Three.js loads afterwards, and only if motion and WebGL are available.
  */
 export function Mascot({ subject, poster, alt }: MascotProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -80,10 +79,10 @@ export function Mascot({ subject, poster, alt }: MascotProps) {
   const isCrew = subject === 'SANTA_AND_CREW';
 
   return (
-    <div className={`reindeer-profile ${isCrew ? 'mascot-crew' : ''}`}>
-      {!isCrew && <div className={`reindeer-avatar mascot-backdrop mascot-${subject.toLowerCase()}`} />}
+    <div className={`mascot mascot-${isCrew ? 'crew' : subject.toLowerCase()}`}>
+      <div className="mascot-glow" />
       <div
-        className={`mascot-cutout ${isCrew ? 'mascot-cutout-crew' : 'mascot-cutout-solo'} ${isLive ? 'mascot-live' : ''}`}
+        className={`mascot-cutout ${isLive ? 'mascot-live' : ''}`}
         onClick={event => stageRef.current?.pokeAt(event.clientX, event.clientY)}
       >
         <Image src={poster} alt={alt} width={isCrew ? 1080 : 660} height={isCrew ? 756 : 660} priority />

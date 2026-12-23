@@ -2,10 +2,11 @@
 
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { INTRO_TEXT, QUESTIONS, RESULTS, QUIZ_CONFIG } from '@/lib/quiz-content';
+import { QUESTIONS, RESULTS, QUIZ_CONFIG } from '@/lib/quiz-content';
 import { rankReindeer } from '@/lib/scoring-system';
 import { ResultCard } from '@/components/ResultCard';
-import { Mascot } from '@/components/Mascot';
+import { QuestionScreen } from '@/components/QuestionScreen';
+import { StartScreen } from '@/components/StartScreen';
 
 function QuizContent() {
   const searchParams = useSearchParams();
@@ -30,6 +31,11 @@ function QuizContent() {
       window.history.replaceState({}, '', '/');
     }
   }, [resultFromUrl]);
+
+  // Every screen starts at the top, even if the previous one was scrolled
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [currentQuestion, result]);
 
   const handleStart = () => {
     hasProcessedUrlResult.current = true;  // Prevent URL result from overriding
@@ -101,88 +107,24 @@ function QuizContent() {
     );
   }
 
-  if (!started) {
-    return (
-      <div className="survey-container has-profile">
-        <Mascot
-          subject="SANTA_AND_CREW"
-          poster="/images/3d/santa-and-crew.webp"
-          alt="Santa with a laptop, surrounded by his nine AI reindeer"
-        />
-        <h1 className="survey-header">{INTRO_TEXT.title}</h1>
-        <p>{INTRO_TEXT.description}</p>
-        <div className="button-container">
-          <button onClick={handleStart} className="survey-button">
-            {INTRO_TEXT.startButton}
-          </button>
-        </div>
-      </div>
-    );
-  }
+  if (!started) return <StartScreen onStart={handleStart} />;
 
   const question = QUESTIONS.find(q => q.id === currentQuestion);
   if (!question) return null;
 
-  const progress = (currentQuestion / QUIZ_CONFIG.totalQuestions) * 100;
-  const selectedAnswer = answers[currentQuestion];
-
   return (
-    <div className="survey-container quiz-question">
-      {/* Header: Progress bar + Nav row (Back | Question X of Y | empty) */}
-      <div className="quiz-header">
-        {QUIZ_CONFIG.showProgressBar && (
-          <div className="header-progress">
-            <div className="progress-bar">
-              <div className="progress-fill" style={{ width: `${progress}%` }} />
-            </div>
-          </div>
-        )}
-
-        <div className="header-nav">
-          <div className="header-left" />
-
-          <div className="header-center">
-            {QUIZ_CONFIG.showQuestionNumber && (
-              <div className="question-number">
-                <span className="ornament left">❄️</span>
-                <span className="question-number-text">Question {currentQuestion} of {QUIZ_CONFIG.totalQuestions}</span>
-                <span className="ornament right">❄️</span>
-              </div>
-            )}
-          </div>
-
-          <div className="header-right" />
-        </div>
-      </div>
-
-      <h2 className="survey-header">{question.text}</h2>
-
-      <div className="options-container" key={`question-${currentQuestion}`}>
-        {question.options.map((option) => {
-          const isSelected = selectedAnswer === option.id;
-          return (
-            <button
-              key={option.id}
-              onClick={() => handleAnswer(question.id, option.id)}
-              className={`option-card ${isSelected ? 'option-card-selected' : ''}`}
-            >
-              {option.text}
-              {isSelected && (
-                <svg className="checkmark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              )}
-            </button>
-          );
-        })}
-      </div>
-    </div>
+    <QuestionScreen
+      key={question.id}
+      question={question}
+      total={QUIZ_CONFIG.totalQuestions}
+      onAnswer={handleAnswer}
+    />
   );
 }
 
 export default function Home() {
   return (
-    <Suspense fallback={<div className="survey-container"><p>Loading...</p></div>}>
+    <Suspense fallback={<main className="screen" />}>
       <QuizContent />
     </Suspense>
   );

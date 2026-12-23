@@ -1,4 +1,4 @@
-/* 3D characters that lean out of the round profile frame */
+/* 3D characters. The backdrop is the scene behind the square portraits made by `npm run mascots`. */
 
 .mascot-backdrop {
   --glow: #ffffff;
@@ -18,32 +18,55 @@
 .mascot-donner { --glow: #eef3fc; --tint: #9ab4e2; }
 .mascot-dancer { --glow: #fff0f8; --tint: #ff9fd0; }
 
-/* The group picture is taller than a portrait, so it sits lower on the card. */
-.reindeer-profile.mascot-crew {
-  top: 48px;
-  margin-bottom: 64px;
+/* On the page: a character in front of a soft light in its own color */
+.mascot {
+  position: relative;
+  flex-shrink: 0;
+  width: min(100%, 360px, 46vh);
+  aspect-ratio: 1;
+  margin: -14px auto -16px;
 }
 
-/* Wider than the frame, so props and antlers can stick out of it. */
+.mascot-crew {
+  --tint: #ffc83d;
+  width: min(calc(100% + 32px), 460px, 54vh);
+  aspect-ratio: 10 / 7;
+  margin: 12px -16px;
+}
+
+.mascot-glow {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--tint), transparent);
+  opacity: 0.36;
+}
+
+/* The nose lights the way. */
+.mascot-rudolph .mascot-glow {
+  background: radial-gradient(closest-side, #ff5448, transparent);
+  opacity: 0.6;
+}
+
 .mascot-cutout {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  inset: 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-.mascot-cutout-solo {
-  width: 150%;
-  height: 150%;
-  bottom: -20%;
-}
+@media (min-width: 900px) {
+  .mascot {
+    width: auto;
+    max-width: 560px;
+    margin: 0;
+  }
 
-.mascot-cutout-crew {
-  width: 240%;
-  max-width: calc(100vw - 1rem);
-  aspect-ratio: 10 / 7;
-  bottom: -8%;
+  .mascot-crew {
+    flex-grow: 1.25;
+    width: auto;
+    max-width: 640px;
+  }
 }
 
 .mascot-cutout > img,

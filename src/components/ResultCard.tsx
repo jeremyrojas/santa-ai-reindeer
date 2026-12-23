@@ -2,19 +2,9 @@
 
 import { useState, useEffect } from 'react'
 import { Mascot } from '@/components/Mascot'
-import { RESULTS, END_TEXT } from '@/lib/quiz-content'
-
-const reindeerImages: Record<string, string> = {
-  DASHER: '3d/dasher.webp',
-  PRANCER: '3d/prancer.webp',
-  BLITZEN: '3d/blitzen.webp',
-  CUPID: '3d/cupid.webp',
-  RUDOLPH: '3d/rudolph.webp',
-  VIXEN: '3d/vixen.webp',
-  COMET: '3d/comet.webp',
-  DONNER: '3d/donner.webp',
-  DANCER: '3d/dancer.webp'
-}
+import { LightString } from '@/components/LightString'
+import { getPoster } from '@/lib/mascot-posters'
+import { RESULTS, END_TEXT, QUIZ_CONFIG } from '@/lib/quiz-content'
 
 interface ResultCardProps {
   result: string;
@@ -36,7 +26,8 @@ export function ResultCard({
 }: ResultCardProps) {
   const [hasScrolled, setHasScrolled] = useState(false);
   const reindeerResult = RESULTS[result as keyof typeof RESULTS];
-  const imagePath = `/images/${reindeerImages[result]}`;
+  const [name, role] = reindeerResult.title.split(' - ');
+  const { totalQuestions } = QUIZ_CONFIG;
   const runnerUpResult = runnerUp ? RESULTS[runnerUp as keyof typeof RESULTS] : null;
   const runnerUpName = runnerUpResult?.title.split(' - ')[0];
 
@@ -60,27 +51,27 @@ export function ResultCard({
       </svg>
     </div>
 
-    <div className="survey-container">
-      <Mascot subject={result as keyof typeof RESULTS} poster={imagePath} alt={reindeerResult.title} />
-
-      <h2 className="survey-header">{reindeerResult.title}</h2>
-      <div className="traits-container">
-        {reindeerResult.traits.map((trait, index) => (
-          <span key={index} className="trait-tag">{trait}</span>
-        ))}
-        {runnerUpName && (
-          <span className="trait-tag">With a {runnerUpName} streak</span>
-        )}
-      </div>
-      <p>{reindeerResult.description}</p>
-      
-      <div className="share-button-wrapper">
-        <button 
-          onClick={() => setShowShareModal(true)} 
-          className="share-button-primary"
-        >
-          Share Your Result
-        </button>
+    <main className="screen">
+      <LightString total={totalQuestions} lit={totalQuestions} label="String of Christmas lights" />
+      <div className="showcase">
+        <Mascot subject={reindeerResult.id} poster={getPoster(reindeerResult.id)} alt={`${name} the reindeer`} />
+        <div className="showcase-text">
+          <h1 className="screen-title result-title">You&apos;re {name}</h1>
+          <p className="result-role">{role}</p>
+          <div className="traits">
+            {reindeerResult.traits.map(trait => (
+              <span key={trait} className="trait">{trait}</span>
+            ))}
+            {runnerUpName && <span className="trait trait-streak">With a {runnerUpName} streak</span>}
+          </div>
+          <p className="result-description">{reindeerResult.description}</p>
+          <button type="button" onClick={() => setShowShareModal(true)} className="primary-button">
+            Share Your Result
+          </button>
+          <button type="button" onClick={onRetake} className="text-button">
+            {END_TEXT.retakeButton}
+          </button>
+        </div>
       </div>
 
       {showShareModal && (
@@ -119,13 +110,7 @@ export function ResultCard({
           </div>
         </div>
       )}
-      
-      <div className="button-container">
-        <button onClick={onRetake} className="survey-button secondary">
-          {END_TEXT.retakeButton}
-        </button>
-      </div>
-    </div>
+    </main>
     </>
   );
-} 
+}

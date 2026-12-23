@@ -207,14 +207,14 @@ export const RESULTS: Record<ReindeerId, ReindeerResult> = {
   COMET: {
     id: "COMET",
     title: "Comet - The Versatile Maven",
-    description: "Claude on Monday, Codex by Tuesday, and something nobody's heard of by lunch. You treat AI tools like a cookie tray: one of each, no regrets. Hit a usage limit and you're already streaking across the sky to the next one. Some call it commitment issues. You call it multi-model.",
+    description: "Claude on Monday, Codex by Tuesday, and something nobody's heard of by lunch. You treat AI tools like a cookie tray: one of each, no regrets. When Claude hits its usage limit, you switch to Codex, and vice versa. Some call it commitment issues. You call it multi-model.",
     traits: ["Tool master", "Quick learner", "Adaptable builder"],
     shareText: "I'm Comet, the versatile maven! 🌠 Discover your AI reindeer personality!"
   },
   DANCER: {
     id: "DANCER",
     title: "Dancer - The Social Developer",
-    description: "Every app you launch is a party with a login screen. Your agent has a name, a personality and more followers than Santa. You had early access to the new model, and your review video has a bigger budget than most Christmas movies. Everyone else tiptoes across the rooftop. You're up there livestreaming the choreography. Sleigh all day.",
+    description: "Every app you launch is a party with a login screen. Your agent has a name, a personality and more followers than Santa. You had early access to the new model, and you'll mention it before anyone asks. Other people fix a typo and move on. You post \"big news coming soon\" and go live at 8. Even Santa doesn't hype Christmas this hard.",
     traits: ["Celebration master", "Team energizer", "Social coder"],
     shareText: "I'm Dancer, the party starter of AI builders! 💃 Discover your AI reindeer personality!"
   }

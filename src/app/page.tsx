@@ -87,7 +87,7 @@ function QuizContent() {
         window.open(`https://wa.me/?text=${encodeURIComponent(`${shareText}\n\n#${hashtag} ${shareUrl}`)}`);
         break;
       case 'copy':
-        navigator.clipboard.writeText(`${shareText}\n\n#${hashtag} ${shareUrl}`).then(() => {
+        navigator.clipboard.writeText(shareUrl).then(() => {
           alert('Link copied to clipboard!');
         });
         break;

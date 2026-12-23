@@ -1,6 +1,7 @@
 import './globals.css'
 import type { Metadata } from 'next'
 import '../styles/survey-theme.css'
+import '../styles/mascot.css'
 import { Nunito } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 

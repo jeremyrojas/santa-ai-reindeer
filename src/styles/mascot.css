@@ -1,0 +1,65 @@
+/* 3D characters that lean out of the round profile frame */
+
+.mascot-backdrop {
+  --glow: #ffffff;
+  --tint: #b7e4ff;
+  background:
+    radial-gradient(ellipse 80% 24% at 50% 100%, #ffffff 0 96%, transparent 100%),
+    radial-gradient(circle at 50% 40%, var(--glow) 0%, var(--tint) 75%);
+}
+
+.mascot-dasher { --glow: #fff1e6; --tint: #ffb48a; }
+.mascot-prancer { --glow: #f6f2ff; --tint: #c3b2ff; }
+.mascot-blitzen { --glow: #fffbe6; --tint: #f7cf5a; }
+.mascot-cupid { --glow: #fff0f2; --tint: #ff9fb0; }
+.mascot-rudolph { --glow: #fff3ea; --tint: #eaa98c; }
+.mascot-vixen { --glow: #eefcf8; --tint: #8fdcca; }
+.mascot-comet { --glow: #eff3ff; --tint: #9fb1ff; }
+.mascot-donner { --glow: #eef3fc; --tint: #9ab4e2; }
+.mascot-dancer { --glow: #fff0f8; --tint: #ff9fd0; }
+
+/* The group picture is taller than a portrait, so it sits lower on the card. */
+.reindeer-profile.mascot-crew {
+  top: 48px;
+  margin-bottom: 64px;
+}
+
+/* Wider than the frame, so props and antlers can stick out of it. */
+.mascot-cutout {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mascot-cutout-solo {
+  width: 150%;
+  height: 150%;
+  bottom: -20%;
+}
+
+.mascot-cutout-crew {
+  width: 240%;
+  max-width: calc(100vw - 1rem);
+  aspect-ratio: 10 / 7;
+  bottom: -8%;
+}
+
+.mascot-cutout > img,
+.mascot-cutout > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.25s ease;
+}
+
+.mascot-cutout > canvas,
+.mascot-live > img {
+  opacity: 0;
+}
+
+.mascot-live > canvas {
+  opacity: 1;
+}

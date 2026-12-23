@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { INTRO_TEXT, QUESTIONS, RESULTS, QUIZ_CONFIG } from '@/lib/quiz-content';
 import { calculateResult } from '@/lib/scoring-system';
 import { ResultCard } from '@/components/ResultCard';
-import Image from 'next/image';
+import { Mascot } from '@/components/Mascot';
 
 function QuizContent() {
   const searchParams = useSearchParams();
@@ -100,16 +100,11 @@ function QuizContent() {
   if (!started) {
     return (
       <div className="survey-container has-profile">
-        <div className="reindeer-profile">
-          <Image 
-            src="/images/santa.png"
-            alt="Santa in his AI workshop with reindeer"
-            width={200}
-            height={200}
-            className="reindeer-avatar"
-            priority
-          />
-        </div>
+        <Mascot
+          subject="SANTA_AND_CREW"
+          poster="/images/3d/santa-and-crew.webp"
+          alt="Santa with a laptop, surrounded by his nine AI reindeer"
+        />
         <h1 className="survey-header">{INTRO_TEXT.title}</h1>
         <p>{INTRO_TEXT.description}</p>
         <div className="button-container">

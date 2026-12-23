@@ -14,6 +14,7 @@ npm run dev          # Start development server at localhost:3000
 npm run build        # Build for production
 npm start            # Start production server
 npm run lint         # Run ESLint
+npm run mascots      # Re-render mascot stills from the 3D scene (needs Playwright)
 ```
 
 ### Testing
@@ -49,6 +50,12 @@ Tests are located in `src/lib/__tests__/` and use the pattern `*.test.ts`.
 - Shows matched reindeer with description and traits
 - Handles social sharing: Twitter/X, Facebook, WhatsApp, copy-to-clipboard
 - Modal for share options
+
+**3D Mascots** (`src/lib/mascots/`, `src/components/Mascot.tsx`)
+- Santa and the reindeer are built in code with Three.js: puffy 3D bodies with flat artwork painted on the surface
+- `reindeer.ts` has one spec per reindeer (body shape, colors, face, antlers, props, trick); `santa.ts` is Santa; `stage.ts` owns lights, camera and the loop
+- Three.js loads lazily. A still poster shows first, and stays for reduced motion or missing WebGL
+- Run `npm run mascots` after any visual change so posters, portraits and share cards match
 
 ### Data Flow
 

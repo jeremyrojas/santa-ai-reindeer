@@ -1,19 +1,19 @@
 'use client';
 
 import { useState, useEffect } from 'react'
-import Image from 'next/image'
+import { Mascot } from '@/components/Mascot'
 import { RESULTS, END_TEXT } from '@/lib/quiz-content'
 
 const reindeerImages: Record<string, string> = {
-  DASHER: '1_dasher.png',
-  PRANCER: '2_prancer.png',
-  BLITZEN: '3_blitzen.png',
-  CUPID: '4_cupid.png',
-  RUDOLPH: '5_rudolph.png',
-  VIXEN: '6_vixen.png',
-  COMET: '7_comet.png',
-  DONNER: '8_donner.png',
-  DANCER: '9_dancer.png'
+  DASHER: '3d/dasher.webp',
+  PRANCER: '3d/prancer.webp',
+  BLITZEN: '3d/blitzen.webp',
+  CUPID: '3d/cupid.webp',
+  RUDOLPH: '3d/rudolph.webp',
+  VIXEN: '3d/vixen.webp',
+  COMET: '3d/comet.webp',
+  DONNER: '3d/donner.webp',
+  DANCER: '3d/dancer.webp'
 }
 
 interface ResultCardProps {
@@ -56,16 +56,7 @@ export function ResultCard({
     </div>
 
     <div className="survey-container">
-      <div className="reindeer-profile">
-        <Image 
-          src={imagePath}
-          alt={reindeerResult.title}
-          width={200}
-          height={200}
-          className="reindeer-avatar"
-          priority
-        />
-      </div>
+      <Mascot subject={result as keyof typeof RESULTS} poster={imagePath} alt={reindeerResult.title} />
 
       <h2 className="survey-header">{reindeerResult.title}</h2>
       <div className="traits-container">

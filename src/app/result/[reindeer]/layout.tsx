@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { RESULTS } from '@/lib/quiz-content';
+import { shareImageUrl } from '@/lib/share-image';
 
 interface ResultLayoutProps {
   children: React.ReactNode;
@@ -22,8 +23,7 @@ export async function generateMetadata({ params }: ResultLayoutProps): Promise<M
 
   const url = `https://www.aireindeerquiz.com/result/${reindeer.toLowerCase()}`;
 
-  // Use static image URL (absolute path to pre-generated PNG)
-  const ogImageUrl = `https://www.aireindeerquiz.com/og/${reindeer.toLowerCase()}.png`;
+  const ogImageUrl = shareImageUrl(reindeer.toLowerCase());
 
   return {
     title: `I'm ${reindeerData.title}! - Santa's AI Reindeer Quiz`,

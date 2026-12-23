@@ -38,7 +38,7 @@ Bricolage Grotesque, loaded with `next/font` in `layout.tsx`. Titles are weight 
 - **Answers** (`.option`): stacked with a 10-12px gap, never stretched to fill the screen. A picked answer turns gold for 350ms before the next question.
 - **Host** (`host` in `quiz-content.ts`): the reindeer on the snow hill next to a question. It is decoration and says nothing about the answers. It shrinks when the answers need the room.
 - **`Mascot`**: the live 3D character on the start and result screens.
-- **Share cards and icons**: drawn in the same look by `npm run mascots`.
+- **Share cards and icons**: drawn in the same look by `npm run mascots`. The home page shares `og/home.png`, each result page its own reindeer. After redrawing cards, raise the version in `src/lib/share-image.ts` so social apps fetch them again.
 
 ## Layout
 

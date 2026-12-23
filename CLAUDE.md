@@ -48,6 +48,11 @@ Tests are located in `src/lib/__tests__/` and use the pattern `*.test.ts`.
 - 9 reindeer personalities with descriptions and share text
 - Quiz configuration (URLs, hashtags, progress settings)
 
+**Quiz Analytics** (`src/lib/quiz-analytics.ts`)
+- Sends one anonymous `Quiz finished` event to Vercel Web Analytics per completed quiz: `Result`, `Runner-up`, and the answer text for `Q1` to `Q9`
+- Opening a shared `/result/<name>` link sends nothing, so results aren't inflated
+- Custom events need a Vercel Pro plan; see them under Analytics > Events
+
 **Result Display** (`src/components/ResultCard.tsx`)
 - Shows matched reindeer with description and traits
 - Handles social sharing: Twitter/X, Facebook, WhatsApp, copy-to-clipboard

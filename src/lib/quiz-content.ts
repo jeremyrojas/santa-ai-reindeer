@@ -158,63 +158,63 @@ export const RESULTS: Record<ReindeerId, ReindeerResult> = {
   DASHER: {
     id: "DASHER",
     title: "Dasher - The Rapid Prototyper",
-    description: "While others are still watching tutorials, you've built three MVPs and a Chrome extension. Your GitHub commit history looks like morse code for 'SLEEP IS OPTIONAL.' You've burned through more AI tokens this week than Santa has cookies on Christmas Eve. The North Pole's fastest coder!",
+    description: "On your mark, get set, you already shipped. You prompt first, ask questions never, and your planning phase is cracking your knuckles. Fancy setup? Snow thanks. You go dashing through the code in a one-laptop open sleigh, bugs laughing all the way. Santa needs a whole year to get ready for one night. You'd have it live by lunch.",
     traits: ["Lightning-fast builder", "MVP machine", "Speed demon"],
     shareText: "I'm Dasher, the speed demon of AI builders! 🚀 Discover your AI reindeer personality!"
   },
   BLITZEN: {
     id: "BLITZEN",
     title: "Blitzen - The Energetic Innovator",
-    description: "More ongoing projects than Santa has elves! Your computer has so many AI tools open that your laptop fans sound like a sleigh taking off. You probably dream in prompts and wake up with three new deployments on Christmas morning. The workshop's energy never stops!",
+    description: "A new model drops and you're under the tree in your pajamas, ripping off the wrapping paper. Your agents work all night, every night, and never ask for a cookie break. The elves say you're making them look bad, and they've called their union. 'Twas the night before Christmas, and not a creature was stirring, except your 14 sub-agents.",
     traits: ["Multi-project juggler", "Innovation enthusiast", "Endless energy"],
     shareText: "I'm Blitzen, the energetic innovator! ⚡ Discover your AI reindeer personality!"
   },
   PRANCER: {
     id: "PRANCER",
     title: "Prancer - The Polished Professional",
-    description: "Your code isn't just clean - it's gift-wrapped perfection! You review AI's code like Santa checking his list: 'Good structure, but needs more error handling.' Your Git commits are written better than most wedding vows, and no bug survives your elegant debugging sessions. The workshop's quality control expert!",
+    description: "You wrap presents with a ruler, and your code has the same crisp corners. AI says the code is \"production-ready,\" and you reach for your reading glasses. You tried the agent everyone raved about and returned it with the gift receipt. No two snowflakes are alike, and you've filed a bug about it.",
     traits: ["Quality focused", "Detail oriented", "Perfectionist"],
     shareText: "I'm Prancer, the perfectionist of AI builders! ✨ Discover your AI reindeer personality!"
   },
   DONNER: {
     id: "DONNER",
     title: "Donner - The Strategic Leader",
-    description: "You treat every side project like Santa's logistics operation. Your architecture diagrams need a zoom-out button. While others are prompting one AI, you've got three agents working in parallel with a fourth checking them twice. Your backup plans have more versions than Santa has gift lists.",
+    description: "You packed for this sleigh ride in July. Your agents each have a job, a schedule and a backup reindeer. Reindeer games? You wrote the rulebook, and it has an appendix. So when the fog rolls in and the whole herd panics, you take a sip of cocoa and turn to page 12.",
     traits: ["Strategic thinker", "Natural leader", "Master planner"],
     shareText: "I'm Donner, the strategic leader! 🎯 Discover your AI reindeer personality!"
   },
   CUPID: {
     id: "CUPID",
     title: "Cupid - The Community Catalyst",
-    description: "Spreading AI knowledge faster than Santa delivers presents! Your tutorials are clearer than official guides, and you're genuinely hyped about everyone's projects. You're hyping up every model release like it's Christmas morning. The community runs on your energy like the workshop runs on holiday magic.",
+    description: "You fall for a new model every month, and this time it's serious. The group chat knows. The timeline knows. Your barista knows. You trade skills like Christmas cookies, and you're always in the replies. You love setting people up with their perfect AI tool, and you cry at every launch.",
     traits: ["Community builder", "Helper", "Knowledge sharer"],
     shareText: "I'm Cupid, the community champion! ❤️ Discover your AI reindeer personality!"
   },
   RUDOLPH: {
     id: "RUDOLPH",
     title: "Rudolph - The Problem Solver",
-    description: "When AI tools go dark, your debugging nose lights the way! You can spot a bug in AI-generated code from a mile away through a foggy night. You've fixed more 'unexpected token' errors than JavaScript has frameworks. Your debugging skills are so legendary, even the AI asks you for help. The workshop's guiding light!",
+    description: "Everyone's fighting over which model is best, and you're in the garage, nose glowing, running your own tests. You like your tools open source, and you can spot a bug through a blizzard. They never let you join in any reindeer games. Now it's 2am, the site is down, and guess whose nose they're calling.",
     traits: ["Debug expert", "Solution finder", "Path lighter"],
     shareText: "I'm Rudolph, the problem solver! 🔦 Discover your AI reindeer personality!"
   },
   VIXEN: {
     id: "VIXEN",
     title: "Vixen - The Strategic Speedster",
-    description: "You're planning Santa's route while delivering presents at the same time! You've got a 12-week roadmap AND shipped three features by breakfast. You move at sleigh speed with GPS precision. The workshop calls you 'the one who plans in flight.'",
+    description: "Sly, fast and suspiciously well rested. You paid for the second AI plan, ran the numbers, and the numbers said \"treat yourself.\" The others chase every shiny new ornament. You picked your tree in January. Tomorrow's planned, the laptop's shut, and you're by the fire with a cocoa you expensed.",
     traits: ["Strategic execution", "Fast planner", "Smart shipper"],
     shareText: "I'm Vixen, the strategic speedster! 💫 Discover your AI reindeer personality!"
   },
   COMET: {
     id: "COMET",
     title: "Comet - The Versatile Maven",
-    description: "The utility player of Santa's AI sleigh team! You code in more languages than Santa speaks. Building a SaaS? Done. Mobile app? Easy. AI agent? Already shipped. You're so versatile, even the other reindeer ask 'How do you do that?' Your answer: 'Yes.'",
+    description: "Claude on Monday, Codex by Tuesday, and something nobody's heard of by lunch. You treat AI tools like a cookie tray: one of each, no regrets. Hit a usage limit and you're already streaking across the sky to the next one. Some call it commitment issues. You call it multi-model.",
     traits: ["Tool master", "Quick learner", "Adaptable builder"],
     shareText: "I'm Comet, the versatile maven! 🌠 Discover your AI reindeer personality!"
   },
   DANCER: {
     id: "DANCER",
     title: "Dancer - The Social Developer",
-    description: "You turn debugging sessions into dance parties! Your IDE has a built-in party mode, and every deploy gets celebrated like Christmas morning. You're building in public, hyping every milestone like Santa announcing the nice list. The workshop runs on your energy and everyone's invited to the holiday party!",
+    description: "Every app you launch is a party with a login screen. Your agent has a name, a personality and more followers than Santa. Your unboxing videos have a bigger budget than most Christmas movies. Everyone else tiptoes across the rooftop. You're up there livestreaming the choreography. Sleigh all day.",
     traits: ["Celebration master", "Team energizer", "Social coder"],
     shareText: "I'm Dancer, the party starter of AI builders! 💃 Discover your AI reindeer personality!"
   }

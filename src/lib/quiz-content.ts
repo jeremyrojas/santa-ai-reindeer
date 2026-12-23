@@ -40,17 +40,19 @@ export interface QuizQuestion {
 
 // The grid is balanced on purpose: across the 9 questions every reindeer is the
 // primary on exactly 4 options and the secondary on exactly 4, and no question
-// offers the same reindeer twice. Keep that true when editing (a test checks it),
-// otherwise some reindeer become much easier to get than others.
+// offers the same reindeer twice. Each reindeer also sits once behind A, B, C and D,
+// so people who tend to tap the first (or last) answer don't all get the same one.
+// Keep that true when editing (tests check it), otherwise some reindeer become much
+// easier to get than others.
 export const QUESTIONS: QuizQuestion[] = [
   {
     id: 1,
     text: "You have an app idea. You:",
     host: "RUDOLPH",
     options: [
-      { id: "A", text: "Dive into prompting ASAP in your AI tool of choice", primary: "DASHER", secondary: "BLITZEN" },
-      { id: "B", text: "Research AI tools, compare LLMs, plan the perfect MVP, then execute flawlessly", primary: "PRANCER", secondary: "RUDOLPH" },
-      { id: "C", text: "Vibe-code, tweet progress, ask followers or subscribers what to add next", primary: "DANCER", secondary: "CUPID" },
+      { id: "A", text: "Vibe-code, tweet progress, ask followers or subscribers what to add next", primary: "DANCER", secondary: "CUPID" },
+      { id: "B", text: "Dive into prompting ASAP in your AI tool of choice", primary: "DASHER", secondary: "BLITZEN" },
+      { id: "C", text: "Research AI tools, compare LLMs, plan the perfect MVP, then execute flawlessly", primary: "PRANCER", secondary: "RUDOLPH" },
       { id: "D", text: "Make a planning.md file with phases 1-12, iterate systematically, and update after every commit", primary: "DONNER", secondary: "VIXEN" }
     ]
   },
@@ -59,9 +61,9 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "All year the lead flipped between Claude and ChatGPT/Codex every couple of months. You:",
     host: "PRANCER",
     options: [
-      { id: "A", text: "Switched every time the lead flipped. Loyalty is for people who don't ship", primary: "COMET", secondary: "DASHER" },
+      { id: "A", text: "Posted 'Claude is back' or 'Codex is back' with every release, and meant it every time", primary: "CUPID", secondary: "DANCER" },
       { id: "B", text: "Ran the same evals on every release to see who actually won", primary: "RUDOLPH", secondary: "PRANCER" },
-      { id: "C", text: "Posted 'Claude is back' or 'Codex is back' with every release, and meant it every time", primary: "CUPID", secondary: "DANCER" },
+      { id: "C", text: "Switched every time the lead flipped. Loyalty is for people who don't ship", primary: "COMET", secondary: "DASHER" },
       { id: "D", text: "Picked the one whose roadmap fits your plans and stopped watching the scoreboard", primary: "VIXEN", secondary: "DONNER" }
     ]
   },
@@ -71,9 +73,9 @@ export const QUESTIONS: QuizQuestion[] = [
     host: "DASHER",
     options: [
       { id: "A", text: "Jump to another AI tool and keep going. No time to wait", primary: "COMET", secondary: "DASHER" },
-      { id: "B", text: "Wait for the reset. Bathroom, coffee, touch grass", primary: "RUDOLPH", secondary: "PRANCER" },
-      { id: "C", text: "Scroll X and hang out in the replies until the reset", primary: "CUPID", secondary: "DANCER" },
-      { id: "D", text: "Already on the top tier, so you buy a second plan and split the work across both", primary: "VIXEN", secondary: "BLITZEN" }
+      { id: "B", text: "Already on the top tier, so you buy a second plan and split the work across both", primary: "VIXEN", secondary: "BLITZEN" },
+      { id: "C", text: "Wait for the reset. Bathroom, coffee, touch grass", primary: "RUDOLPH", secondary: "PRANCER" },
+      { id: "D", text: "Scroll X and hang out in the replies until the reset", primary: "CUPID", secondary: "DANCER" }
     ]
   },
   {
@@ -81,9 +83,9 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "This year brought a new must-try AI app, feature or AI model every week. Honestly, you:",
     host: "CUPID",
     options: [
-      { id: "A", text: "Tried every single one the day it dropped", primary: "BLITZEN", secondary: "DANCER" },
-      { id: "B", text: "Stay focused on shipping, will try it out when I breathe for air", primary: "DASHER", secondary: "DONNER" },
-      { id: "C", text: "Waited for your favorite tech YouTuber's take before forming an opinion", primary: "CUPID", secondary: "RUDOLPH" },
+      { id: "A", text: "Stay focused on shipping, will try it out when I breathe for air", primary: "DASHER", secondary: "DONNER" },
+      { id: "B", text: "Waited for your favorite tech YouTuber's take before forming an opinion", primary: "CUPID", secondary: "RUDOLPH" },
+      { id: "C", text: "Tried every single one the day it dropped", primary: "BLITZEN", secondary: "DANCER" },
       { id: "D", text: "Tried one a week and kept only the ones that earned a spot", primary: "COMET", secondary: "PRANCER" }
     ]
   },
@@ -92,10 +94,10 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "Personal agents became a thing this year (Grokbot, Muse, ChatGPT Dots, Claude Duet). How's yours going?",
     host: "DONNER",
     options: [
-      { id: "A", text: "Running 24/7, shipping side projects while you sleep", primary: "BLITZEN", secondary: "COMET" },
-      { id: "B", text: "Tried a few and wasn't feeling it", primary: "PRANCER", secondary: "DASHER" },
-      { id: "C", text: "Named, has a personality, and posts from its own account", primary: "DANCER", secondary: "CUPID" },
-      { id: "D", text: "Has a job description: inbox at 7, research digest at noon, standup notes at 5", primary: "DONNER", secondary: "VIXEN" }
+      { id: "A", text: "Tried a few and wasn't feeling it", primary: "PRANCER", secondary: "DASHER" },
+      { id: "B", text: "Named, has a personality, and posts from its own account", primary: "DANCER", secondary: "CUPID" },
+      { id: "C", text: "Has a job description: inbox at 7, research digest at noon, standup notes at 5", primary: "DONNER", secondary: "VIXEN" },
+      { id: "D", text: "Running 24/7, shipping side projects while you sleep", primary: "BLITZEN", secondary: "COMET" }
     ]
   },
   {
@@ -103,10 +105,10 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "Your 2026 AI toolkit is:",
     host: "COMET",
     options: [
-      { id: "A", text: "Claude for this, Codex for that, something else for the rest", primary: "COMET", secondary: "DONNER" },
-      { id: "B", text: "Open source tools all the way", primary: "RUDOLPH", secondary: "CUPID" },
-      { id: "C", text: "Whatever your feed says is best this week", primary: "BLITZEN", secondary: "DANCER" },
-      { id: "D", text: "The best results per dollar. Gotta maximize ROI", primary: "VIXEN", secondary: "DASHER" }
+      { id: "A", text: "Whatever your feed says is best this week", primary: "BLITZEN", secondary: "DANCER" },
+      { id: "B", text: "Claude for this, Codex for that, something else for the rest", primary: "COMET", secondary: "DONNER" },
+      { id: "C", text: "The best results per dollar. Gotta maximize ROI", primary: "VIXEN", secondary: "DASHER" },
+      { id: "D", text: "Open source tools all the way", primary: "RUDOLPH", secondary: "CUPID" }
     ]
   },
   {
@@ -114,10 +116,10 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "Early this year everyone wanted a skill for everything. Now people say the models are good enough without them. You:",
     host: "VIXEN",
     options: [
-      { id: "A", text: "Never bothered. Prompt and ship", primary: "DASHER", secondary: "BLITZEN" },
+      { id: "A", text: "Built a skill library for your team's processes, and you keep it up to date", primary: "DONNER", secondary: "VIXEN" },
       { id: "B", text: "Deleted most of them. The model does fine without", primary: "PRANCER", secondary: "RUDOLPH" },
       { id: "C", text: "Shared your skill pack and collected everyone else's", primary: "CUPID", secondary: "COMET" },
-      { id: "D", text: "Built a skill library for your team's processes, and you keep it up to date", primary: "DONNER", secondary: "VIXEN" }
+      { id: "D", text: "Never bothered. Prompt and ship", primary: "DASHER", secondary: "BLITZEN" }
     ]
   },
   {
@@ -125,10 +127,10 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "Local models and Mac Studios were everywhere this year. Your setup:",
     host: "DANCER",
     options: [
-      { id: "A", text: "A laptop and a frontier subscription. Hardware is someone else's problem, you ship", primary: "DASHER", secondary: "VIXEN" },
-      { id: "B", text: "A tuned local rig running models you benchmarked and quantized yourself", primary: "RUDOLPH", secondary: "COMET" },
-      { id: "C", text: "A Mac Studio stack you posted the unboxing of. Twice", primary: "DANCER", secondary: "BLITZEN" },
-      { id: "D", text: "Local models for private stuff, cloud frontier models for the heavy lifting, costs tracked in a sheet", primary: "DONNER", secondary: "PRANCER" }
+      { id: "A", text: "A tuned local rig running models you benchmarked and quantized yourself", primary: "RUDOLPH", secondary: "COMET" },
+      { id: "B", text: "Local models for private stuff, cloud frontier models for the heavy lifting, costs tracked in a sheet", primary: "DONNER", secondary: "PRANCER" },
+      { id: "C", text: "A laptop and a frontier subscription. Hardware is someone else's problem, you ship", primary: "DASHER", secondary: "VIXEN" },
+      { id: "D", text: "A Mac Studio stack you posted the unboxing of. Twice", primary: "DANCER", secondary: "BLITZEN" }
     ]
   },
   {
@@ -136,10 +138,10 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "You're wrapping up for the day or heading out. Your agents:",
     host: "BLITZEN",
     options: [
-      { id: "A", text: "Keep going in the cloud. You kick off three more tasks from your phone on the way out", primary: "BLITZEN", secondary: "COMET" },
-      { id: "B", text: "Stop. Nothing runs while you're not around to check on it", primary: "PRANCER", secondary: "RUDOLPH" },
+      { id: "A", text: "Close the laptop. Tomorrow's plan is written, and the agents start when you do", primary: "VIXEN", secondary: "DONNER" },
+      { id: "B", text: "Keep going in the cloud. You kick off three more tasks from your phone on the way out", primary: "BLITZEN", secondary: "COMET" },
       { id: "C", text: "Keep going on your laptop, lid open on the cafe table so everyone can watch it cook", primary: "DANCER", secondary: "CUPID" },
-      { id: "D", text: "Close the laptop. Tomorrow's plan is written, and the agents start when you do", primary: "VIXEN", secondary: "DONNER" }
+      { id: "D", text: "Stop. Nothing runs while you're not around to check on it", primary: "PRANCER", secondary: "RUDOLPH" }
     ]
   }
 ];

@@ -179,7 +179,7 @@ export const RESULTS: Record<ReindeerId, ReindeerResult> = {
   DONNER: {
     id: "DONNER",
     title: "Donner - The Strategic Leader",
-    description: "You packed for this sleigh ride in July. Your agents each have a job, a schedule and a backup reindeer. Your planning doc is longer than Santa's list, and your agents have actually read it. So when one of them goes rogue on Christmas Eve and everyone panics, you take a sip of cocoa and roll it back.",
+    description: "Everyone else says \"just prompt it.\" You say \"let's start with a plan,\" and the plan has 12 phases. You've got one agent writing the code, one reviewing it, and one keeping an eye on the other two. Your planning doc is longer than Santa's list, and you've checked it way more than twice. You finished your Christmas shopping in October, and yes, there was a doc for that too.",
     traits: ["Strategic thinker", "Natural leader", "Master planner"],
     shareText: "I'm Donner, the strategic leader! 🎯 Discover your AI reindeer personality!"
   },
@@ -214,7 +214,7 @@ export const RESULTS: Record<ReindeerId, ReindeerResult> = {
   DANCER: {
     id: "DANCER",
     title: "Dancer - The Social Developer",
-    description: "You vibe coded the app in an hour and spent all weekend on the launch video. Your agent has its own account, and it gets more likes than you do. You had early access to the new model, and you'll mention it before anyone asks. You change one button color, post \"big news coming soon\" and go live at 8. Even Santa doesn't hype Christmas this hard.",
+    description: "You vibe coded the app in an hour and spent all weekend on the launch video. Your livestreams are poppin', and the chat moves faster than Santa's sleigh. You had early access to the new model, and you'll mention it before anyone asks. A day after it drops, you're polling your followers: \"How do we feel about this model launch?\" You already posted your review, and you wore a Santa hat for it.",
     traits: ["Celebration master", "Team energizer", "Social coder"],
     shareText: "I'm Dancer, the party starter of AI builders! 💃 Discover your AI reindeer personality!"
   }

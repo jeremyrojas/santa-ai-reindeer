@@ -14,6 +14,7 @@
 const fs = require('fs');
 const path = require('path');
 const esbuild = require('esbuild');
+const sharp = require('sharp'); // comes with Next.js
 const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
@@ -134,7 +135,10 @@ async function main() {
       await Promise.all([400, 600, 800].map(weight => document.fonts.load(`${weight} 40px "Bricolage Grotesque"`)));
       await document.querySelector('main img').decode();
     }, html);
-    await page.locator('#card').screenshot({ path: inRoot('public/og', `${name}.png`) });
+    // WhatsApp can drop pictures over 600 KB, and Chromium barely compresses its screenshots.
+    await sharp(await page.locator('#card').screenshot())
+      .png({ compressionLevel: 9, adaptiveFiltering: true })
+      .toFile(inRoot('public/og', `${name}.png`));
   };
 
   await savePoster('SANTA_AND_CREW', 1080, 756, 'santa-and-crew');

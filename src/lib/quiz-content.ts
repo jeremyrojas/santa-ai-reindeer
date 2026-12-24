@@ -47,13 +47,13 @@ export interface QuizQuestion {
 export const QUESTIONS: QuizQuestion[] = [
   {
     id: 1,
-    text: "You have an app idea. You:",
+    text: "An app idea just came down the chimney. You:",
     host: "RUDOLPH",
     options: [
-      { id: "A", text: "Vibe-code, tweet progress, ask followers or subscribers what to add next", primary: "DANCER", secondary: "CUPID" },
-      { id: "B", text: "Dive into prompting ASAP in your AI tool of choice", primary: "DASHER", secondary: "BLITZEN" },
-      { id: "C", text: "Research AI tools, compare LLMs, plan the perfect MVP, then execute flawlessly", primary: "PRANCER", secondary: "RUDOLPH" },
-      { id: "D", text: "Make a planning.md file with phases 1-12, iterate systematically, and update after every commit", primary: "DONNER", secondary: "VIXEN" }
+      { id: "A", text: "Tease it on social first. You only build it if the post lights up like a Christmas tree", primary: "DANCER", secondary: "CUPID" },
+      { id: "B", text: "Jump in the sleigh, start prompting and don't look back", primary: "DASHER", secondary: "VIXEN" },
+      { id: "C", text: "Research it first and check the business potential twice, like Santa's list", primary: "PRANCER", secondary: "RUDOLPH" },
+      { id: "D", text: "Put an MVP in the oven while your other agents work on your other ideas like busy elves", primary: "DONNER", secondary: "BLITZEN" }
     ]
   },
   {
@@ -72,8 +72,8 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "You're about to hit your usage limit mid-build. You:",
     host: "DASHER",
     options: [
-      { id: "A", text: "Jump to another AI tool and keep going. No time to wait", primary: "COMET", secondary: "DASHER" },
-      { id: "B", text: "Already on the top tier, so you buy a second plan and split the work across both", primary: "VIXEN", secondary: "BLITZEN" },
+      { id: "A", text: "Already on the top tier, so you buy a second plan and split the work across both", primary: "VIXEN", secondary: "BLITZEN" },
+      { id: "B", text: "Jump to another AI tool and keep going. No time to wait", primary: "COMET", secondary: "DASHER" },
       { id: "C", text: "Wait for the reset. Bathroom, coffee, touch grass", primary: "RUDOLPH", secondary: "PRANCER" },
       { id: "D", text: "Scroll X and hang out in the replies until the reset", primary: "CUPID", secondary: "DANCER" }
     ]
@@ -105,8 +105,8 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "Your 2026 AI toolkit is:",
     host: "COMET",
     options: [
-      { id: "A", text: "Whatever your feed says is best this week", primary: "BLITZEN", secondary: "DANCER" },
-      { id: "B", text: "Claude for this, Codex for that, something else for the rest", primary: "COMET", secondary: "DONNER" },
+      { id: "A", text: "Claude for this, Codex for that, something else for the rest", primary: "COMET", secondary: "DONNER" },
+      { id: "B", text: "Whatever your feed says is best this week", primary: "BLITZEN", secondary: "DANCER" },
       { id: "C", text: "The best results per dollar. Gotta maximize ROI", primary: "VIXEN", secondary: "DASHER" },
       { id: "D", text: "Open source tools all the way", primary: "RUDOLPH", secondary: "CUPID" }
     ]
@@ -138,8 +138,8 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "You're wrapping up for the day or heading out. Your agents:",
     host: "BLITZEN",
     options: [
-      { id: "A", text: "Close the laptop. Tomorrow's plan is written, and the agents start when you do", primary: "VIXEN", secondary: "DONNER" },
-      { id: "B", text: "Keep going in the cloud. You kick off three more tasks from your phone on the way out", primary: "BLITZEN", secondary: "COMET" },
+      { id: "A", text: "Keep going in the cloud. You kick off three more tasks from your phone on the way out", primary: "BLITZEN", secondary: "COMET" },
+      { id: "B", text: "Close the laptop. Tomorrow's plan is written, and the agents start when you do", primary: "VIXEN", secondary: "DONNER" },
       { id: "C", text: "Keep going on your laptop, lid open on the cafe table so everyone can watch it cook", primary: "DANCER", secondary: "CUPID" },
       { id: "D", text: "Stop. Nothing runs while you're not around to check on it", primary: "PRANCER", secondary: "RUDOLPH" }
     ]

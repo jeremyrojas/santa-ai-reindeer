@@ -33,15 +33,15 @@ export interface QuizOption {
 export interface QuizQuestion {
   id: number;
   text: string;
-  /** Reindeer standing next to the question. Decoration only, each appears once. */
+  /** Reindeer standing next to the question. Decoration only, nobody appears twice. */
   host: ReindeerId;
   options: QuizOption[];
 }
 
-// The grid is balanced on purpose: across the 9 questions every reindeer is the
-// primary on exactly 4 options and the secondary on exactly 4, and no question
-// offers the same reindeer twice. Each reindeer also sits once behind A, B, C and D,
-// so people who tend to tap the first (or last) answer don't all get the same one.
+// 32 answers don't split evenly over 9 reindeer, so every reindeer is the primary on
+// 3 or 4 options and the scoring's baseline makes up the difference. No question offers
+// the same reindeer twice, and no reindeer is primary behind the same letter twice, so
+// people who tend to tap the first (or last) answer don't all get the same one.
 // Keep that true when editing (tests check it), otherwise some reindeer become much
 // easier to get than others.
 export const QUESTIONS: QuizQuestion[] = [
@@ -50,73 +50,73 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "An app idea just came down the chimney. You:",
     host: "RUDOLPH",
     options: [
-      { id: "A", text: "The MVP's already out of the oven, and your other agents are baking the next ideas", primary: "DONNER", secondary: "BLITZEN" },
-      { id: "B", text: "Dash straight into prompting and never look back", primary: "DASHER", secondary: "VIXEN" },
-      { id: "C", text: "Check it twice. Research the market and the business potential before building anything", primary: "PRANCER", secondary: "RUDOLPH" },
-      { id: "D", text: "Tease it on social first. If it gets more buzz than Mariah Carey in December, you build it", primary: "DANCER", secondary: "CUPID" }
+      { id: "A", text: "Tease it on social first. If it gets more buzz than Mariah Carey in December, you build it", primary: "DANCER", secondary: "CUPID" },
+      { id: "B", text: "Check it twice. Research the market and the business potential before building anything", primary: "PRANCER", secondary: "RUDOLPH" },
+      { id: "C", text: "The MVP's already out of the oven, and your other agents are baking the next ideas", primary: "DONNER", secondary: "BLITZEN" },
+      { id: "D", text: "Dash straight into prompting and never look back", primary: "DASHER", secondary: "VIXEN" }
     ]
   },
   {
     id: 2,
-    text: "All year the lead flipped between Claude and ChatGPT/Codex every couple of months. You:",
+    text: "All year, Claude and ChatGPT/Codex kept trading the top spot on the nice list. You:",
     host: "PRANCER",
     options: [
-      { id: "A", text: "Posted 'Claude is back' or 'Codex is back' with every release, and meant it every time", primary: "DANCER", secondary: "CUPID" },
-      { id: "B", text: "Ran the same evals on every release to see who actually won", primary: "RUDOLPH", secondary: "PRANCER" },
-      { id: "C", text: "Switched every time the lead flipped. Loyalty is for people who don't ship", primary: "COMET", secondary: "DASHER" },
-      { id: "D", text: "Stuck with one most of the time. Its vibes melt your heart like marshmallows in hot cocoa", primary: "VIXEN", secondary: "DONNER" }
+      { id: "A", text: "Ran the same evals on every release to see who actually won", primary: "RUDOLPH", secondary: "PRANCER" },
+      { id: "B", text: "Switched every time the lead flipped. Loyalty is for people who don't ship", primary: "COMET", secondary: "DASHER" },
+      { id: "C", text: "Posted 'Claude is back' or 'Codex is back' with every release, and meant it every time", primary: "DANCER", secondary: "CUPID" },
+      { id: "D", text: "Stuck with one most of the time, the one whose vibes have your heart every time", primary: "VIXEN", secondary: "DONNER" }
     ]
   },
   {
     id: 3,
-    text: "You're about to hit your usage limit mid-build. You:",
+    text: "You're about to hit your usage limit mid-build, and Santa's not bringing more tokens. You:",
     host: "DASHER",
     options: [
-      { id: "A", text: "Already on the top tier, so you buy a second plan and split the work across both", primary: "VIXEN", secondary: "BLITZEN" },
-      { id: "B", text: "Jump to another AI tool and keep going. No time to wait", primary: "COMET", secondary: "DASHER" },
-      { id: "C", text: "Wait for the reset. Bathroom, coffee, touch grass", primary: "RUDOLPH", secondary: "PRANCER" },
-      { id: "D", text: "Scroll X and hang out in the replies until the reset", primary: "CUPID", secondary: "DANCER" }
+      { id: "A", text: "Jump to another AI tool and keep going. No time to wait", primary: "COMET", secondary: "DASHER" },
+      { id: "B", text: "Already on the top tier, so you buy a second plan and split the work across both", primary: "VIXEN", secondary: "BLITZEN" },
+      { id: "C", text: "Scroll X and hang out in the replies until the reset", primary: "CUPID", secondary: "DANCER" },
+      { id: "D", text: "Wait for the reset. Bathroom, coffee, touch grass", primary: "RUDOLPH", secondary: "DONNER" }
     ]
   },
   {
     id: 4,
-    text: "This year brought a new must-try AI app, feature or AI model every week. Honestly, you:",
+    text: "This year felt like an advent calendar of must-try AI apps, features and models. Honestly, you:",
     host: "CUPID",
     options: [
-      { id: "A", text: "Stay focused on shipping, will try it out when I breathe for air", primary: "DASHER", secondary: "DONNER" },
-      { id: "B", text: "Waited for your favorite tech YouTuber's take before forming an opinion", primary: "CUPID", secondary: "RUDOLPH" },
-      { id: "C", text: "Tried every single one the day it dropped", primary: "BLITZEN", secondary: "DANCER" },
-      { id: "D", text: "Tried one a week and kept only the ones that earned a spot", primary: "COMET", secondary: "PRANCER" }
+      { id: "A", text: "Tried every single one the day it dropped", primary: "BLITZEN", secondary: "DANCER" },
+      { id: "B", text: "Stayed focused on shipping. You'll try them when you come up for air", primary: "DASHER", secondary: "DONNER" },
+      { id: "C", text: "Tried one a week and kept only the ones that earned a spot", primary: "COMET", secondary: "PRANCER" },
+      { id: "D", text: "Waited for your favorite tech YouTuber's take before forming an opinion", primary: "CUPID", secondary: "RUDOLPH" }
     ]
   },
   {
     id: 5,
-    text: "Personal agents became a thing this year (Grokbot, Muse, ChatGPT Dots, Claude Duet). How's yours going?",
+    text: "Everyone got a personal agent this year (Grokbot, Muse, ChatGPT Dots, Claude Duet). How's your little helper doing?",
     host: "DONNER",
     options: [
-      { id: "A", text: "Has its own account, and it posts more than you do", primary: "BLITZEN", secondary: "DANCER" },
-      { id: "B", text: "Tried a few and wasn't feeling it", primary: "PRANCER", secondary: "DASHER" },
-      { id: "C", text: "Named, knows you better than you know yourself, and texts you more than your partner does", primary: "CUPID", secondary: "COMET" },
-      { id: "D", text: "Has a job description: inbox at 7, research digest at noon, standup notes at 5", primary: "DONNER", secondary: "VIXEN" }
+      { id: "A", text: "Has an automated routine: morning brief, afternoon checkpoint, EOD wrap up", primary: "DONNER", secondary: "VIXEN" },
+      { id: "B", text: "Named, knows you better than you know yourself, and texts you more than your partner does", primary: "CUPID", secondary: "COMET" },
+      { id: "C", text: "Tried a few and wasn't feeling it", primary: "PRANCER", secondary: "RUDOLPH" },
+      { id: "D", text: "Has its own account, and it posts more than you do", primary: "BLITZEN", secondary: "DANCER" }
     ]
   },
   {
     id: 6,
-    text: "Your 2026 AI toolkit is:",
+    text: "Your 2026 AI toolkit, aka what's in your sleigh:",
     host: "COMET",
     options: [
-      { id: "A", text: "Claude for this, Codex for that, something else for the rest", primary: "COMET", secondary: "DONNER" },
-      { id: "B", text: "Whatever your feed says is best this week", primary: "BLITZEN", secondary: "DANCER" },
-      { id: "C", text: "The best results per dollar. Gotta maximize ROI", primary: "VIXEN", secondary: "DASHER" },
-      { id: "D", text: "Open source tools all the way", primary: "RUDOLPH", secondary: "CUPID" }
+      { id: "A", text: "The best results per dollar. Gotta maximize ROI", primary: "VIXEN", secondary: "DASHER" },
+      { id: "B", text: "Open source tools all the way", primary: "RUDOLPH", secondary: "CUPID" },
+      { id: "C", text: "Whatever your feed says is best this week", primary: "BLITZEN", secondary: "DANCER" },
+      { id: "D", text: "Claude for this, Codex for that, something else for the rest", primary: "COMET", secondary: "DONNER" }
     ]
   },
   {
     id: 7,
-    text: "Early this year everyone wanted a skill for everything. Now people say the models are good enough without them. You:",
+    text: "Early this year, a skill for everything was on every wish list. Now people say the models are good enough without them. You:",
     host: "VIXEN",
     options: [
-      { id: "A", text: "Shared your skill pack and collected everyone else's", primary: "CUPID", secondary: "COMET" },
+      { id: "A", text: "Shared your skill pack and collected everyone else's", primary: "CUPID", secondary: "DANCER" },
       { id: "B", text: "Built a skill library for your team's processes, and you keep it up to date", primary: "DONNER", secondary: "VIXEN" },
       { id: "C", text: "Never bothered. Prompt and ship", primary: "DASHER", secondary: "BLITZEN" },
       { id: "D", text: "Deleted most of them. The model does fine without", primary: "PRANCER", secondary: "RUDOLPH" }
@@ -124,24 +124,13 @@ export const QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 8,
-    text: "Local models and Mac Studios were everywhere this year. Your setup:",
-    host: "DANCER",
-    options: [
-      { id: "A", text: "A tuned local rig running models you benchmarked and quantized yourself", primary: "RUDOLPH", secondary: "COMET" },
-      { id: "B", text: "A Mac Studio stack for testing new models live on stream. Yes, you had early access", primary: "DANCER", secondary: "BLITZEN" },
-      { id: "C", text: "Local models for private stuff, cloud frontier models for the heavy lifting, costs tracked in a sheet", primary: "DONNER", secondary: "PRANCER" },
-      { id: "D", text: "A laptop and a frontier subscription. Hardware is someone else's problem, you ship", primary: "DASHER", secondary: "VIXEN" }
-    ]
-  },
-  {
-    id: 9,
-    text: "You're wrapping up for the day or heading out. Your agents:",
+    text: "You're wrapping up for the day or dashing out the door. Your elves, aka your agents:",
     host: "BLITZEN",
     options: [
       { id: "A", text: "Stop. Nothing runs while you're not around to check on it", primary: "PRANCER", secondary: "RUDOLPH" },
-      { id: "B", text: "Close the laptop. Tomorrow's plan is written, and the agents start when you do", primary: "VIXEN", secondary: "DONNER" },
-      { id: "C", text: "Keep going on your laptop, lid open so everyone on your commute can watch them cook", primary: "DANCER", secondary: "CUPID" },
-      { id: "D", text: "Keep going in the cloud. You kick off three more tasks from your phone on the way out", primary: "BLITZEN", secondary: "COMET" }
+      { id: "B", text: "Keep going in the cloud. You kick off three more tasks from your phone on the way out", primary: "BLITZEN", secondary: "COMET" },
+      { id: "C", text: "Close the laptop. Tomorrow's plan is written, and the agents start when you do", primary: "VIXEN", secondary: "DONNER" },
+      { id: "D", text: "Keep going on your laptop, lid open so everyone on your commute can watch them cook", primary: "DANCER", secondary: "CUPID" }
     ]
   }
 ];

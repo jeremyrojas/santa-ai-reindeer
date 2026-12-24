@@ -39,17 +39,17 @@ Tests are located in `src/lib/__tests__/` and use the pattern `*.test.ts`.
 - Points grid: every answer option names a `primary` reindeer (3 points) and a `secondary` reindeer (1 point); the highest total wins
 - `rankReindeer()` returns all reindeer best match first (the second entry is the runner-up shown on the result card); `calculateResult()` returns the winner
 - Ties go to the reindeer whose primary answer was picked most recently
-- Scores are compared against a per-reindeer baseline built from optional `pickRate` values on options, so popular answers don't make one reindeer dominate; with no pick rates it has no effect
+- Scores are compared against a per-reindeer baseline (the score an average quiz taker would get), so reindeer with more answers in the grid don't dominate. Optional `pickRate` values on options make it account for popular answers too
 
 **Content Management** (`src/lib/quiz-content.ts`)
 - Single source of truth for all quiz content: questions, results, config
-- 9 questions with 4 options each (A, B, C, D); each option carries its `primary` and `secondary` reindeer
-- The grid is balanced: every reindeer is primary on 4 options and secondary on 4, and no question offers a reindeer twice
+- 8 questions with 4 options each (A, B, C, D); each option carries its `primary` and `secondary` reindeer
+- The grid is balanced: every reindeer is primary on 3 or 4 options, and no question offers a reindeer twice
 - 9 reindeer personalities with descriptions and share text
 - Quiz configuration (URLs, hashtags, progress settings)
 
 **Quiz Analytics** (`src/lib/quiz-analytics.ts`)
-- Sends one anonymous `Quiz finished` event to Vercel Web Analytics per completed quiz: `Result`, `Runner-up`, and the answer text for `Q1` to `Q9`
+- Sends one anonymous `Quiz finished` event to Vercel Web Analytics per completed quiz: `Result`, `Runner-up`, and the answer text for `Q1` to `Q8`
 - Opening a shared `/result/<name>` link sends nothing, so results aren't inflated
 - Custom events need a Vercel Pro plan; see them under Analytics > Events
 
@@ -72,7 +72,7 @@ Tests are located in `src/lib/__tests__/` and use the pattern `*.test.ts`.
 
 ### Key Design Patterns
 
-**Balanced Grid**: Result spread comes from the data, not from special-case logic. Questions times 4 must divide evenly by the number of reindeer (9 questions x 4 options = 36 = 4 per reindeer). Letters carry no meaning: which reindeer sits behind option A changes every question. Each reindeer is primary exactly once behind A, B, C and D, so a habit of tapping the first answer doesn't favour anyone.
+**Balanced Grid**: Result spread comes from the data, not from special-case logic. The 32 options (8 questions x 4) don't divide evenly by 9 reindeer, so each is primary on 3 or 4 and the scoring baseline makes up the difference. Letters carry no meaning: which reindeer sits behind option A changes every question. No reindeer is primary behind the same letter twice, so a habit of tapping the first answer doesn't favour anyone.
 
 **Static Generation**: No database or backend - all content is static TypeScript objects, making the app fast and easily deployable.
 

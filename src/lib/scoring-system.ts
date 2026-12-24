@@ -19,8 +19,7 @@ function pointsFor(reindeer: ReindeerId, primary: ReindeerId, secondary: Reindee
 /**
  * What an average quiz taker scores for each reindeer, given how often each
  * option gets picked. Scores are judged against this baseline so a reindeer
- * attached to popular answers doesn't swallow everyone. With a balanced grid
- * and no pickRate data every baseline is identical and this changes nothing.
+ * attached to more answers, or to more popular ones, doesn't swallow everyone.
  */
 export function buildBaselines(questions: QuizQuestion[]): Record<ReindeerId, Baseline> {
   const entries = REINDEER_IDS.map((reindeer) => {

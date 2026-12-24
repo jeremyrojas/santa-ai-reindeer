@@ -48,10 +48,12 @@ Tests are located in `src/lib/__tests__/` and use the pattern `*.test.ts`.
 - 9 reindeer personalities with descriptions and share text
 - Quiz configuration (URLs, hashtags, progress settings)
 
-**Quiz Analytics** (`src/lib/quiz-analytics.ts`)
-- Sends one anonymous `Quiz finished` event to Vercel Web Analytics per completed quiz: `Result`, `Runner-up`, and the answer text for `Q1` to `Q8`
-- Opening a shared `/result/<name>` link sends nothing, so results aren't inflated
-- Custom events need a Vercel Pro plan; see them under Analytics > Events
+**Quiz Analytics** (`src/lib/quiz-analytics.ts`, `supabase/`)
+- Sends anonymous events (view, start, answer, finish, share, retake) to the `quiz-stats` Supabase edge function, which saves them in the `quiz.events` table. No names, emails or IP addresses
+- Answers are saved with their full wording, because questions, letters and answers change often
+- The function only accepts events from the live domain, so previews and localhost save nothing
+- `/stats` (`StatsDashboard`) shows the numbers to anyone with the private link; the database keeps only a hash of its key
+- `/api/keep-awake` runs daily from `vercel.json` so Supabase doesn't pause the free project between Christmases
 
 **Result Display** (`src/components/ResultCard.tsx`)
 - Shows matched reindeer with description and traits, using `ReindeerProfile`; the runner-up tag links to that reindeer's page
@@ -79,7 +81,7 @@ Tests are located in `src/lib/__tests__/` and use the pattern `*.test.ts`.
 
 **Balanced Grid**: Result spread comes from the data, not from special-case logic. The 32 options (8 questions x 4) don't divide evenly by 9 reindeer, so each is primary on 3 or 4 and the scoring baseline makes up the difference. Letters carry no meaning: which reindeer sits behind option A changes every question. No reindeer is primary behind the same letter twice, so a habit of tapping the first answer doesn't favour anyone.
 
-**Static Generation**: No database or backend - all content is static TypeScript objects, making the app fast and easily deployable.
+**Static Generation**: All quiz content is static TypeScript objects, making the app fast and easily deployable. The only backend is the anonymous stats, and the quiz works the same without it.
 
 ## Design Guidelines
 

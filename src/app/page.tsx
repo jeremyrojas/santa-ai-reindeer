@@ -4,7 +4,7 @@ import { useState, useEffect, useLayoutEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { QUESTIONS, RESULTS, QUIZ_CONFIG, type ReindeerId } from '@/lib/quiz-content';
 import { rankReindeer } from '@/lib/scoring-system';
-import { trackQuizFinished } from '@/lib/quiz-analytics';
+import { trackAnswer, trackQuizFinished, trackQuizStarted, trackRetake, trackShare } from '@/lib/quiz-analytics';
 import { clearSavedResult, isReindeerId, parseSavedResult, readSavedResult, reindeerPath, saveResult } from '@/lib/saved-result';
 import { ResultCard } from '@/components/ResultCard';
 import { QuestionScreen } from '@/components/QuestionScreen';
@@ -43,11 +43,13 @@ function QuizContent() {
   const handleStart = () => {
     setStarted(true);
     setCurrentQuestion(1);
+    trackQuizStarted();
   };
 
   const handleAnswer = (questionId: number, answerId: string) => {
     const newAnswers = { ...answers, [questionId]: answerId };
     setAnswers(newAnswers);
+    trackAnswer(questionId, answerId);
 
     if (questionId === QUIZ_CONFIG.totalQuestions) {
       const ranking = rankReindeer(newAnswers);
@@ -55,13 +57,14 @@ function QuizContent() {
       setResult(winner);
       setRunnerUp(second);
       saveResult({ result: winner, runnerUp: second });
-      trackQuizFinished(newAnswers, ranking);
+      trackQuizFinished(ranking);
     } else {
       setCurrentQuestion(questionId + 1);
     }
   };
 
   const handleRetake = () => {
+    trackRetake();
     clearSavedResult();
     setStarted(false);
     setCurrentQuestion(0);
@@ -72,6 +75,7 @@ function QuizContent() {
 
   const handleShare = (platform: string) => {
     if (!result) return;
+    trackShare(platform, result);
 
     const { shareText } = RESULTS[result];
     const shareUrl = `${QUIZ_CONFIG.shareBaseUrl}${reindeerPath(result)}`;

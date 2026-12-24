@@ -5,6 +5,7 @@ import '../styles/share-modal.css'
 import '../styles/mascot.css'
 import { Bricolage_Grotesque } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
+import { VisitTracker } from '@/components/VisitTracker'
 import { INTRO_TEXT, QUIZ_CONFIG } from '@/lib/quiz-content'
 import { shareImageUrl } from '@/lib/share-image'
 
@@ -70,6 +71,7 @@ export default function RootLayout({
       <body suppressHydrationWarning>
         <div className="snow-overlay" />
         {children}
+        <VisitTracker />
         <Analytics />
       </body>
     </html>

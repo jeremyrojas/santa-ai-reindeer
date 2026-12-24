@@ -19,7 +19,7 @@ A fun, interactive quiz to discover which of Santa's AI reindeer matches your bu
 - Tailwind CSS
 - Static Site Generation
 - Client-side scoring computation
-- Vercel Analytics for usage tracking
+- Vercel Analytics for visits, Supabase for anonymous quiz stats
 
 ## Getting Started
 

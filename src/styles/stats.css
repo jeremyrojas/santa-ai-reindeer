@@ -1,0 +1,64 @@
+/* The private stats page at /stats */
+.stats {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  line-height: 1.45;
+}
+
+.stats-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.stats-header h1 { font-size: 32px; }
+.stats-header .text-button { width: auto; margin: 0; }
+
+.stats-hero { margin: 16px 0; font-size: 18px; color: var(--snow-soft); }
+.stats-hero strong { display: block; font-size: 64px; line-height: 1; color: var(--snow); }
+
+.stats-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.stats-tiles div,
+.stats-section {
+  background: var(--pine-raised);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.stats-tiles div { display: flex; flex-direction: column; justify-content: space-between; }
+.stats-tiles dt { font-size: 14px; color: var(--snow-soft); }
+.stats-tiles dd { margin: 4px 0 0; font-size: 26px; font-weight: 700; }
+
+.stats-section { margin-bottom: 12px; }
+.stats-section h2 { margin: 0 0 4px; font-size: 17px; font-weight: 700; text-wrap: pretty; }
+.stats-heading { margin: 32px 0 12px; font-size: 22px; font-weight: 800; }
+.stats-note, .stats-empty { margin: 0 0 8px; font-size: 14px; color: var(--snow-soft); }
+
+.stats-bars { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+.stats-bars li { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; row-gap: 4px; align-items: end; }
+.stats-bar-label { font-size: 15px; overflow-wrap: anywhere; }
+.stats-bar-value { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stats-bar-value small { display: inline-block; min-width: 2.5em; font-weight: 400; font-size: 13px; text-align: right; color: var(--snow-soft); }
+
+.stats-bar {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 0 4px 4px 0;
+  background: #C98A00; /* gold, darkened to read clearly on the raised pine */
+}
+
+.stats-retired { margin-top: 32px; }
+.stats-retired summary { padding: 12px 0; cursor: pointer; }
+
+@media (min-width: 640px) {
+  .stats-tiles { grid-template-columns: repeat(3, 1fr); }
+}

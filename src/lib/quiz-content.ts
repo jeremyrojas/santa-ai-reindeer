@@ -50,10 +50,10 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "An app idea just came down the chimney. You:",
     host: "RUDOLPH",
     options: [
-      { id: "A", text: "Check it twice. Research the market and the business potential before building anything", primary: "PRANCER", secondary: "RUDOLPH" },
+      { id: "A", text: "The MVP's already out of the oven, and your other agents are baking the next ideas", primary: "DONNER", secondary: "BLITZEN" },
       { id: "B", text: "Dash straight into prompting and never look back", primary: "DASHER", secondary: "VIXEN" },
-      { id: "C", text: "Tease it on social first. If it gets more buzz than Mariah Carey in December, you build it", primary: "DANCER", secondary: "CUPID" },
-      { id: "D", text: "The MVP's already out of the oven, and your other agents are baking the next ideas", primary: "DONNER", secondary: "BLITZEN" }
+      { id: "C", text: "Check it twice. Research the market and the business potential before building anything", primary: "PRANCER", secondary: "RUDOLPH" },
+      { id: "D", text: "Tease it on social first. If it gets more buzz than Mariah Carey in December, you build it", primary: "DANCER", secondary: "CUPID" }
     ]
   },
   {
@@ -94,10 +94,10 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "Personal agents became a thing this year (Grokbot, Muse, ChatGPT Dots, Claude Duet). How's yours going?",
     host: "DONNER",
     options: [
-      { id: "A", text: "Has a job description: inbox at 7, research digest at noon, standup notes at 5", primary: "DONNER", secondary: "VIXEN" },
+      { id: "A", text: "Has its own account, and it posts more than you do", primary: "BLITZEN", secondary: "DANCER" },
       { id: "B", text: "Tried a few and wasn't feeling it", primary: "PRANCER", secondary: "DASHER" },
-      { id: "C", text: "Named, knows you better than you know yourself, and texts you more than your partner does", primary: "CUPID", secondary: "DANCER" },
-      { id: "D", text: "Running 24/7, shipping side projects while you sleep", primary: "BLITZEN", secondary: "COMET" }
+      { id: "C", text: "Named, knows you better than you know yourself, and texts you more than your partner does", primary: "CUPID", secondary: "COMET" },
+      { id: "D", text: "Has a job description: inbox at 7, research digest at noon, standup notes at 5", primary: "DONNER", secondary: "VIXEN" }
     ]
   },
   {
@@ -138,10 +138,10 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "You're wrapping up for the day or heading out. Your agents:",
     host: "BLITZEN",
     options: [
-      { id: "A", text: "Keep going in the cloud. You kick off three more tasks from your phone on the way out", primary: "BLITZEN", secondary: "COMET" },
+      { id: "A", text: "Stop. Nothing runs while you're not around to check on it", primary: "PRANCER", secondary: "RUDOLPH" },
       { id: "B", text: "Close the laptop. Tomorrow's plan is written, and the agents start when you do", primary: "VIXEN", secondary: "DONNER" },
-      { id: "C", text: "Stop. Nothing runs while you're not around to check on it", primary: "PRANCER", secondary: "RUDOLPH" },
-      { id: "D", text: "Keep going on your laptop, lid open on the cafe table so everyone can watch it cook", primary: "DANCER", secondary: "CUPID" }
+      { id: "C", text: "Keep going on your laptop, lid open so everyone on your commute can watch them cook", primary: "DANCER", secondary: "CUPID" },
+      { id: "D", text: "Keep going in the cloud. You kick off three more tasks from your phone on the way out", primary: "BLITZEN", secondary: "COMET" }
     ]
   }
 ];

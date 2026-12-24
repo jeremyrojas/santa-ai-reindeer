@@ -22,7 +22,8 @@ body {
 /* Falling snow, behind everything */
 .snow-overlay {
   position: fixed;
-  inset: -400px 0 0;
+  inset: -400px 0 auto;
+  height: calc(100lvh + 400px); /* a fixed height, so a phone's address bar can't resize it mid-scroll */
   pointer-events: none;
   opacity: 0.35;
   /* 24 scattered flakes on a 400px tile */
@@ -37,7 +38,7 @@ body {
 
 .screen {
   position: relative;
-  min-height: 100dvh;
+  min-height: 100svh; /* not dvh, which re-lays out the page while a phone's address bar slides away */
   overflow-x: clip; /* the glow behind a mascot is wider than a phone */
   display: flex;
   flex-direction: column;
@@ -305,6 +306,11 @@ body {
 .option-picked .option-letter {
   background: var(--ink);
   color: var(--gold);
+}
+
+/* Carries the snow on below the page when a phone's address bar slides away. Adds no scroll height. */
+.question-screen {
+  box-shadow: 0 160px 0 var(--snow);
 }
 
 /* The host stands on the hill and shrinks to whatever room the answers leave. */

@@ -86,16 +86,20 @@ export class MascotStage {
     if (isCrew) this.addCrew();
     else this.add(createReindeer(subject, { withProps }), 1);
     this.resize();
-    this.render(0);
   }
 
   resize(): void {
     const { clientWidth, clientHeight } = this.renderer.domElement;
     if (!clientWidth || !clientHeight) return;
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO));
+    const pixelRatio = Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO);
+    const current = this.renderer.getSize(new THREE.Vector2());
+    if (current.x === clientWidth && current.y === clientHeight && this.renderer.getPixelRatio() === pixelRatio) return;
+    this.renderer.setPixelRatio(pixelRatio);
     this.renderer.setSize(clientWidth, clientHeight, false);
     this.camera.aspect = clientWidth / clientHeight;
     this.camera.updateProjectionMatrix();
+    // Resizing wipes the canvas, so redraw now or it flashes empty for a frame.
+    this.render(this.time);
   }
 
   /** Draws one still at `time` seconds without starting the loop. */

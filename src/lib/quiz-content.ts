@@ -95,9 +95,9 @@ export const QUESTIONS: QuizQuestion[] = [
     host: "DONNER",
     options: [
       { id: "A", text: "Has an automated routine: morning brief, afternoon checkpoint, EOD wrap up", primary: "DONNER", secondary: "VIXEN" },
-      { id: "B", text: "Named, knows you better than you know yourself, and texts you more than your partner does", primary: "CUPID", secondary: "COMET" },
+      { id: "B", text: "Named, knows you better than you know yourself, and texts you more than your partner does", primary: "CUPID", secondary: "DANCER" },
       { id: "C", text: "Tried a few and wasn't feeling it", primary: "PRANCER", secondary: "RUDOLPH" },
-      { id: "D", text: "Has its own account, and it posts more than you do", primary: "BLITZEN", secondary: "DANCER" }
+      { id: "D", text: "Running 24/7, shipping side projects while you sleep", primary: "BLITZEN", secondary: "COMET" }
     ]
   },
   {

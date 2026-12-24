@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import type { MascotStage, MascotSubject } from '@/lib/mascots/stage';
 
+/** How long after the last scroll event the character starts moving again. */
+const SCROLL_SETTLE_MS = 150;
+
 interface MascotProps {
   subject: MascotSubject;
   /** Still of the same scene, shown until (or instead of) the live version. */
@@ -33,9 +36,21 @@ export function Mascot({ subject, poster, alt }: MascotProps) {
       stageRef.current = stage;
 
       let isOnScreen = true;
+      let isScrolling = false;
+      let scrollTimer: ReturnType<typeof setTimeout> | undefined;
       const updateRunning = () => {
-        if (isOnScreen && !document.hidden) stage.start();
+        if (isOnScreen && !isScrolling && !document.hidden) stage.start();
         else stage.stop();
+      };
+      // Drawing the scene competes with scrolling for a phone's GPU, so hold the pose until it settles.
+      const handleScroll = () => {
+        isScrolling = true;
+        updateRunning();
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          isScrolling = false;
+          updateRunning();
+        }, SCROLL_SETTLE_MS);
       };
       const handlePointerMove = (event: PointerEvent) => stage.pointAt(event.clientX, event.clientY);
       const handleContextLost = () => {
@@ -50,12 +65,15 @@ export function Mascot({ subject, poster, alt }: MascotProps) {
 
       visibility.observe(canvas);
       size.observe(canvas);
+      window.addEventListener('scroll', handleScroll, { passive: true });
       window.addEventListener('pointermove', handlePointerMove, { passive: true });
       document.addEventListener('visibilitychange', updateRunning);
       canvas.addEventListener('webglcontextlost', handleContextLost);
       cleanups.push(() => {
         visibility.disconnect();
         size.disconnect();
+        clearTimeout(scrollTimer);
+        window.removeEventListener('scroll', handleScroll);
         window.removeEventListener('pointermove', handlePointerMove);
         document.removeEventListener('visibilitychange', updateRunning);
         canvas.removeEventListener('webglcontextlost', handleContextLost);

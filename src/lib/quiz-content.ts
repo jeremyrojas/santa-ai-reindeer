@@ -50,10 +50,10 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "An app idea just came down the chimney. You:",
     host: "RUDOLPH",
     options: [
-      { id: "A", text: "Tease it on social first. You only build it if the post lights up like a Christmas tree", primary: "DANCER", secondary: "CUPID" },
-      { id: "B", text: "Jump in the sleigh, start prompting and don't look back", primary: "DASHER", secondary: "VIXEN" },
-      { id: "C", text: "Research it first and check the business potential twice, like Santa's list", primary: "PRANCER", secondary: "RUDOLPH" },
-      { id: "D", text: "Put an MVP in the oven while your other agents work on your other ideas like busy elves", primary: "DONNER", secondary: "BLITZEN" }
+      { id: "A", text: "Check it twice. Research the market and the business potential before building anything", primary: "PRANCER", secondary: "RUDOLPH" },
+      { id: "B", text: "Dash straight into prompting and never look back", primary: "DASHER", secondary: "VIXEN" },
+      { id: "C", text: "Tease it on social first. If it gets more buzz than Mariah Carey in December, you build it", primary: "DANCER", secondary: "CUPID" },
+      { id: "D", text: "The MVP's already out of the oven, and your other agents are baking the next ideas", primary: "DONNER", secondary: "BLITZEN" }
     ]
   },
   {
@@ -61,10 +61,10 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "All year the lead flipped between Claude and ChatGPT/Codex every couple of months. You:",
     host: "PRANCER",
     options: [
-      { id: "A", text: "Posted 'Claude is back' or 'Codex is back' with every release, and meant it every time", primary: "CUPID", secondary: "DANCER" },
+      { id: "A", text: "Posted 'Claude is back' or 'Codex is back' with every release, and meant it every time", primary: "DANCER", secondary: "CUPID" },
       { id: "B", text: "Ran the same evals on every release to see who actually won", primary: "RUDOLPH", secondary: "PRANCER" },
       { id: "C", text: "Switched every time the lead flipped. Loyalty is for people who don't ship", primary: "COMET", secondary: "DASHER" },
-      { id: "D", text: "Picked the one whose roadmap fits your plans and stopped watching the scoreboard", primary: "VIXEN", secondary: "DONNER" }
+      { id: "D", text: "Stuck with one most of the time. Its vibes melt your heart like marshmallows in hot cocoa", primary: "VIXEN", secondary: "DONNER" }
     ]
   },
   {
@@ -94,9 +94,9 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "Personal agents became a thing this year (Grokbot, Muse, ChatGPT Dots, Claude Duet). How's yours going?",
     host: "DONNER",
     options: [
-      { id: "A", text: "Tried a few and wasn't feeling it", primary: "PRANCER", secondary: "DASHER" },
-      { id: "B", text: "Named, has a personality, and posts from its own account", primary: "DANCER", secondary: "CUPID" },
-      { id: "C", text: "Has a job description: inbox at 7, research digest at noon, standup notes at 5", primary: "DONNER", secondary: "VIXEN" },
+      { id: "A", text: "Has a job description: inbox at 7, research digest at noon, standup notes at 5", primary: "DONNER", secondary: "VIXEN" },
+      { id: "B", text: "Tried a few and wasn't feeling it", primary: "PRANCER", secondary: "DASHER" },
+      { id: "C", text: "Named, knows you better than you know yourself, and texts you more than your partner does", primary: "CUPID", secondary: "DANCER" },
       { id: "D", text: "Running 24/7, shipping side projects while you sleep", primary: "BLITZEN", secondary: "COMET" }
     ]
   },
@@ -116,10 +116,10 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "Early this year everyone wanted a skill for everything. Now people say the models are good enough without them. You:",
     host: "VIXEN",
     options: [
-      { id: "A", text: "Built a skill library for your team's processes, and you keep it up to date", primary: "DONNER", secondary: "VIXEN" },
-      { id: "B", text: "Deleted most of them. The model does fine without", primary: "PRANCER", secondary: "RUDOLPH" },
-      { id: "C", text: "Shared your skill pack and collected everyone else's", primary: "CUPID", secondary: "COMET" },
-      { id: "D", text: "Never bothered. Prompt and ship", primary: "DASHER", secondary: "BLITZEN" }
+      { id: "A", text: "Shared your skill pack and collected everyone else's", primary: "CUPID", secondary: "COMET" },
+      { id: "B", text: "Built a skill library for your team's processes, and you keep it up to date", primary: "DONNER", secondary: "VIXEN" },
+      { id: "C", text: "Never bothered. Prompt and ship", primary: "DASHER", secondary: "BLITZEN" },
+      { id: "D", text: "Deleted most of them. The model does fine without", primary: "PRANCER", secondary: "RUDOLPH" }
     ]
   },
   {
@@ -128,9 +128,9 @@ export const QUESTIONS: QuizQuestion[] = [
     host: "DANCER",
     options: [
       { id: "A", text: "A tuned local rig running models you benchmarked and quantized yourself", primary: "RUDOLPH", secondary: "COMET" },
-      { id: "B", text: "Local models for private stuff, cloud frontier models for the heavy lifting, costs tracked in a sheet", primary: "DONNER", secondary: "PRANCER" },
-      { id: "C", text: "A laptop and a frontier subscription. Hardware is someone else's problem, you ship", primary: "DASHER", secondary: "VIXEN" },
-      { id: "D", text: "A Mac Studio stack for testing new models live on stream. Yes, you had early access", primary: "DANCER", secondary: "BLITZEN" }
+      { id: "B", text: "A Mac Studio stack for testing new models live on stream. Yes, you had early access", primary: "DANCER", secondary: "BLITZEN" },
+      { id: "C", text: "Local models for private stuff, cloud frontier models for the heavy lifting, costs tracked in a sheet", primary: "DONNER", secondary: "PRANCER" },
+      { id: "D", text: "A laptop and a frontier subscription. Hardware is someone else's problem, you ship", primary: "DASHER", secondary: "VIXEN" }
     ]
   },
   {
@@ -140,8 +140,8 @@ export const QUESTIONS: QuizQuestion[] = [
     options: [
       { id: "A", text: "Keep going in the cloud. You kick off three more tasks from your phone on the way out", primary: "BLITZEN", secondary: "COMET" },
       { id: "B", text: "Close the laptop. Tomorrow's plan is written, and the agents start when you do", primary: "VIXEN", secondary: "DONNER" },
-      { id: "C", text: "Keep going on your laptop, lid open on the cafe table so everyone can watch it cook", primary: "DANCER", secondary: "CUPID" },
-      { id: "D", text: "Stop. Nothing runs while you're not around to check on it", primary: "PRANCER", secondary: "RUDOLPH" }
+      { id: "C", text: "Stop. Nothing runs while you're not around to check on it", primary: "PRANCER", secondary: "RUDOLPH" },
+      { id: "D", text: "Keep going on your laptop, lid open on the cafe table so everyone can watch it cook", primary: "DANCER", secondary: "CUPID" }
     ]
   }
 ];

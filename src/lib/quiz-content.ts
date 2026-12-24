@@ -105,7 +105,7 @@ export const QUESTIONS: QuizQuestion[] = [
     text: "Your 2026 AI toolkit, aka what's in your sleigh:",
     host: "COMET",
     options: [
-      { id: "A", text: "The best results per dollar. Gotta maximize ROI", primary: "VIXEN", secondary: "DASHER" },
+      { id: "A", text: "The tools that give the best results per dollar. Gotta maximize ROI", primary: "VIXEN", secondary: "DASHER" },
       { id: "B", text: "Open source tools all the way", primary: "RUDOLPH", secondary: "CUPID" },
       { id: "C", text: "Whatever your feed says is best this week", primary: "BLITZEN", secondary: "DANCER" },
       { id: "D", text: "Claude for this, Codex for that, something else for the rest", primary: "COMET", secondary: "DONNER" }

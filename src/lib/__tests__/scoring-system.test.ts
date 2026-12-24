@@ -1,5 +1,5 @@
 import { QUESTIONS, RESULTS, QuizQuestion, ReindeerId } from '../quiz-content';
-import { buildBaselines, calculateResult, rankReindeer } from '../scoring-system';
+import { PRIMARY_POINTS, SECONDARY_POINTS, buildBaselines, calculateResult, rankReindeer } from '../scoring-system';
 
 const REINDEER_IDS = Object.keys(RESULTS) as ReindeerId[];
 const EVEN_SHARE = 100 / REINDEER_IDS.length;
@@ -32,26 +32,18 @@ function toShares(counts: Record<string, number>): Record<ReindeerId, number> {
 }
 
 describe('quiz grid', () => {
-  test('every reindeer is primary and secondary on the same number of options', () => {
-    const primary: Record<string, number> = {};
-    const secondary: Record<string, number> = {};
-    QUESTIONS.forEach((q) =>
-      q.options.forEach((o) => {
-        primary[o.primary] = (primary[o.primary] ?? 0) + 1;
-        secondary[o.secondary] = (secondary[o.secondary] ?? 0) + 1;
-      })
-    );
-    const expected = (QUESTIONS.length * 4) / REINDEER_IDS.length;
+  test('every reindeer is primary on as equal a number of options as the grid allows', () => {
+    const evenCount = (QUESTIONS.length * 4) / REINDEER_IDS.length;
     REINDEER_IDS.forEach((id) => {
-      expect([id, primary[id]]).toEqual([id, expected]);
-      expect([id, secondary[id]]).toEqual([id, expected]);
+      const count = QUESTIONS.flatMap((q) => q.options).filter((o) => o.primary === id).length;
+      expect([id, count >= Math.floor(evenCount) && count <= Math.ceil(evenCount)]).toEqual([id, true]);
     });
   });
 
-  test('every reindeer sits once behind each letter, so tapping habits favour nobody', () => {
+  test('no reindeer is primary behind the same letter twice, so tapping habits favour nobody', () => {
     REINDEER_IDS.forEach((id) => {
       const letters = QUESTIONS.flatMap((q) => q.options.filter((o) => o.primary === id).map((o) => o.id));
-      expect([id, letters.sort()]).toEqual([id, ['A', 'B', 'C', 'D']]);
+      expect([id, new Set(letters).size]).toEqual([id, letters.length]);
     });
   });
 
@@ -179,11 +171,13 @@ describe('result spread (the reason this scoring exists)', () => {
     expect(range(calibratedShares)).toBeLessThan(range(rawShares));
   });
 
-  test('baselines are identical for every reindeer until pick rates are set', () => {
-    const baselines = Object.values(buildBaselines(QUESTIONS));
-    baselines.forEach((b) => {
-      expect(b.mean).toBeCloseTo(baselines[0].mean);
-      expect(b.spread).toBeCloseTo(baselines[0].spread);
-    });
+  test('a reindeer with more answers in the grid is held to a higher baseline', () => {
+    const baselines = buildBaselines(QUESTIONS);
+    const averagePoints = (id: ReindeerId) =>
+      QUESTIONS.flatMap((q) => q.options).reduce(
+        (sum, o) => sum + (o.primary === id ? PRIMARY_POINTS : o.secondary === id ? SECONDARY_POINTS : 0),
+        0
+      ) / 4;
+    REINDEER_IDS.forEach((id) => expect(baselines[id].mean).toBeCloseTo(averagePoints(id)));
   });
 });

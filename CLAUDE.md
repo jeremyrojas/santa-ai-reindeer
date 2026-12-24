@@ -54,9 +54,14 @@ Tests are located in `src/lib/__tests__/` and use the pattern `*.test.ts`.
 - Custom events need a Vercel Pro plan; see them under Analytics > Events
 
 **Result Display** (`src/components/ResultCard.tsx`)
-- Shows matched reindeer with description and traits
+- Shows matched reindeer with description and traits, using `ReindeerProfile`; the runner-up tag links to that reindeer's page
 - Handles social sharing: Twitter/X, Facebook, WhatsApp, copy-to-clipboard
 - Modal for share options
+
+**Meeting the Reindeer** (`src/app/reindeer/page.tsx`, `src/app/result/[reindeer]/page.tsx`)
+- `/reindeer` shows all nine as stills, because nine live 3D scenes would be too heavy for a phone
+- `/result/<name>` is both the shared link and the page for browsing. It says "Meet Dancer", or "You're Dancer" if that is the visitor's own result
+- `src/lib/saved-result.ts` keeps the visitor's result in `sessionStorage`, so going back to `/` shows it again. "Take the Quiz Again" clears it
 
 **3D Mascots** (`src/lib/mascots/`, `src/components/Mascot.tsx`)
 - Santa and the reindeer are built in code with Three.js: puffy 3D bodies with flat artwork painted on the surface

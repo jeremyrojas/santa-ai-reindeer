@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: ResultLayoutProps): Promise<M
   const ogImageUrl = shareImageUrl(reindeer.toLowerCase());
 
   return {
-    title: `I'm ${reindeerData.title}! - Santa's AI Reindeer Quiz`,
+    title: `${reindeerData.title} - Santa's AI Reindeer Quiz`,
     description: reindeerData.shareText,
     metadataBase: new URL('https://www.aireindeerquiz.com'),
     alternates: {

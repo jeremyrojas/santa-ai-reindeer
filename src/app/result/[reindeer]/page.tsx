@@ -1,5 +1,7 @@
+import { redirect } from 'next/navigation';
+import { ReindeerPage } from '@/components/ReindeerPage';
 import { RESULTS } from '@/lib/quiz-content';
-import RedirectClient from './RedirectClient';
+import { isReindeerId } from '@/lib/saved-result';
 
 interface ResultPageProps {
   params: Promise<{
@@ -15,8 +17,8 @@ export function generateStaticParams() {
 }
 
 export default async function ResultPage({ params }: ResultPageProps) {
-  const { reindeer } = await params;
-  
-  // Client-side redirect (bots won't execute JS, so they'll see the meta tags)
-  return <RedirectClient reindeer={reindeer} />;
+  const reindeer = (await params).reindeer.toUpperCase();
+  if (!isReindeerId(reindeer)) redirect('/');
+
+  return <ReindeerPage reindeer={reindeer} />;
 }

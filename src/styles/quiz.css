@@ -189,12 +189,22 @@ body {
 }
 
 .trait-runner-up {
+  position: relative;
   background: var(--lilac);
   color: #241650;
 }
 
+/* A thumb-sized target around the small tag */
+.trait-runner-up::after {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+}
+
 .primary-button {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   min-height: 58px;
   padding: 12px 28px;
@@ -212,7 +222,9 @@ body {
 }
 
 .text-button {
-  display: block;
+  display: flex;
+  align-items: center;
+  width: fit-content;
   min-height: 44px;
   margin: 12px auto 0;
   padding: 0 16px;
@@ -222,10 +234,75 @@ body {
   text-underline-offset: 3px;
 }
 
-.loading-text {
-  margin: auto;
-  font-size: 1.5rem;
-  font-weight: 700;
+.text-button + .text-button {
+  margin-top: 0;
+}
+
+/* All nine reindeer */
+.herd {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 12px 16px 40px;
+  text-align: center;
+}
+
+.herd-title {
+  font-size: clamp(2rem, 9.5vw, 2.625rem);
+  line-height: 1.04;
+}
+
+.herd-description {
+  margin: 12px 0 22px;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--snow-soft);
+  text-wrap: balance;
+}
+
+.herd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.herd-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 6px 12px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 50% 34%, color-mix(in srgb, var(--tint) 42%, transparent), transparent 62%),
+    var(--pine-raised);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease;
+}
+
+/* The stills leave room around the character that a small card can't spare */
+.herd-card img {
+  scale: 1.2;
+}
+
+.herd-card:active {
+  transform: scale(0.97);
+}
+
+.herd-name {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.herd-role {
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--gold);
+  text-wrap: balance;
 }
 
 /* Question screen */
@@ -287,6 +364,10 @@ body {
 }
 
 @media (hover: hover) {
+  .herd-card:hover {
+    transform: translateY(-4px);
+  }
+
   .option:hover {
     background: var(--pine-hover);
   }
@@ -376,8 +457,17 @@ body {
   .result-title { font-size: clamp(3rem, 4.6vw, 4rem); }
   .result-role { font-size: 1.625rem; }
   .result-description { font-size: 1.125rem; }
-  .primary-button { width: auto; min-width: 260px; }
+  .primary-button { width: fit-content; min-width: 260px; }
   .text-button { margin-left: 0; padding-left: 0; }
+
+  .herd { padding: 16px 32px 56px; }
+  .herd-title { font-size: 3.5rem; }
+  .herd-description { margin-bottom: 32px; font-size: 1.3125rem; }
+  .herd-grid { gap: 20px; margin-bottom: 36px; }
+  .herd-card { padding: 0 16px 22px; border-radius: 28px; }
+  .herd-name { font-size: 1.625rem; }
+  .herd-role { font-size: 1.0625rem; }
+  .herd .primary-button { margin: 0 auto; }
 
   .question-body {
     flex: 1;

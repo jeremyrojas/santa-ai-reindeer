@@ -1,37 +1,39 @@
 'use client';
 
-import { useState, useEffect, useRef, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { QUESTIONS, RESULTS, QUIZ_CONFIG } from '@/lib/quiz-content';
+import { useState, useEffect, useLayoutEffect, Suspense } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { QUESTIONS, RESULTS, QUIZ_CONFIG, type ReindeerId } from '@/lib/quiz-content';
 import { rankReindeer } from '@/lib/scoring-system';
 import { trackQuizFinished } from '@/lib/quiz-analytics';
+import { clearSavedResult, isReindeerId, parseSavedResult, readSavedResult, reindeerPath, saveResult } from '@/lib/saved-result';
 import { ResultCard } from '@/components/ResultCard';
 import { QuestionScreen } from '@/components/QuestionScreen';
 import { StartScreen } from '@/components/StartScreen';
 
 function QuizContent() {
-  const searchParams = useSearchParams();
-  const resultFromUrl = searchParams?.get('result') || null;
+  const router = useRouter();
+  const resultFromUrl = useSearchParams().get('result');
+  // Older links to a reindeer, from before each one had its own page
+  const linkedReindeer = isReindeerId(resultFromUrl) ? resultFromUrl : null;
 
   const [started, setStarted] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
-  const [result, setResult] = useState<string | null>(null);
-  const [runnerUp, setRunnerUp] = useState<string | null>(null);
+  const [result, setResult] = useState<ReindeerId | null>(null);
+  const [runnerUp, setRunnerUp] = useState<ReindeerId | null>(null);
   const [showShareModal, setShowShareModal] = useState(false);
-  
-  // Track if URL result has been processed (only process once on mount)
-  const hasProcessedUrlResult = useRef(false);
 
   useEffect(() => {
-    // Only process URL result once, and only if user hasn't started the quiz
-    if (!hasProcessedUrlResult.current && resultFromUrl && RESULTS[resultFromUrl as keyof typeof RESULTS]) {
-      hasProcessedUrlResult.current = true;
-      setResult(resultFromUrl);
-      // Clear the URL to prevent sharing the wrong link (without OG tags)
-      window.history.replaceState({}, '', '/');
-    }
-  }, [resultFromUrl]);
+    if (linkedReindeer) router.replace(reindeerPath(linkedReindeer));
+  }, [linkedReindeer, router]);
+
+  // Coming back from another reindeer's page. A layout effect, so the start screen never flashes first.
+  useLayoutEffect(() => {
+    const saved = parseSavedResult(readSavedResult());
+    if (!saved) return;
+    setResult(saved.result);
+    setRunnerUp(saved.runnerUp);
+  }, []);
 
   // Every screen starts at the top, even if the previous one was scrolled
   useEffect(() => {
@@ -39,8 +41,6 @@ function QuizContent() {
   }, [currentQuestion, result]);
 
   const handleStart = () => {
-    hasProcessedUrlResult.current = true;  // Prevent URL result from overriding
-    setResult(null);
     setStarted(true);
     setCurrentQuestion(1);
   };
@@ -51,8 +51,10 @@ function QuizContent() {
 
     if (questionId === QUIZ_CONFIG.totalQuestions) {
       const ranking = rankReindeer(newAnswers);
-      setResult(ranking[0]);
-      setRunnerUp(ranking[1]);
+      const [winner, second] = ranking;
+      setResult(winner);
+      setRunnerUp(second);
+      saveResult({ result: winner, runnerUp: second });
       trackQuizFinished(newAnswers, ranking);
     } else {
       setCurrentQuestion(questionId + 1);
@@ -60,6 +62,7 @@ function QuizContent() {
   };
 
   const handleRetake = () => {
+    clearSavedResult();
     setStarted(false);
     setCurrentQuestion(0);
     setAnswers({});
@@ -68,12 +71,10 @@ function QuizContent() {
   };
 
   const handleShare = (platform: string) => {
-    const resultData = result ? RESULTS[result as keyof typeof RESULTS] : null;
-    if (!resultData) return;
+    if (!result) return;
 
-    const shareText = resultData.shareText;
-    const reindeerSlug = result?.toLowerCase();
-    const shareUrl = `${QUIZ_CONFIG.shareBaseUrl}/result/${reindeerSlug}`;
+    const { shareText } = RESULTS[result];
+    const shareUrl = `${QUIZ_CONFIG.shareBaseUrl}${reindeerPath(result)}`;
     const hashtag = QUIZ_CONFIG.shareHashtag;
 
     switch (platform) {
@@ -95,6 +96,8 @@ function QuizContent() {
         break;
     }
   };
+
+  if (linkedReindeer) return <main className="screen" />;
 
   if (result) {
     return (

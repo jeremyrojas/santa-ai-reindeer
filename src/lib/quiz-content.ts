@@ -221,3 +221,17 @@ export const END_TEXT = {
   retakeButton: "Take the Quiz Again",
   footerText: "Remember: Every reindeer has their perfect project - find yours!"
 };
+
+export const BROWSE_TEXT = {
+  herdTitle: "Meet Santa's AI Reindeer",
+  herdDescription: "Nine reindeer, nine ways to build with AI. Tap one to get to know it.",
+  meetAllLink: "Meet All Nine Reindeer",
+  quizButton: "Take the Quiz",
+  backButton: "Back to Your Result"
+};
+
+/** Splits "Dasher - The Rapid Prototyper" into the name and the personality type. */
+export function splitTitle(title: string): { name: string; role: string } {
+  const [name, role] = title.split(' - ');
+  return { name, role };
+}

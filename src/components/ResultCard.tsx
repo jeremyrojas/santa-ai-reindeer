@@ -62,7 +62,7 @@ export function ResultCard({
             {reindeerResult.traits.map(trait => (
               <span key={trait} className="trait">{trait}</span>
             ))}
-            {runnerUpName && <span className="trait trait-streak">With a {runnerUpName} streak</span>}
+            {runnerUpName && <span className="trait trait-runner-up">Runner-up: {runnerUpName}</span>}
           </div>
           <p className="result-description">{reindeerResult.description}</p>
           <button type="button" onClick={() => setShowShareModal(true)} className="primary-button">
